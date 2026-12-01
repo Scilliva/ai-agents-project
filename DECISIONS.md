@@ -231,11 +231,14 @@ The sentitivity variant since we werent assigned a role during the practical. ->
 ## Week 3
 
 **Run conditions.** classifier model: qwen2.5:7b | answering model: qwen2.5:7b |
-temperature: 0.0 | served locally | date: [2026-09-29] | scored on: my own machine
+temperature: 0.0 | served locally | date: [2026-09-29] later rerun on 2026-12-01 | scored on: my own machine
+
+The homework (connecting the Week 2 extractor) results are recorded separately.
 
 ### 1. The five route definitions
 
 | route | definition, one sentence, in terms of what the help desk must do |
+|---|---|
 | request | The help desk must process an incoming application, form submission, or action request from a resident. |
 | info | The help desk must look up and provide general facts, opening hours, fees, or procedural guidance from the handbook. |
 | status | The help desk must check and report on the current processing state or progress of an existing request or file. |
@@ -252,66 +255,105 @@ When a message both reports an unresolved problem and complains about handling, 
 When chasing a report without dissatisfaction, it is status. 
 When asking procedural questions while reporting a fault, it is request.
 
-Do my definitions match the ones in `queries.py`? yes
+Do my definitions match the ones in `queries.py`? 
+Mostly, but request is narrower than the supplied definition. The supplied definition also includes broken equipment and access problems, so some errors reflect this difference in definitions.
 
 ### 2. The policy layer
 
-Before choosing a threshold, the confidence values I saw were: min 0.00, max 0.99, 2 distinct values across 24 queries.
+The confidence values in this run on 2026-12-01 were min 0.80, max 1.00, with 4 distinct values across 24 queries.
 
-- confidence floor: 0.7, because 0.7 correlated with misclassified ambigous queries
-- evidence check: falls back to other if an invalid evidence span indicades bad response by classifier
-- safe default: info, because that specialist handles general commune queries safely without triggering a side effect
+confidence floor: 0.95. I kept the existing setting for this rerun so I could compare results without changing the policy. 
 
-How often each check fired: below_threshold 1, evidence_not_verbatim 1,
+Two of 24 calls were below 0.95, but only one fired the confidence check because the other failed the evidence check first.
+After checking this run, I would keep it to send the two lower-confidence decisions through the fallback checks. 
+The remaining routing errors show that high confidence still does not guarantee correctness.
+
+- evidence check: the evidence must appear exactly in the query. Otherwise, fall back to info. This catches evidence that was invented or paraphrased.
+- safe default: info, because it answers without triggering an external action.
+
+How often each check fired: below_threshold 1, evidence_not_verbatim 4,
 invalid_decision 0.
+
+Evidence was verbatim on 20/24 queries.
 
 [If a check fired zero times, say what that tells you. A threshold that
 never fires is either a very good classifier or a useless signal, and the
 confidence distribution above tells you which.]
 
-Redirected safely when the policy checks fired twice, intercepting low confidence predictions and non verbatim evidence spans.
+The invalid-decision check fired zero times because all 24 classifier responses passed validation. This does not mean they were correct, since only 12/24 were routed correctly
+
 
 ### 3. Route accuracy
 
+I score the applied route because that is where the message actually went after the policy checks. Invalid classifications count as wrong even if the fallback matches the gold route.
+
 | route | correct | of |
-| request | 3 | 7 |
-| info | 4 | 5 |
+|---|---|---|
+| request | 1 | 7 |
+| info | 2 | 5 |
 | status | 4 | 4 |
-| complaint | 4 | 4 |
-| other | 0 | 4 |
+| complaint | 3 | 4 |
+| other | 2 | 4 |
 
-Overall 15/24. Excluding the four ambiguous: 12/20.
-
-Confusion pairs, with direction:
+Overall 12/24. Excluding the four ambiguous queries: 10/20.
 
 | gold | applied | count |
-| | | |
+|---|---|---|
+| request | info | 4 |
+| info | request | 3 |
+| request | complaint | 2 |
+| complaint | info | 1 |
+| other | request | 1 |
+| other | complaint | 1 |
 
-The route carrying most of the error is other and request. The fix is a prompt adjustement, because if we restrain the distinction between requesting administrative action or reporting a complaint will result in  request/complaint classification errors.
+Request carries most of the errors, with 6/7 routed incorrectly. I would rewrite its definition first because it currently focuses on administrative actions, while the gold cases also include broken equipment and access problems. I would expect this to reduce requests being sent to info or complaint.
 
 ### 4. What routing cost
 
-- monolith: 14032 tokens over 24 queries
-- router: 12062 tokens over 24 queries
-- the classifying call alone: 7724 tokens, which is 64 per cent of the
-  routed total
+- monolith: 13,872 tokens, 56.5 seconds
+- router: 12,031 tokens, 128.0 seconds
+- classifying call: 7,650 tokens, about 64% of the routed total
 
 I predicted that share would be 25 before measuring it.
 
 [If the share surprised you, say why. The classifier's prompt carries every
 route definition on every call, and the specialists carry only their own.]
 
+The 64% share was higher than my prediction of 25%. The classifier receives all five route definitions on every call, while the answering specialist only receives its own instructions.
+
 ### 5. What routing bought
 
 One thing a specialist can be forbidden to do that the monolith cannot be
 given:
 
+The monolith is a fair control because it uses the same model and 24 queries, with instructions covering all five routes.
+
 A specialist  can be completely restricted from calling external tools or accessing senstiitve personal data APIs that other routes require.
-Would I ship the router: no. Evidence: Routing accuracy wasnt too high (15/24) and latency doubled from 46s to 82.3s while clqssification took 64% of tokens. What would change my mind: improving clasisfier definitions to 90+% accuracy and reduce latency.
+Would I ship the router: no. It routed 12/24 correctly and took 128.0 seconds compared with 56.5 seconds for the monolith. It used fewer tokens, but classification still took 64% of its token total. I would reconsider after improving routing accuracy, especially on requests, and reducing latency.
+
 
 ### 6. Stretch variant
 
-Variant assigned: [ ]. Result: [ ].
+Variant assigned: none during the practical. I chose model routing when completing it later.
+
+My prediction: qwen3:4b-instruct will route better because the course notes say it follows the routing instructions and copies evidence more reliably. I want to check whether this also happens with our prompts.
+
+Result: my prediction was supported. qwen3:4b-instruct routed 15/24 correctly, compared with 12/24 for qwen2.5:7b, using the same prompts and policy.
+
+Run conditions: temperature 0.0, served locally, live run on 2026-12-01.
+
+| measure | qwen3:4b-instruct | qwen2.5:7b |
+|---|---|---|
+| correct routes | 15/24 | 12/24 |
+| excluding ambiguous queries | 12/20 | 10/20 |
+| verbatim evidence | 23/24 | 20/24 |
+| confidence range | 0.00–0.99 | 0.80–1.00 |
+| distinct confidence values | 2 | 4 |
+| course-recorded resident memory | 3.9 GB | 5.0 GB |
+
+The smaller model won on this task and copied evidence more reliably. This suggests that a larger model is not automatically better at routing. However, it got all four cases labelled other wrong. Its confidence only used two values, so it gave little detail about uncertainty. I would test more cases before choosing it for the system.
+
+The memory figures come from project/models.py as asked and were not measured during this run.
 
 [For model routing: report both models on accuracy, evidence verbatim, the
 confidence range, and resident memory. If the smaller model won, say so
@@ -319,16 +361,28 @@ plainly and say what you think that means.]
 
 [For voting: report the split-vote count at each temperature. If nothing
 ever disagreed, that is the result. Say what it cost and what it bought.]
+- not done since we chose variant A
+
+### Homework, connecting the Week 2 extractor
+
+I connected my Week 2 zero-shot extractor behind the request route. It now produces a validated record instead of prose.
+
+On the live run on 2026-12-01, using qwen2.5:7b at temperature 0.0, five queries reached this route: Q-04, Q-08, Q-09, Q-10 and Q-20. All five produced records that passed schema validation.
+
+Only Q-04 was actually labelled request in the gold set. The other four were routing mistakes. This shows that a valid extracted record can still come from a message sent to the wrong route.
+
+Routing accuracy stayed at 12/24 because the classifier and policy did not change. The router used 13,051 tokens after the integration, compared with 12,031 before it.
+
+The verifier passed with 687 traces and a valid gold set.
 
 ### The gold set
 
-`artifacts/goldset.json` now holds 34 cases: 10 from week 2 and 24 added
-today, with the four ambiguous ones tagged.
+`artifacts/goldset.json` The Week 2 and Week 3 portion of the gold set contains 34 cases: 10 extraction cases from week 2 and 24 routing cases from week 3, including four tagged ambiguous cases.
 
 ### Deferred
 
 [Anything you did not get to, and why.]
-The stretch variant, we did not have time to do it and werent assigned a variant.
+The stretch variant, we did not have time to do it and werent assigned a variant. -> The deferred model-routing variant was completed on 2026-12-01.
 
 ## Week 4
 

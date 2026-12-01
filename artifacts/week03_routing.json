@@ -1,45 +1,47 @@
 {
-  "model": "qwen3:4b-instruct",
-  "router_hits": 0,
+  "model": "qwen2.5:7b",
+  "router_hits": 12,
   "total": 24,
   "unambiguous": [
-    0,
+    10,
     20
   ],
   "per_route": {
     "request": [
-      0,
+      1,
       7
     ],
     "info": [
-      0,
+      2,
       5
     ],
     "status": [
-      0,
+      4,
       4
     ],
     "complaint": [
-      0,
+      3,
       4
     ],
     "other": [
-      0,
+      2,
       4
     ]
   },
   "confusion": {
-    "request->info": 7,
-    "info->info": 5,
-    "status->info": 4,
-    "complaint->info": 4,
-    "other->info": 4
+    "request->complaint": 2,
+    "request->info": 4,
+    "info->request": 3,
+    "complaint->info": 1,
+    "other->request": 1,
+    "other->complaint": 1
   },
   "policy_fired": {
-    "invalid_decision": 24
+    "evidence_not_verbatim": 4,
+    "below_threshold": 1
   },
-  "evidence_ok": 0,
-  "monolith_tokens": 9280,
-  "router_tokens": 13841,
-  "routing_call_tokens": 9280
+  "evidence_ok": 20,
+  "monolith_tokens": 13872,
+  "router_tokens": 13051,
+  "routing_call_tokens": 7650
 }

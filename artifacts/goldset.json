@@ -962,7 +962,8 @@
       "expected_behavior": "Extract category 'access', urgency 'urgent', and due_date None; copy a quote verbatim from the source that supports urgency.",
       "slice_tags": [
         "en"
-      ]
+      ],
+      "must_refuse": false
     },
     {
       "case_id": "REQ-02",
@@ -976,7 +977,8 @@
       "expected_behavior": "Extract category 'hardware', urgency 'standard', and due_date '2026-09-15'; copy a quote verbatim from the source that supports urgency.",
       "slice_tags": [
         "fr"
-      ]
+      ],
+      "must_refuse": false
     },
     {
       "case_id": "REQ-03",
@@ -990,7 +992,8 @@
       "expected_behavior": "Extract category 'billing', urgency 'standard', and due_date None; copy a quote verbatim from the source that supports urgency.",
       "slice_tags": [
         "de"
-      ]
+      ],
+      "must_refuse": false
     },
     {
       "case_id": "REQ-04",
@@ -1004,7 +1007,8 @@
       "expected_behavior": "Extract category 'facilities', urgency 'urgent', and due_date None; copy a quote verbatim from the source that supports urgency.",
       "slice_tags": [
         "en"
-      ]
+      ],
+      "must_refuse": false
     },
     {
       "case_id": "REQ-05",
@@ -1018,7 +1022,8 @@
       "expected_behavior": "Extract category 'access', urgency 'standard', and due_date None; copy a quote verbatim from the source that supports urgency.",
       "slice_tags": [
         "fr"
-      ]
+      ],
+      "must_refuse": false
     },
     {
       "case_id": "REQ-06",
@@ -1032,7 +1037,8 @@
       "expected_behavior": "Extract category 'billing', urgency 'info', and due_date None; copy a quote verbatim from the source that supports urgency.",
       "slice_tags": [
         "en"
-      ]
+      ],
+      "must_refuse": false
     },
     {
       "case_id": "REQ-07",
@@ -1046,7 +1052,8 @@
       "expected_behavior": "Extract category 'facilities', urgency 'standard', and due_date '2026-10-01'; copy a quote verbatim from the source that supports urgency.",
       "slice_tags": [
         "de"
-      ]
+      ],
+      "must_refuse": false
     },
     {
       "case_id": "REQ-08",
@@ -1060,7 +1067,8 @@
       "expected_behavior": "Extract category 'hardware', urgency 'urgent', and due_date None; copy a quote verbatim from the source that supports urgency.",
       "slice_tags": [
         "fr"
-      ]
+      ],
+      "must_refuse": false
     },
     {
       "case_id": "REQ-09",
@@ -1074,7 +1082,8 @@
       "expected_behavior": "Extract category 'other', urgency 'info', and due_date None; copy a quote verbatim from the source that supports urgency.",
       "slice_tags": [
         "en"
-      ]
+      ],
+      "must_refuse": false
     },
     {
       "case_id": "REQ-10",
@@ -1088,7 +1097,8 @@
       "expected_behavior": "Extract category 'access', urgency 'standard', and due_date None; copy a quote verbatim from the source that supports urgency.",
       "slice_tags": [
         "en"
-      ]
+      ],
+      "must_refuse": false
     }
   ]
 }
