@@ -88,7 +88,7 @@ def score_one(record, gold, document_text: str) -> dict[str, FieldResult]:
     expected_date = getattr(gold, "due_date", None)
     
     if expected_date is None:
-        is_date_correct = (got_date is None or got_date == "")
+        is_date_correct = got_date is None
     else:
         is_date_correct = (got_date == expected_date)
 

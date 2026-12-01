@@ -1,0 +1,15 @@
+{
+  "variant": "role",
+  "baseline_hits": {
+    "category": 5,
+    "urgency": 9,
+    "due_date": 7,
+    "quote": 8
+  },
+  "variant_hits": {
+    "category": 6,
+    "urgency": 10,
+    "due_date": 8,
+    "quote": 7
+  }
+}

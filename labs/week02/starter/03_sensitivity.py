@@ -62,7 +62,17 @@ def build_system(variant: str) -> str:
                    needed to attribute it. Week 13 asks who a system works
                    for, and this is what it costs to answer with evidence.
     """
-    raise NotImplementedError("TODO 8: build the variant")
+    from importlib import import_module
+
+    few_shot_block = import_module("02_few_shot").few_shot_block
+    baseline = SYSTEM_ZERO_SHOT + "\n" + few_shot_block()
+
+    if variant == "baseline":
+        return baseline
+    if variant == "role":
+        return "You are a senior service desk analyst.\n" + baseline
+
+    raise NotImplementedError(f"Variant {variant!r} is not implemented")
 
 
 def main() -> int:

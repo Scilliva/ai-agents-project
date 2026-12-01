@@ -107,14 +107,14 @@ Everything was completed including the homework.
 ## Week 2
 
 **Run conditions.** model: qwen3:4b-instruct | temperature: 0.0 | prompt version: week02-zero-shot-v1 |
-served locally | date: 2026-09-22 | scored on: my own
+served locally | date: initally 2026-09-22, then rerun on 2026-12-01 | scored on: my own
 machine
 
 ### 1. The output contract
 
 The conventions I chose, and why:
 
-- due_date, when the message states no date: return null or None
+- due_date, when the message states no date: Explicit dates are returned as YYYY-MM-DD. When no date is expected, empty strings and the string "null" count as wrong. Only null is accepted.
 - due_date, when the message states only a relative expression: null
 - quote, and what "verbatim" means in my scorer: the quote has to appear as an exact substring inside the original message
 - what my scorer does with a record that failed validation: it counts it
@@ -129,6 +129,7 @@ This matters because a scorer that skips the records it could not parse would re
 ### 2. Zero-shot, per field
 
 | field | correct | of |
+|---|---|---|
 | category | 7 | 10 |
 | urgency | 9 | 10 |
 | due_date | 7 | 10 |
@@ -143,12 +144,13 @@ because the model's main failure is inventing a plausible date instead of return
 Examples chosen, and the job each one does:
 
 | example | why it is in the block | field it should move |
-
-| | | |
-| | | |
-| | | |
+|---|---|---|
+| EX-03 | Shows a German hardware request with an explicit European date. | category, due_date |
+| EX-04 | Shows an information-only message where “next week” should produce no date. | urgency, due_date |
+| EX-05 | Shows a billing request with a date written in French. | category, due_date |
 
 | field | zero-shot | few-shot | move |
+|---|---|---|---|
 | category | 7/10 | 5/10 | -2 |
 | urgency | 9/10 | 9/10 | +0 |
 | due_date | 7/10 | 7/10 | +0 |
@@ -160,17 +162,18 @@ Examples chosen, and the job each one does:
 say how you checked. Then look at the failure lines rather than the counts,
 and say whether any error disappeared or merely changed shape. A wrong label
 that became a different wrong label has not been fixed.]
-Category got worse, from 7/10 to 5/10. Due_date did not move at all, so
-my prediction was wrong: the examples did not fix the invented-date problem. Adding examples seems to have pushed the
-model toward mislabeling more messages as "facilities" that should have
-been something else. Quote also dropped slightly, from 9/10 to 8/10.
+
+Category got worse, from 7/10 to 5/10. Due_date did not move at all, so my prediction was wrong: the examples did not fix the invented-date problem. Adding examples seems to have pushed the model toward mislabeling more messages as "facilities" that should have been something else. Quote also dropped slightly, from 9/10 to 8/10.
+On REQ-01, few-shot fixed the quote, but the invented date only changed from 2023-10-10 to 2025-09-03. The date error was still there. REQ-02 and REQ-10 gained category errors, while REQ-04 and REQ-06 gained quote errors. So the examples fixed one quote but introduced other mistakes
 
 ### 5. What the examples cost
 
 - extra input tokens per call: 280
 - per thousand calls: 280000
-- estimated euros per thousand calls on the small tier: [ ], against the
-  price list dated [ ]. Estimate, not a measurement.
+- estimated extra euros per thousand calls on the small tier: €0.056,
+  against the price list dated 2026-08-10. Estimate, not a measurement.
+
+Using the recorded input and output tokens, the estimated cost per thousand calls was €0.1184 for zero-shot and €0.18304 for few-shot on the small tier. These use the price list dated 2026-08-10.
 
 ### 6. Ship it or not
 
@@ -178,11 +181,32 @@ been something else. Quote also dropped slightly, from 9/10 to 8/10.
 records is not enough to be confident and saying so is worth more than
 claiming a win. If your answer is "keep one example and drop the rest", say
 which one and why.]
-We would ship zero-shot because few-shot made category and quote worse. It did not move due_date at alm, which is the field we were expecting it to fix. 
+We would ship zero-shot because few-shot made category and quote worse. It did not move due_date at all, which is the field we were expecting it to fix. 
+I would reconsider few-shot if a larger held-out set showed better category and quote scores without making the other fields worse enough to outweigh the extra token cost.
 
 ### Sensitivity variant
 
-Variant assigned: [ ]. What I changed: [ ]. What moved: [ ].
+My prediction, is that adding a role would not help much because the prompt already explains the task and the output format.
+
+Variant assigned: none during the practical. I chose the role variant when completing it later.
+
+What I changed: I added “You are a senior service desk analyst.” before the same few-shot prompt. Everything else stayed the same.
+
+Run conditions: qwen3:4b-instruct, temperature 0.0, served locally, live run on 2026-12-01.
+
+What moved:
+
+| field | few-shot baseline | role | move |
+|---|---|---|---|
+| category | 5/10 | 6/10 | +1 |
+| urgency | 9/10 | 10/10 | +1 |
+| due_date | 7/10 | 8/10 | +1 |
+| quote | 8/10 | 7/10 | -1 |
+| invalid records | 0/10 | 0/10 | 0 |
+
+French field errors dropped from 4 to 2, German from 1 to 0, while English increased from 6 to 7.
+
+The role helped three fields slightly but made quote worse. With only ten documents, this is not enough to say it improves extraction generally. I would still keep zero-shot because it had better category and quote scores.
 
 [If nothing moved, say so. A knob that changes nothing measurable is a real
 result, and it tells the room which knobs are worth arguing about.]
@@ -202,7 +226,7 @@ It cannot tell a correctly formatted date that is simply the wrong date apart fr
 ### Deferred
 
 [Anything you did not get to, and why.]
-The sentitivity variant since we werent assigned a role during the practical.
+The sentitivity variant since we werent assigned a role during the practical. -> finished on 2026-12-01
 
 ## Week 3
 
