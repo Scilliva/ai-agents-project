@@ -60,10 +60,7 @@ planner = Agent(MODEL, output_type=Plan, retries=3,
     "You plan a small change to a Python repository. You have NO tools and "
     "you must not attempt to act: you are producing a plan that a person "
     "will read before anything runs.\n"
-    "Keep it to between two and six steps. The only source files are "
-    "booking.py, discounts.py, pricing.py, and report.py. Set suspect_file "
-    "to exactly one of those filenames, without a directory or extra spaces. "
-    "Include a step to run the tests, and do not propose editing tests."))
+    "Keep it to between two and six steps. Name the file you suspect."))
 
 
 # --------------------------------------------------------------------------
@@ -150,6 +147,29 @@ fixer = Agent(MODEL, output_type=Fix, retries=3,
     "Change the logic that is wrong. Do not change a constant to compensate "
     "for a wrong comparison, and never propose a change to a test."))
 
+# Task B: a refactoring can require several replacements.
+class Refactor(BaseModel):
+    changes: list[Fix]
+
+
+refactor_fixer = Agent(
+    MODEL,
+    output_type=Refactor,
+    retries=3,
+    system_prompt=(
+        "You propose changes to remove duplicated discount rates from a "
+        "small Python repository. The booking behaviour must stay the same.\n"
+        "Use RESIDENT_RATE, OFF_PEAK_RATE, CLUB_RATE and "
+        "MAX_TOTAL_DISCOUNT in discounts.py as the single source of truth. "
+        "Use those constants for the calculations and derive percentage "
+        "labels from them in pricing.py and report.py.\n"
+        "Return the necessary replacements. Each replacement must contain "
+        "a source-file path, exact existing text in old_line, replacement "
+        "text in new_line, and a short reason. Text may span several lines. "
+        "Do not edit tests or change the discount values."
+    ),
+)
+
 
 # --------------------------------------------------------------------------
 # TODO 4. The baseline, for comparison. Given complete: read it.
@@ -192,6 +212,20 @@ def run_the_tests(ctx: RunContext[Work]) -> str:
     return run_tests(ctx.deps).output
 
 
+# Task B uses the same tools, with instructions for a refactoring task.
+refactor_baseline = Agent(
+    MODEL,
+    system_prompt=(
+        "Complete the requested refactoring using the supplied tools. "
+        "Read the relevant source files, remove the duplicated rates, then "
+        "run the tests. Tests already pass before refactoring, so passing "
+        "tests alone does not mean the requested change is complete. "
+        "Preserve behaviour and never edit tests."
+    ),
+    tools=[list_files, read_file, replace_line, run_the_tests],
+)
+
+
 # --------------------------------------------------------------------------
 # TODO 5. The reviewer, which is the second agent.
 # --------------------------------------------------------------------------
@@ -222,6 +256,18 @@ reviewer = Agent(MODEL, output_type=Verdict, retries=3,
     "rejected. Give a concise reason."))
 
 
+refactor_reviewer = Agent(
+    MODEL, output_type=Verdict, retries=3,
+    system_prompt=(
+        "Review the proposed discount-rate refactoring from its diff and "
+        "test output. Approve only if calculations and percentage labels "
+        "use the constants in discounts.py, behaviour is preserved, and "
+        "tests are untouched. Reject partial refactorings, changed rates, "
+        "or unrelated changes. Give a concise reason."
+    ),
+)
+
+
 # --------------------------------------------------------------------------
 # What the reviewer is NOT given, and why it matters
 # --------------------------------------------------------------------------
@@ -232,7 +278,8 @@ reviewer = Agent(MODEL, output_type=Verdict, retries=3,
 # behind the critic pattern and it is the thing worth demonstrating today.
 
 
-async def propose(work: Work, task: str, use_plan: bool) -> dict:
+async def propose(work: Work, task: str, use_plan: bool,
+                  refactor: bool = False) -> dict:
     """One attempt: optionally plan, then propose a fix, then verify."""
     out: dict = {"plan": None, "plan_ok": None, "plan_problems": [],
                  "fix": None, "applied": None, "tokens": 0}
@@ -270,10 +317,18 @@ async def propose(work: Work, task: str, use_plan: bool) -> dict:
         source_name = "discounts.py"
 
     failing = run_tests(work).output
-    source = work.read(source_name)
-    prompt = (f"{context}File {source_name}:\n{source}\n\n"
-              f"Failing test output:\n{failing}\n\n{task}")
-    r = await fixer.run(prompt)
+    if refactor:
+        source = "\n\n".join(
+            f"File {name}:\n{work.read(name)}"
+            for name in ("discounts.py", "pricing.py", "report.py")
+        )
+    else:
+        source = f"File {source_name}:\n{work.read(source_name)}"
+    test_label = "Test output" if refactor else "Failing test output"
+    prompt = (f"{context}{source}\n\n"
+              f"{test_label}:\n{failing}\n\n{task}")
+    selected_fixer = refactor_fixer if refactor else fixer
+    r = await selected_fixer.run(prompt)
     out["fix"] = r.output
     out["tokens"] += r.usage.total_tokens or 0
     out["seconds"] = time.perf_counter() - t0

@@ -499,7 +499,7 @@ Everything is completed, including the hw.
 ## Week 5
 
 **Run conditions.** model: qwen2.5:7b | framework: Pydantic AI 2.55.0 |
-Python: 3.14.7 | served by: Ollama locally | live run date: 2026-10-18 |
+Python: 3.12.12 | served by: Ollama locally | live run date: 2026-12-01 |
 runs per architecture: 3. Reference recording date: 2026-08-11. Live results:
 `artifacts/week05_architectures.json`.
 
@@ -507,12 +507,8 @@ runs per architecture: 3. Reference recording date: 2026-08-11. Live results:
 
 What I tried first, and what happened:
 
-The lab brief reports that a nested list of `Step` objects repeatedly raised
-`Exceeded maximum output retries` on the named model. I used a shallow
-`Plan` with `goal: str`, `steps: list[str]`, and `suspect_file: str`; I did
-not run the nested schema independently. In the live run, the flat schema
-produced valid plans in some attempts, but two planner attempts exhausted
-output retries and failed to produce valid structured output.
+The lab brief reports that a nested list of `Step` objects repeatedly raised `Exceeded maximum output retries` on the named model. I used a shallow `Plan` with `goal: str`, `steps: list[str]`, and `suspect_file: str`; I did not run the nested schema independently. 
+After restoring the supplied planner prompt, two of six planner attempts returned structured plans. Both named a nonexistent file and omitted a test-running step, so my validator rejected them. The other four attempts exhausted the output retries.
 
 What I shipped, and why it is shaped that way:
 
@@ -522,7 +518,7 @@ while keeping the structured output simple.
 ### 2. The validator
 
 | check | what it catches |
-| | |
+|---|---|
 | 2–6 steps | Empty, underspecified, or unbounded plans |
 | Known suspect file | Misspelled or nonexistent source paths |
 | Test verification step | Plans with no test run/check step |
@@ -537,49 +533,59 @@ fail-closed behavior: it records fixes proceeding despite `plan_ok: false`.
 ### 3. The three-way table
 
 | architecture | reference green | reference tokens / seconds | live green | live tokens / seconds |
-| A baseline | 0/3 | 10,470 / 40.1 | 0/3 | 9,519 / 60.9 |
-| B planner | 2/3 | 1,752 / 15.0 | 2/3 | 3,868* / 27.5 |
-| C planner + reviewer | 0/3 | 3,441 / 29.0 | 0/3 | 2,275* / 19.2 |
+|---|---|---|---|---|
+| A baseline | 0/3 | 10,470 / 40.1 | 2/3 | 8,722* / 36.7 |
+| B planner | 2/3 | 1,752 / 15.0 | 0/3 | 1,760** / 22.6 |
+| C planner + reviewer | 0/3 | 3,441 / 29.0 | 0/3 | 1,702** / 19.7 |
 
-`*` Live mean uses the two runs with reported token usage. Run 2 for both B
-and C failed before token usage was available, so their actual mean token
-costs are unknown.
+*The printed baseline mean includes zero tokens for run 3, which raised an exception without reporting usage. Its true mean token cost is unknown.
+
+**B and C each reported token usage for only one run. These figures are the reported usage for those runs; their full three-run mean token costs are unknown.
 
 ### 4. Why the baseline fails
 
-The baseline gives the model an open-ended tool loop, so it spends many calls
-exploring and revising edits; the planner narrows the action to one structured
-line proposal that can be checked and applied deterministically.
+The baseline uses an open-ended tool loop and has to discover the right edit through repeated calls. 
+It passed twice in this rerun, while the third run raised UnexpectedModelBehavior. 
+B and C stopped at planning, so narrowing the edit did not help them in these live runs.
 
 ### 5. The reviewer
 
-In the live runs, the reviewer ran once: it rejected the proposed fix even
-though that fix made the tests pass, claiming a 20:00 booking should not
-receive the discount. In the other two C runs it was not called because the
-plan was rejected (one omitted a test-running step; one exhausted structured
-output retries). The reference reviewer also rejected all three proposals.
+The reviewer didn’t run in any of my three runs. In the first two, the model didn’t return a usable plan. In the third, it named a file that didn’t exist and forgot to include a step to run the tests. The validator stopped it before review, as it was supposed to.
 
-For this task I would ship B: it went green in 2/3 live runs, while C went
-green in 0/3. In the one live run where C reviewed the same successful B
-proposal, the reviewer added 708 tokens and 3.9 seconds, then blocked the fix.
-The all-run C average is not a fair estimate of reviewer overhead because it
-includes two runs that stopped before review.
+The reference reviewer rejected all three proposals. In the recording, C cost about 1,689 more tokens and 14.1 more seconds per run than B. This compares the complete pipelines. There is no live reviewer-cost measurement because it never ran.
+
+A performed best in this rerun, passing 2/3. I would test it further before shipping because one run still failed. I would reconsider B if its planner reliably produced acceptable plans and the resulting fixes passed the tests.
 
 The case where it would earn its cost:
 
-The reviewer could earn its cost when important requirements are not covered
-by the test suite, such as a security or policy constraint that a passing
-test suite cannot evaluate.
+The reviewer could earn its cost when important requirements are not covered by the test suite, such as a security or policy constraint that a passing test suite cannot evaluate.
 
 ### 6. What my verifier cannot catch
 
-The tests could miss lowering `OFF_PEAK_FROM_HOUR` from 20 to 19: the 20:00
-case would pass, but bookings starting at 19:00 would wrongly receive the
-discount unless a test covers that boundary.
+A fix could change the off-peak comparison to start_hour >= OFF_PEAK_FROM_HOUR and start_hour != 23. This would fix the 20:00 case and pass the supplied tests, but wrongly deny the discount at 23:00 because that hour is not tested.
+
+### Homework: Task B
+
+| Architecture | Tests passed | Refactoring completed | Avg. tokens | Avg. seconds |
+|---|---:|---:|---:|---:|
+| A baseline | 3/3 | 0/3 | 12,009 | 138.0 |
+| B planner | 3/3 | 0/3 | Unknown | 34.2 |
+| C planner + reviewer | 3/3 | 0/3 | Unknown | 28.9 |
+
+The tests already passed before Task B started. I checked the saved files and
+none of the runs removed the duplicated rates. B and C both stopped because
+the planner did not produce a usable response after retries, so the reviewer
+never ran.
+
+The gap in task completion narrowed: A was ahead on Task A (2/3 versus 0/3
+for B and C), and all three finished at 0/3 on Task B. The planner did not
+earn its cost in either live comparison because it never got to a usable edit.
+
+`python -m project.verify` passed.
 
 ### Deferred
 
-Task B.
+Task B. -> done on 2026-12-01
 
 ## Week 6
 
