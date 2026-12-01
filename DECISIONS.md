@@ -30,30 +30,43 @@ naming it now is worth more than discovering it in week 9.]
 
 One sentence on the finish reason: what my program would do differently if
 it came back as a truncation rather than a normal stop:
-If the answer was cut off mid-sentence, my program should either retry the call with a higher max_tokens, rather than sending it as a finished answer to the user.
+If the answer was cut off mid-sentence so the reason is length, my program should retry the call with a higher max_tokens (we know answer hit the token limit), rather than sending it as a finished answer to the user. 
 
 ### 3. Variance
 
-| cell | distinct (recording) | distinct (mine) | median latency |
-| closed_short, t=0.0 | 1/12 | 1/6 | 0.175 |
-| closed_short, t=1.0 | 1/12 | 1/6 | 0.175 |
-| open_list, t=0.0 | 1/12 | 1/6 | 1.098 |
-| open_list, t=1.0 | 11/12 | 6/6 | 1.138 |
+The starter only ran four rows in live mode, even with --full. I changed the live prompt selection so --full includes the other two prompts from the course recording. This was needed to complete the homework. 
+
+Recording: `qwen3:4b-instruct`, 2026-08-10. My live run: `qwen3:4b-instruct`, 2026-12-01.
+
+| cell | distinct (recording) | distinct (mine) | median latency (mine) |
+| --- | ---: | ---: | ---: |
+| closed_short, t=0.0 | 1/12 | 1/6 | 0.10 s |
+| closed_short, t=1.0 | 1/12 | 1/6 | 0.09 s |
+| open_list, t=0.0 | 1/12 | 1/6 | 1.07 s |
+| open_list, t=1.0 | 11/12 | 6/6 | 1.13 s |
+| open_short, t=0.0 | 1/12 | 1/6 | 1.00 s |
+| open_short, t=1.0 | 5/12 | 4/6 | 0.99 s |
+| open_reasoning, t=0.0 | 1/12 | 1/6 | 5.51 s |
+| open_reasoning, t=1.0 | 12/12 | 6/6 | 5.73 s |
+
+At temperature 0.0, I got the same answer each time for all four prompts. The recording had the same pattern.
 
 Which cell still returns a single answer at temperature 1.0, and why that
-one: 
-The cell that returns a single anwser at temp = 1.0 is `closed_short`. This is because we limited the anwser of the question to 1 word, meaning for specific question there is only one possible anwser of one word. 
+one:
+The cell that returns a single answer at temp = 1.0 is `closed_short`. We asked for the capital in one word, so there was very little room to change the wording.
 
 Which cells a test asserting exact string equality would pass on, and what
 that tells me about testing this system:
-The cells that would pass the test are: both of the `closed_short` at both temp (closed question even with high temp stays the same) and `open_list` at t = 0.0 (open question produces 1 identical anwser with t=0, since greedy decoding is deterministic). It will only fail on `open_list` at t = 1.0. So it passes at every run that produced idendical string, and fails when we have distinct > 1. 
+In my run, a test checking for the same wording each time would pass for all four prompts at temp = 0.0 and for `closed_short` at temp = 1.0. It would fail for the other three prompts at temp = 1.0, because each gave more than one distinct answer.
 
-The test doesn't test the model, it tests promt design and decoding settings. A test that passes today in the env, can fail in future when temp is adjusted for real use .
+A test like this checks whether the wording repeats for the prompt and settings I used. If I change the temperature, the same test can fail even if the answer still makes sense.
 
 **The sentence that carries into week 10.** [One sentence about when you can
 and cannot rely on repeating an output. Week 10 will ask you to find this
 again. It should not say "the model is random", because your own table shows
 otherwise in most cells.]
+
+I’d only rely on the same wording after checking the prompt and temperature I plan to use, because all four prompts repeated at 0.0 and only the capital question repeated at 1.0.
 
 ### 4. The cold start
 
@@ -74,19 +87,22 @@ A 200-case golden set, at the token cost of my long case:
 | small tier | 0.000168 EUR | 3.28 EUR |
 | large tier | 0.012456 EUR | 244.14 EUR |
 
-Estimates against the price list dated [date in `project/prices.py`], not
+Estimates against the price list dated 2026-08-10 [date in `project/prices.py`], not
 measurements. Running locally, my actual monetary cost was zero.
 
 Which tier I would run nightly, which I would run before a release, and why
 not the same one for both:
 
 I would run the small tier every night and the large tier right before release. I wouldn't run the large tier every day as it is too expensive but I need to run it before release as it will give more accurate results.
+Running all 200 cases once would cost about €0.034 on the small tier or €2.49 on the large tier.
 
 ### Deferred
 
 [Anything you did not get to, and why. An explicit deferral with a reason is
 engineering. Silence is not, and the project rubric can tell the
 difference.]
+
+Everything was completed including the homework. 
 
 ## Week 2
 
