@@ -714,6 +714,8 @@ Recall values are dense/keyword, both at k=5. The rank columns give the rank of 
 | Q11 | 1 | 5 | 1.00 / 1.00 | easy |
 | Q12 | unanswerable | — | — | unanswerable |
 
+I checked Q01 by hand. The first dense result was `RB-VIGNETTE::Fees::0`. It kept the document ID `RB-VIGNETTE` and the section `Fees`, and the chunk contained the annual vignette fees. Q01 needs one gold section, so the first gold rank is 1 and recall at 5 is 1/1. Keyword search found the same section at rank 2, so its recall at 5 is also 1/1.
+
 The chunk sweep changed ranks for Q01, Q02, Q05, Q06, Q07, Q09, and Q11 when moving from size 300 to 600. From size 300 to 1200, ranks changed for Q02, Q03, Q05, Q06, Q09, and Q11. Sizes 300, 600, and 1200 produced 161, 84, and 57 chunks, respectively. These scores tell us whether retrieval found the right sections. We would need a separate check to see whether the app used them to write a correct answer.
 
 ### 4. Good pipeline, or easy task?
@@ -739,6 +741,10 @@ My measurement said dense ranked Q02 first and keyword ranked it fourth; both re
 The corrected note: This run contradicts the claim that keyword search is the better retriever for Q02. Dense ranks the gold section higher, though both retrieve it in the top five.
 
 It cost one measurement to find the mismatch. Without that measurement, the stretch exercise would have relied on a claim that did not match this run.
+
+### Homework
+
+I kept retrieval behind `MemoryStore.search(subject, query, k)`. It first checks saved facts for the subject, then uses dense retrieval to fill the remaining slots with handbook passages. The saved run for “How do I register a new address?” returned 3 hits from `memory.search`.
 
 ### Deferred
 
