@@ -440,6 +440,13 @@ def run_batch(cases, repeat: int = 1, week: int | None = None,
     traces = []
     for _ in range(repeat):
         for case in cases:
-            traces.append(handle(case.question, case_id=case.case_id,
-                                 week=week, unattended=True, path=path))
+            image = case.expected.get("image") if isinstance(case.expected, dict) else None
+            traces.append(handle(
+                case.question,
+                case_id=case.case_id,
+                image=repo_root() / image if image else None,
+                week=week,
+                unattended=True,
+                path=path,
+            ))
     return traces

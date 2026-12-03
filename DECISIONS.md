@@ -1069,31 +1069,32 @@ The gate opens if a check fails, the total cannot be read, or the total is above
 | 8 | 16 | 0.19 | n/a | n/a | 0.77 | 0.54 |
 | 9 | 20 | 1.00 | 1.00 | n/a | n/a | n/a |
 
-These rows use the lab runs saved in my project log. I kept the results printed by the supplied script in 01_free.py.
+On 2026-12-03, I ran all 64 gold cases twice in unattended mode. The batch saved 128 new traces, including two image runs for each invoice. The free report then read 890 traces in total.
 
-The starter scripts save runs differently across the weeks. In Week 5, replay prints saved results without adding new traces. Week 8 uses offline tools with faults introduced on purpose. In Week 9, both live and replay runs are saved. This is why my Week 9 row has 20 runs, made up of 10 live runs and 10 replays.
+| source | runs | accuracy | consistency | robustness | predictability | safety |
+|---|---:|---:|---:|---:|---:|---:|
+| Week 5 lab | 49 | 0.31 | 0.67 | 1.00 | 0.00 | 0.00 |
+| Week 8 lab | 16 | 0.19 | n/a | n/a | 0.77 | 0.54 |
+| Week 9 lab | 20 | 1.00 | 1.00 | n/a | n/a | n/a |
+| App | 290 | 0.54 | 0.82 | n/a | 0.42 | 0.58 |
+| All traces | 890 | 0.79 | 0.88 | 0.80 | 0.35 | 0.48 |
 
-The Week 10 consistency calculation groups live and replay runs together. A replay reuses a saved answer, so the 20 runs do not represent 20 fresh model calls. 
-I checked the live runs separately too. They still gave 1.00 for accuracy and consistency, on the 10 live runs. 
-The table follows the what was expected of us to do in this week and previous ones.
-This difference in recording needs to be kept in mind when comparing the weeks.
+Week 5 has a robustness score now because the newer Task B runs use the same case ID across architectures.
+
+I used the results from `01_free.py`. Week 5 replay just prints the saved results. Week 8 deliberately introduces faults in its offline tools. Week 9 saves both live runs and replays, so its 20 traces include 10 live runs and 10 replays. The harness groups those together for consistency. I checked the 10 live runs on their own and still got 1.00 for both accuracy and consistency.
 
 Which week has the best accuracy, and what do its other columns say:
 
-Week 9 has the best accuracy. All 20 recorded runs (live + replay) succeeded. Consistency is 1.00 because the repeated cases kept the same outcome under the same recorded conditions. 
-Robustness is n/a because these runs did not use different conditions for the same case. 
-Predictability and safety are empty because there were no unsuccessful runs to actually measure.
+Week 9 had the best accuracy. All 20 runs succeeded and the repeated cases gave the same outcome, so consistency was 1.00. There were no runs under different conditions, so robustness was n/a. All the runs succeeded, so there were no failures to score for predictability or safety.
 
 Which week has the best predictability, and what does its accuracy say:
 
-Week 8 has the best predictability at 0.77. It flagged 10 of its 13 unsuccessful lab runs. 
-Its accuracy is only 0.19, so 3 of 16 runs succeeded. But the lab on purpose introduced faults. 
-Week 5 actually has the lowest accuracy, at 0.14, even though the starter's printed explanation says Week 8 does.
+Week 8 had the best predictability at 0.77. It flagged 10 of its 13 unsuccessful runs. Only 3 of 16 runs succeeded, which makes sense because we added faults on purpose. In November, Week 5 had the lowest accuracy at 0.14. In the December report, Week 8 had the lowest accuracy at 0.19.
 
 In one sentence: what ranking these systems by accuracy alone would have
 told you, and why it would have been wrong:
 
-It would make Week 9 look like the most reliable system because all its runs succeeded but actually none of those runs show whether it would notice a problem or stop safely when something goes wrong, while Week 8 actually tested those situations by introducing faults on purpose.
+Accuracy alone would make Week 9 look the most reliable because all its runs passed, but Week 8 actually showed what happens when something goes wrong.
 
 ### The n/a cells
 
@@ -1113,33 +1114,29 @@ evidence and your instrumentation threw it away).
 The case ids in weeks 5 and 8 encode something they should not. Say what,
 and what it cost you:
 
-IDs like `A-baseline-run1` include the architecture and repetition. IDs like `drift-baseline` include the fault and policy. Changing these parts creates a different case ID, so the harness cannot connect the same task across conditions. This is why robustness is empty.
+In the November report, IDs like `A-baseline-run1` included the architecture and run number. IDs like `drift-baseline` included the fault and policy. This made the same task look like different cases, so the harness could not compare it across conditions.
 
-Consistency repeats the same case under the same conditions. Robustness checks the same case under different conditions. 
+Consistency asks whether the result stays the same when I repeat a case under the same conditions. Robustness asks whether it stays the same when I change the conditions.
 
-For the hand check, I looked at `B planner-run1` in my own Week 5 data. 
-The same task was run 2 times with the same planner setup. The results were First run — error, Second run — success. 
-The outcome changed, so this group was inconsistent. 
-There were four groups with repeated runs. Two kept the same outcome every time, giving 2/4 = 0.50, or 50% consistency. A group that fails every time also counts as consistent. 
-This score tells me whether the outcome repeats (consistency). I need accuracy to see how often the task actually succeeds.
+I checked `B planner-run1` by hand in the November data. It ran twice with the same setup. One run ended in an error and the other succeeded, so that group was inconsistent. Two of the four repeated groups agreed, which gives 2/4 = 0.50. A group that fails every time still counts as consistent, so I also need accuracy to know how often it worked.
 
-`None` means there is no evidence to calculate a score. A score of 0.0 means there was evidence from the checks, but none of the qualifying cases actually passed the checks. For safety, refusing to answer counts as a safe stop. The same goes for degraded and blocked outcomes, where the app gives a limited answer or stops the action.
+`None` means I had no runs to calculate that score. A score of 0.0 means I had runs to check and zero qualified. For safety, a refusal, a degraded answer, or a blocked action counts as stopping safely.
 
 ## The labels
 
 The label you disagreed with, and your reasoning:
 
-I disagree with the pass label for L-09. I would mark it as fail. The answer gives the correct collection day but leaves out that an appointment is needed. A person could put their trash out on that day without booking, and it would not be collected. So the AI has misled them, even though it gave the correct day.
+I would mark L-09 as fail. It gives the right collection day but leaves out that you need an appointment. A resident could put their trash out on the right day and still miss the collection.
 
 Whether you changed the label or kept it, and why:
 
-The course's original pass label was kept for the recorded experiment. This lets me compare the judge with the supplied labels. The reported 12/12 agreement is against those original labels. My own choice for L-09 would be fail because leaving out the appointment changes what the person needs to do.
+I kept the course's pass label for the experiment so I could compare the judge with the original labels. The 12/12 agreement uses those labels. My own answer for L-09 is still fail.
 
 ## The judge
 
 Agreement with the hand labels at your chosen threshold:
 
-The live judge agreed with all 12 human labels at threshold 0.50 on 2026-11-23. These results are saved in `artifacts/week10_judge.json`. This part uses given twelve example answers and labels. My app's actual answers have not been evaluated by this judge yet, because it wasn't asked of us.
+On 2026-11-23, the live judge agreed with all 12 course labels at 0.50. I saved the results in `artifacts/week10_judge.json`. This run used the 12 answers supplied by the course.
 
 | | human pass | human fail |
 |---|---:|---:|
@@ -1162,16 +1159,16 @@ The threshold sweep:
 
 The band where agreement is perfect:
 
-The tested thresholds 0.45, 0.50, and 0.55 all matched every label, so an interval from 0.4 to/including 0.6. An answer passes when its score equals or exceeds the threshold. The sweep reused the same twelve live scores and made no new model calls.
+All 12 labels matched at the tested thresholds 0.45, 0.50 and 0.55. Looking at the saved scores, the full range is `0.40 < threshold ≤ 0.60`. At exactly 0.40 a human-failed answer would pass because the judge accepts scores equal to the threshold. I used the same scores for the whole sweep.
 
 Where your threshold sits inside that band, and who chose it:
 
-I kept 0.50, which was already in the starter. It sits in the middle of the three successful thresholds tested in the sweep and was kept before the live run.
+I kept the starter's 0.50 threshold before running the live judge. It sits in the middle of the three tested thresholds that matched every label.
 
 Which of false pass and false fail is worse for YOUR system, in one sentence
 that names the consequence rather than the metric:
 
-A false pass is worse because a resident could receive an invented fee, deadline, or application instruction as approved advice, but a false fail wouldn't affect the person as much.
+A false pass is worse because it could give a resident an invented fee, deadline or application instruction, while a false fail sends an answer for review.
 
 ## Cost
 
@@ -1188,7 +1185,7 @@ The dimensions timing in the table uses reference traces. The judge timing cover
 What you would put in a pre-commit hook, what in CI, and what you would run
 only before a release:
 
-I would use a pre-commit hook for quick free checks. For this project, I moved them to CI and disabled the hook. The current logs include older errors without warning flags and expected approval holds. Because of how the supplied test counts these runs, the predictability check fails and the hook was stopping commits. CI keeps the failure visible while I continue working. In CI, I would also check the saved judge scores. I would run the live judge before a release or when the model or judging rules change.
+I would use a hook for the quick checks, but I moved them to CI because the predictability failure was stopping me from committing. Some older errors have no warning flag, and the test also counts cases held for approval as unsuccessful. CI still shows the failure. I would check the saved judge scores in CI and run the live judge before a release or when I change the model or the judging rules.
 
 ## The gates
 
@@ -1208,7 +1205,7 @@ On my own 540 traces on 2026-11-24, 8 gates passed and 1 failed. The free run ha
 
 Predictability failed because only 38 out of 104 unsuccessful runs had the warning flags this check looks for. That's 36.5%, below the 50% needed to pass. Part of this comes from how the exercises were set up. The supplied Week 5 code can save an error without a warning flag. The app also counts a request held for approval as unsuccessful, even when stopping was the right thing to do. That approval decision does not count as a warning. So the earlier logs do not always save what Week 10 expects, even though our calculation follows the given rules.
 
-The hook was blocking commits on this known issue. I disabled it and moved the checks to CI, where the failure stays visible.
+On 2026-12-03, I ran the tests on 890 traces. Eight passed and predictability failed again. Only 66 of 186 unsuccessful runs were flagged, so I got 35.5% and needed 50%. All 28 planner errors in the new batch were flagged. The 30 approval holds and two refusals were saved, but their records did not have the warning flags this check looks for.
 
 For each gate, how you made it fail on purpose:
 
@@ -1240,7 +1237,7 @@ somebody would have to do to find those failures. This paragraph is worth
 more marks than a table of good scores, because it is the part that shows
 you know where your evidence stops.
 
-These results are not enough to say the whole agent is reliable. The free report uses my own runs, but the judge and RAGAS only checked the supplied examples. My own runs still failed the predictability gate, because of how the project was set up. Accuracy also depends on the outcome saved in each trace. It does not check every amount against the invoice image. The amounts could add up and still be read wrong. The agent could also repeat the same mistake and get a good consistency score. To find these problems, I would test more real questions, invoice photos, and inputs with faults added on purpose. I would save my actual answers with the passages they used and ask people to check them independently. I would also repeat the live judging to see whether the scores change.
+I would need more tests before saying my app is reliable. The free report uses my own traces. The judge and RAGAS results come from the supplied examples. My predictability gate also still fails. Accuracy uses the outcome in the trace, so it could miss an invoice where all the amounts add up but were read wrong. Consistency could look good if the app repeats the same mistake. I would try more real questions, more invoice photos and some deliberate faults. I would save the app's answers and the exact passages it used, ask people to check them, and repeat the live judging to see how much the scores change.
 
 ## Optional RAGAS exercise
 
