@@ -912,14 +912,14 @@ The five clean invoices are too small and too easy a sample to establish reliabi
 
 The sweep table, with the variant names as we ran them:
 
-| variant | correct | caught | WRONG | refused |
-|---|---:|---:|---:|---:|
-| clean | 5 | 0 | 0 | 0 |
-| scale=0.6 | 5 | 0 | 0 | 0 |
-| scale=0.4 | 5 | 0 | 0 | 0 |
-| scale=0.4+jpeg=20 | 4 | 0 | 0 | 1 |
-| scale=0.4+blur=1.0 | 4 | 0 | 0 | 1 |
-| scale=0.4+rotate=4 | 3 | 0 | 0 | 1 |
+| variant | correct | caught | WRONG | refused | false alarm |
+|---|---:|---:|---:|---:|---:|
+| clean | 5 | 0 | 0 | 0 | 0 |
+| scale=0.6 | 5 | 0 | 0 | 0 | 0 |
+| scale=0.4 | 5 | 0 | 0 | 0 | 0 |
+| scale=0.4+jpeg=20 | 4 | 0 | 0 | 1 | 0 |
+| scale=0.4+blur=1.0 | 4 | 0 | 0 | 1 | 0 |
+| scale=0.4+rotate=4 | 3 | 0 | 0 | 1 | 1 |
 
 The table given to us has no false-alarm column, which would be a good way to see what actually went wrong.
 The rotation row has one false alarm on `INV-003`, but i had no where to put it in table, but the actual row should have in total 5 documents. The saved check was `format: unsupported currency`, although its three amounts matched the answer key.
