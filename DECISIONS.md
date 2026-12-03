@@ -782,15 +782,29 @@ An unanswered approval in unattended mode gets the `timeout` decision and is not
 
 The approval payload carries the action, case ID, exact arguments, evidence, and whether information is missing or the answer is degraded. It deliberately does not carry the model’s private reasoning or an unchecked summary in place of the exact arguments and evidence.
 
+I ran the gate on 2026-12-03. The first process paused at `submit_case`, and a second process resumed it from the saved checkpoint. Reject left the case unsubmitted. Edit changed the fee from EUR 60 to EUR 55, and the case was submitted with the new fee. The decision record saved the verdict, the approver `a.muller`, and the edited fee.
+
 ### 5. The duplicate the state does not show
 
 I put a side effect above the interrupt. It executed twice, once in each process. The recorded state showed it once.
 
 Anything before the interrupt must be read-only or safe to repeat. Put writes after approval, or make them idempotent, because resume re-executes the interrupted node from its first line even though the saved state hides the duplicate.
 
+I also checked this on our own lab graph. I put a print above `interrupt()` and saw it once when the first process paused and again when the second process resumed. The final state showed one submission with the edited fee.
+
+### Homework
+
+I ran `03_homework.py` with a simulated search timeout. The first search and both retries timed out, so the graph used the keyword fallback. The OpenTelemetry trace in `artifacts/week08_homework_trace.txt` shows the retries, fallback, and approval gate in the same run.
+
+I left the approval unanswered. After three seconds the decision was `timeout`, and the case was not submitted. This protects the resident and the commune from a submission nobody approved.
+
+The fault harness can repeat the failures we set up, but it cannot show how a real service behaves when many people use it at the same time.
+
+`python -m project.verify` passed with 762 trace records and a valid gold set.
+
 ### Deferred
 
-The OpenTelemetry trace homework is not done yet
+The OpenTelemetry trace homework is not done yet -> done on 2026-12-03
 
 # Week 9, the vision step
 
