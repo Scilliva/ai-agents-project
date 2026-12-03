@@ -621,6 +621,8 @@ In my comparison, recall returned "reported a broken heater" twice, so the "memo
 
 At four hundred facts in the store, search still returns at most three facts, but scans the store linearly before ranking matches.
 
+k = 3. In my test on 2026-12-03 with qwen2.5:7b, search returned two facts. The same question used 38 input tokens without memory and 53 with memory, so those two facts added 15 input tokens.
+
 ### 4. Memory off against memory on
 
 | | tokens | turns to finish |
@@ -646,9 +648,8 @@ The error the session-mode server returned, quoted exactly:
 
 Why the two-server handle demonstration does not prove this on its own:
 
-Each client call opens a fresh connection, while both server instances read
-the same file-backed store. That demonstrates shared persistence, not whether
-the protocol carries a session.
+Each client call opens a fresh connection, while both server instances read the same file-backed store. That demonstrates shared persistence, not whether the protocol carries a session.
+
 
 ### 6. What forget does not reach
 
@@ -660,9 +661,27 @@ therefore also requires handling those conversation records separately.
 running conversation's messages is still there. Say what that means for a
 resident who asks you to delete something.]
 
+### A2A demonstration
+
+I added this section to answer Checkpoint 3 of the Week 6 checklist. The decision template has no section for the demo.
+
+1. **Did I run the demo?** Yes, I ran the supplied demo on 2026-12-03.
+2. **What card field did the client read, and why was question two never sent?** The client read `skills`. The agent offered `translate`, so the client handled the summarization question locally.
+3. **What states did the task pass through, and where did the artifact appear?** The client sent the translation task and got back `completed`. The output only showed the final state. The French translation was in `artifact.parts[0].text`.
+4. **What happened on failure and timeout, and why keep the task ID?** On failure, the server returned `failed` and the demo printed that it would use the local glossary and mark the answer as degraded. On timeout, the client stopped waiting after two seconds and kept `task-4` so it could refer to the task later if the remote work was still running.
+5. **Why report a mismatch when there is no text part?** The client expected text. Turning the data into a string could show the resident a raw dictionary.
+
+### Homework
+
+I built a small A2A channel in `04_a2a_homework.py`. The client read the agent card, saw that the agent could translate, and sent a task. The task returned `completed` and the French translation, “heures d'ouverture”, was in the artifact.
+
+I added a token check to `case_subject`. I tried the same case handle twice. The lookup without the token was denied, and the lookup with the token resolved on the second server. This means knowing the handle alone is no longer enough to look up the case.
+
+I ran both checks on 2026-12-03. `python -m project.verify` passed with 762 trace records and a valid gold set.
+
 ### Deferred
 
-Building the A2A channel
+Building the A2A channel -> done on 2026-12-03
 
 ## Week 7
 

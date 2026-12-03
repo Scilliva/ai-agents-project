@@ -10,6 +10,7 @@ Three things happen here and the third is the one to watch.
 from __future__ import annotations
 
 import asyncio
+import os
 
 from mcp.client import Client
 
@@ -59,7 +60,14 @@ async def main() -> int:
         fact="reported a broken heater"))
     print(f"fact handle from :8000: {fact_handle}")
 
-    subject = text_of(await call(8001, "case_subject", handle=handle))
+    denied = await call(8001, "case_subject", handle=handle)
+    assert text_of(denied) != SUBJECT
+    print("Case lookup without a token was denied.")
+
+    subject = text_of(await call(
+        8001, "case_subject", handle=handle,
+        token=os.environ["WEEK06_CASE_TOKEN"]))
+    assert subject == SUBJECT
     print(f"case subject resolved on :8001: {subject}")
     recalled = await call(8001, "recall", subject=subject,
                           query="broken heater", k=3)

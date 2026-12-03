@@ -134,11 +134,19 @@ def open_case(subject: str) -> str:
 
 
 @app.tool()
-def case_subject(handle: str) -> str | None:
+def case_subject(handle: str, token: str = "") -> str | None:
     """Resolve a case handle to its subject, or null when it is unknown.
 
     Pass the handle on every call; the server keeps no per-client session.
     """
+    from secrets import compare_digest
+
+    expected_token = os.environ.get("WEEK06_CASE_TOKEN")
+    if not expected_token or not compare_digest(
+        token.encode("utf-8"), expected_token.encode("utf-8")
+    ):
+        return None
+    
     return MemoryStore.load().subject_of(handle)
 
 

@@ -13,10 +13,26 @@
       "text": "reported a broken heater",
       "handle": "fact-sRNsDhOHXFavuBCnbcNBo9Jj",
       "written_at": "2026-10-22T10:46:35Z"
+    },
+    {
+      "subject": "A. Muller",
+      "kind": "home",
+      "text": "reported a broken heater",
+      "handle": "fact-B9Xpke6Lrhxq6Hk-Mo4Wmrgj",
+      "written_at": "2026-12-03T12:53:45Z"
+    },
+    {
+      "subject": "A. Muller",
+      "kind": "home",
+      "text": "reported a broken heater",
+      "handle": "fact-PryDiaszoC_qsHKWRd4HaZYi",
+      "written_at": "2026-12-03T13:23:11Z"
     }
   ],
   "cases": {
     "case-8ceb8fbc97f6": "A. Muller",
-    "case-ab2fba8f8e78": "A. Muller"
+    "case-ab2fba8f8e78": "A. Muller",
+    "case-27647b92fa33": "A. Muller",
+    "case-4a6820aca46a": "A. Muller"
   }
 }
