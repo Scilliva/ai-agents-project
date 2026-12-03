@@ -1178,7 +1178,8 @@ A false pass is worse because it could give a resident an invented fee, deadline
 | the four dimensions | 0 | About 0.00015 seconds for the dimensions and accuracy after loading the reference traces. | yes |
 | the judge | 12 cases, each of which may use more than one inference request inside GEval | 57.91 seconds summed across the twelve case timers. | Replay can run on every commit. Live judging can run before release or after changes. |
 
-My local free-check run on 2026-11-24 took 1.48 seconds including startup. There were 5 passed, 1 failed, and 3 deselected. CI will record its own time after I commit and push.
+My local free-check run on 2026-11-24 took 1.48 seconds including startup. There were 5 passed, 1 failed, and 3 deselected. 
+I ran the free checks in GitHub Actions on 2026-12-03. The command took 0.54 seconds on push and 0.93 seconds on the pull request, including startup. Both runs had 5 passed, 1 failed and 3 deselected. The same predictability check failed as on my machine because only 66 of 186 unsuccessful runs flagged themselves.
 
 The dimensions timing in the table uses reference traces. The judge timing covers the twelve course examples run on 2026-11-23.
 
