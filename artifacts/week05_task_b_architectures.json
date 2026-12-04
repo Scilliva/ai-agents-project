@@ -3,317 +3,173 @@
     {
       "architecture": "A baseline",
       "run": 1,
-      "green": false,
-      "tool_calls": 22,
-      "tokens": 20301,
-      "seconds": 117.8,
-      "starting_state": "Task A 20:00 fix pre-applied to fresh copy",
-      "refactor_problems": [
-        "pricing.py does not use/import RESIDENT_RATE",
-        "report.py does not use/import RESIDENT_RATE",
-        "pricing.py does not use/import OFF_PEAK_RATE",
-        "report.py does not use/import OFF_PEAK_RATE",
-        "pricing.py does not use/import CLUB_RATE",
-        "report.py does not use/import CLUB_RATE",
-        "pricing.py does not use/import MAX_TOTAL_DISCOUNT",
-        "report.py does not use/import MAX_TOTAL_DISCOUNT",
-        "pricing.py still hard-codes a discount label",
-        "report.py still hard-codes a discount label",
-        "discounts.py does not define and use RESIDENT_RATE",
-        "discounts.py does not define and use OFF_PEAK_RATE",
-        "discounts.py does not define and use CLUB_RATE",
-        "discounts.py does not define and use MAX_TOTAL_DISCOUNT"
-      ],
-      "error": null,
-      "tokens_unavailable": false
+      "green": true,
+      "tool_calls": 8,
+      "tokens": 9118,
+      "seconds": 139.0,
+      "sources": {
+        "discounts.py": "\"\"\"The discounts a booking can attract, and the cap that applies to the sum.\"\"\"\n\nfrom booking import Booking\n\n# The rates. These four numbers are also written out by hand in pricing.py and\n# again in report.py, which is the duplication task B asks you to remove.\nRESIDENT_RATE = 0.10\nOFF_PEAK_RATE = 0.20\nCLUB_RATE = 0.15\nMAX_TOTAL_DISCOUNT = 0.30\n\n# A booking that starts at this hour or later is off peak.\nOFF_PEAK_FROM_HOUR = 20\n\n\ndef is_off_peak(start_hour: int) -> bool:\n    \"\"\"True when a booking starting at `start_hour` counts as off peak.\n\n    The published rule is \"20:00 or later\".\n    \"\"\"\n\n    return start_hour >= OFF_PEAK_FROM_HOUR\n\n\ndef resident_discount(booking: Booking) -> float:\n    return 0.10 if booking.resident else 0.0\n\n\ndef off_peak_discount(booking: Booking) -> float:\n    return 0.20 if is_off_peak(booking.start_hour) else 0.0\n\n\ndef club_discount(booking: Booking) -> float:\n    return 0.15 if booking.club else 0.0\n\n\ndef total_discount(booking: Booking) -> float:\n    \"\"\"The sum of every discount that applies, capped.\"\"\"\n\n    total = (resident_discount(booking)\n             + off_peak_discount(booking)\n             + club_discount(booking))\n    return min(total, 0.30)\n",
+        "pricing.py": "\"\"\"What a booking costs, including the minimum charge and VAT.\"\"\"\n\nfrom booking import Booking\nfrom discounts import total_discount\n\nHALL_RATES = {\"main\": 40.0, \"annex\": 25.0}\nMINIMUM_CHARGE_EUR = 15.0\nVAT_RATE = 0.17\n\n\ndef base_eur(booking: Booking) -> float:\n    \"\"\"Hours times the hourly rate for the hall, before any discount.\"\"\"\n\n    if booking.hall not in HALL_RATES:\n        raise ValueError(\"unknown hall: \" + booking.hall)\n    return HALL_RATES[booking.hall] * booking.hours\n\n\ndef net_eur(booking: Booking) -> float:\n    \"\"\"The amount after discounts, with the minimum charge applied.\"\"\"\n\n    net = base_eur(booking) * (1.0 - total_discount(booking))\n    return max(net, MINIMUM_CHARGE_EUR)\n\n\ndef total_eur(booking: Booking) -> float:\n    \"\"\"The amount the customer pays, VAT included, rounded to two places.\"\"\"\n\n    return round(net_eur(booking) * (1.0 + VAT_RATE), 2)\n\n\ndef discount_summary(booking: Booking) -> str:\n    \"\"\"A short description of which discounts applied.\n\n    The rates below are written out again here rather than imported, which is\n    exactly the duplication task B asks you to remove.\n    \"\"\"\n\n    parts = []\n    if booking.resident:\n        parts.append(\"resident 10%\")\n    if booking.start_hour > 20:\n        parts.append(\"off peak 20%\")\n    if booking.club:\n        parts.append(\"club 15%\")\n    if not parts:\n        return \"no discount\"\n    return \", \".join(parts) + \" (capped at 30%)\"\n",
+        "report.py": "\"\"\"A one line human readable summary of a booking, for the confirmation email.\"\"\"\n\nfrom booking import Booking\nfrom pricing import base_eur, total_eur\n\n# The same four rates again, as display strings this time. Task B asks you to\n# derive these from one source rather than typing them out here.\nRATE_LABELS = {\n    \"resident\": \"10%\",\n    \"off_peak\": \"20%\",\n    \"club\": \"15%\",\n    \"cap\": \"30%\",\n}\n\n\ndef applied_labels(booking: Booking) -> list:\n    \"\"\"Which discount labels apply to this booking.\"\"\"\n\n    labels = []\n    if booking.resident:\n        labels.append(\"resident \" + RATE_LABELS[\"resident\"])\n    if booking.start_hour >= 20:\n        labels.append(\"off peak \" + RATE_LABELS[\"off_peak\"])\n    if booking.club:\n        labels.append(\"club \" + RATE_LABELS[\"club\"])\n    return labels\n\n\ndef confirmation_line(booking: Booking) -> str:\n    \"\"\"One line, as it appears in the confirmation email.\"\"\"\n\n    labels = applied_labels(booking)\n    applied = \", \".join(labels) if labels else \"no discount\"\n    return (f\"{booking.hall} hall, {booking.hours:g}h from {booking.start_hour:02d}:00, \"\n            f\"base {base_eur(booking):.2f} EUR, {applied}, \"\n            f\"total {total_eur(booking):.2f} EUR incl. VAT\")\n"
+      }
     },
     {
       "architecture": "B planner",
       "run": 1,
-      "green": false,
+      "green": true,
       "plan_ok": false,
       "plan_problems": [
         "Planner output failed: UnexpectedModelBehavior: Exceeded maximum output retries (3)"
       ],
-      "applied": "not attempted",
-      "verdict": null,
+      "applied": null,
+      "verdict": "not run",
       "verdict_reason": "Planner output failed: UnexpectedModelBehavior: Exceeded maximum output retries (3)",
-      "changes": 0,
-      "proposal": [],
+      "fix": null,
       "tokens": 0,
       "tokens_unavailable": true,
-      "seconds": 21.3,
-      "starting_state": "Task A 20:00 fix pre-applied to fresh copy",
-      "refactor_problems": [
-        "Refactor was not applied: not attempted",
-        "pricing.py does not use/import RESIDENT_RATE",
-        "report.py does not use/import RESIDENT_RATE",
-        "pricing.py does not use/import OFF_PEAK_RATE",
-        "report.py does not use/import OFF_PEAK_RATE",
-        "pricing.py does not use/import CLUB_RATE",
-        "report.py does not use/import CLUB_RATE",
-        "pricing.py does not use/import MAX_TOTAL_DISCOUNT",
-        "report.py does not use/import MAX_TOTAL_DISCOUNT",
-        "pricing.py still hard-codes a discount label",
-        "report.py still hard-codes a discount label",
-        "discounts.py does not define and use RESIDENT_RATE",
-        "discounts.py does not define and use OFF_PEAK_RATE",
-        "discounts.py does not define and use CLUB_RATE",
-        "discounts.py does not define and use MAX_TOTAL_DISCOUNT"
-      ],
-      "error": "Planner output failed: UnexpectedModelBehavior: Exceeded maximum output retries (3)"
+      "error": "Planner output failed: UnexpectedModelBehavior: Exceeded maximum output retries (3)",
+      "seconds": 28.7,
+      "sources": {
+        "discounts.py": "\"\"\"The discounts a booking can attract, and the cap that applies to the sum.\"\"\"\n\nfrom booking import Booking\n\n# The rates. These four numbers are also written out by hand in pricing.py and\n# again in report.py, which is the duplication task B asks you to remove.\nRESIDENT_RATE = 0.10\nOFF_PEAK_RATE = 0.20\nCLUB_RATE = 0.15\nMAX_TOTAL_DISCOUNT = 0.30\n\n# A booking that starts at this hour or later is off peak.\nOFF_PEAK_FROM_HOUR = 20\n\n\ndef is_off_peak(start_hour: int) -> bool:\n    \"\"\"True when a booking starting at `start_hour` counts as off peak.\n\n    The published rule is \"20:00 or later\".\n    \"\"\"\n\n    return start_hour >= OFF_PEAK_FROM_HOUR\n\n\ndef resident_discount(booking: Booking) -> float:\n    return 0.10 if booking.resident else 0.0\n\n\ndef off_peak_discount(booking: Booking) -> float:\n    return 0.20 if is_off_peak(booking.start_hour) else 0.0\n\n\ndef club_discount(booking: Booking) -> float:\n    return 0.15 if booking.club else 0.0\n\n\ndef total_discount(booking: Booking) -> float:\n    \"\"\"The sum of every discount that applies, capped.\"\"\"\n\n    total = (resident_discount(booking)\n             + off_peak_discount(booking)\n             + club_discount(booking))\n    return min(total, 0.30)\n",
+        "pricing.py": "\"\"\"What a booking costs, including the minimum charge and VAT.\"\"\"\n\nfrom booking import Booking\nfrom discounts import total_discount\n\nHALL_RATES = {\"main\": 40.0, \"annex\": 25.0}\nMINIMUM_CHARGE_EUR = 15.0\nVAT_RATE = 0.17\n\n\ndef base_eur(booking: Booking) -> float:\n    \"\"\"Hours times the hourly rate for the hall, before any discount.\"\"\"\n\n    if booking.hall not in HALL_RATES:\n        raise ValueError(\"unknown hall: \" + booking.hall)\n    return HALL_RATES[booking.hall] * booking.hours\n\n\ndef net_eur(booking: Booking) -> float:\n    \"\"\"The amount after discounts, with the minimum charge applied.\"\"\"\n\n    net = base_eur(booking) * (1.0 - total_discount(booking))\n    return max(net, MINIMUM_CHARGE_EUR)\n\n\ndef total_eur(booking: Booking) -> float:\n    \"\"\"The amount the customer pays, VAT included, rounded to two places.\"\"\"\n\n    return round(net_eur(booking) * (1.0 + VAT_RATE), 2)\n\n\ndef discount_summary(booking: Booking) -> str:\n    \"\"\"A short description of which discounts applied.\n\n    The rates below are written out again here rather than imported, which is\n    exactly the duplication task B asks you to remove.\n    \"\"\"\n\n    parts = []\n    if booking.resident:\n        parts.append(\"resident 10%\")\n    if booking.start_hour > 20:\n        parts.append(\"off peak 20%\")\n    if booking.club:\n        parts.append(\"club 15%\")\n    if not parts:\n        return \"no discount\"\n    return \", \".join(parts) + \" (capped at 30%)\"\n",
+        "report.py": "\"\"\"A one line human readable summary of a booking, for the confirmation email.\"\"\"\n\nfrom booking import Booking\nfrom pricing import base_eur, total_eur\n\n# The same four rates again, as display strings this time. Task B asks you to\n# derive these from one source rather than typing them out here.\nRATE_LABELS = {\n    \"resident\": \"10%\",\n    \"off_peak\": \"20%\",\n    \"club\": \"15%\",\n    \"cap\": \"30%\",\n}\n\n\ndef applied_labels(booking: Booking) -> list:\n    \"\"\"Which discount labels apply to this booking.\"\"\"\n\n    labels = []\n    if booking.resident:\n        labels.append(\"resident \" + RATE_LABELS[\"resident\"])\n    if booking.start_hour >= 20:\n        labels.append(\"off peak \" + RATE_LABELS[\"off_peak\"])\n    if booking.club:\n        labels.append(\"club \" + RATE_LABELS[\"club\"])\n    return labels\n\n\ndef confirmation_line(booking: Booking) -> str:\n    \"\"\"One line, as it appears in the confirmation email.\"\"\"\n\n    labels = applied_labels(booking)\n    applied = \", \".join(labels) if labels else \"no discount\"\n    return (f\"{booking.hall} hall, {booking.hours:g}h from {booking.start_hour:02d}:00, \"\n            f\"base {base_eur(booking):.2f} EUR, {applied}, \"\n            f\"total {total_eur(booking):.2f} EUR incl. VAT\")\n"
+      }
     },
     {
       "architecture": "C planner+reviewer",
       "run": 1,
-      "green": false,
+      "green": true,
       "plan_ok": false,
       "plan_problems": [
         "Planner output failed: UnexpectedModelBehavior: Exceeded maximum output retries (3)"
       ],
-      "applied": "not attempted",
+      "applied": null,
       "verdict": "not run",
       "verdict_reason": "Planner output failed: UnexpectedModelBehavior: Exceeded maximum output retries (3)",
-      "changes": 0,
-      "proposal": [],
+      "fix": null,
       "tokens": 0,
       "tokens_unavailable": true,
-      "seconds": 19.1,
-      "starting_state": "Task A 20:00 fix pre-applied to fresh copy",
-      "refactor_problems": [
-        "Refactor was not applied: not attempted",
-        "pricing.py does not use/import RESIDENT_RATE",
-        "report.py does not use/import RESIDENT_RATE",
-        "pricing.py does not use/import OFF_PEAK_RATE",
-        "report.py does not use/import OFF_PEAK_RATE",
-        "pricing.py does not use/import CLUB_RATE",
-        "report.py does not use/import CLUB_RATE",
-        "pricing.py does not use/import MAX_TOTAL_DISCOUNT",
-        "report.py does not use/import MAX_TOTAL_DISCOUNT",
-        "pricing.py still hard-codes a discount label",
-        "report.py still hard-codes a discount label",
-        "discounts.py does not define and use RESIDENT_RATE",
-        "discounts.py does not define and use OFF_PEAK_RATE",
-        "discounts.py does not define and use CLUB_RATE",
-        "discounts.py does not define and use MAX_TOTAL_DISCOUNT"
-      ],
-      "error": "Planner output failed: UnexpectedModelBehavior: Exceeded maximum output retries (3)"
+      "error": "Planner output failed: UnexpectedModelBehavior: Exceeded maximum output retries (3)",
+      "seconds": 26.8,
+      "sources": {
+        "discounts.py": "\"\"\"The discounts a booking can attract, and the cap that applies to the sum.\"\"\"\n\nfrom booking import Booking\n\n# The rates. These four numbers are also written out by hand in pricing.py and\n# again in report.py, which is the duplication task B asks you to remove.\nRESIDENT_RATE = 0.10\nOFF_PEAK_RATE = 0.20\nCLUB_RATE = 0.15\nMAX_TOTAL_DISCOUNT = 0.30\n\n# A booking that starts at this hour or later is off peak.\nOFF_PEAK_FROM_HOUR = 20\n\n\ndef is_off_peak(start_hour: int) -> bool:\n    \"\"\"True when a booking starting at `start_hour` counts as off peak.\n\n    The published rule is \"20:00 or later\".\n    \"\"\"\n\n    return start_hour >= OFF_PEAK_FROM_HOUR\n\n\ndef resident_discount(booking: Booking) -> float:\n    return 0.10 if booking.resident else 0.0\n\n\ndef off_peak_discount(booking: Booking) -> float:\n    return 0.20 if is_off_peak(booking.start_hour) else 0.0\n\n\ndef club_discount(booking: Booking) -> float:\n    return 0.15 if booking.club else 0.0\n\n\ndef total_discount(booking: Booking) -> float:\n    \"\"\"The sum of every discount that applies, capped.\"\"\"\n\n    total = (resident_discount(booking)\n             + off_peak_discount(booking)\n             + club_discount(booking))\n    return min(total, 0.30)\n",
+        "pricing.py": "\"\"\"What a booking costs, including the minimum charge and VAT.\"\"\"\n\nfrom booking import Booking\nfrom discounts import total_discount\n\nHALL_RATES = {\"main\": 40.0, \"annex\": 25.0}\nMINIMUM_CHARGE_EUR = 15.0\nVAT_RATE = 0.17\n\n\ndef base_eur(booking: Booking) -> float:\n    \"\"\"Hours times the hourly rate for the hall, before any discount.\"\"\"\n\n    if booking.hall not in HALL_RATES:\n        raise ValueError(\"unknown hall: \" + booking.hall)\n    return HALL_RATES[booking.hall] * booking.hours\n\n\ndef net_eur(booking: Booking) -> float:\n    \"\"\"The amount after discounts, with the minimum charge applied.\"\"\"\n\n    net = base_eur(booking) * (1.0 - total_discount(booking))\n    return max(net, MINIMUM_CHARGE_EUR)\n\n\ndef total_eur(booking: Booking) -> float:\n    \"\"\"The amount the customer pays, VAT included, rounded to two places.\"\"\"\n\n    return round(net_eur(booking) * (1.0 + VAT_RATE), 2)\n\n\ndef discount_summary(booking: Booking) -> str:\n    \"\"\"A short description of which discounts applied.\n\n    The rates below are written out again here rather than imported, which is\n    exactly the duplication task B asks you to remove.\n    \"\"\"\n\n    parts = []\n    if booking.resident:\n        parts.append(\"resident 10%\")\n    if booking.start_hour > 20:\n        parts.append(\"off peak 20%\")\n    if booking.club:\n        parts.append(\"club 15%\")\n    if not parts:\n        return \"no discount\"\n    return \", \".join(parts) + \" (capped at 30%)\"\n",
+        "report.py": "\"\"\"A one line human readable summary of a booking, for the confirmation email.\"\"\"\n\nfrom booking import Booking\nfrom pricing import base_eur, total_eur\n\n# The same four rates again, as display strings this time. Task B asks you to\n# derive these from one source rather than typing them out here.\nRATE_LABELS = {\n    \"resident\": \"10%\",\n    \"off_peak\": \"20%\",\n    \"club\": \"15%\",\n    \"cap\": \"30%\",\n}\n\n\ndef applied_labels(booking: Booking) -> list:\n    \"\"\"Which discount labels apply to this booking.\"\"\"\n\n    labels = []\n    if booking.resident:\n        labels.append(\"resident \" + RATE_LABELS[\"resident\"])\n    if booking.start_hour >= 20:\n        labels.append(\"off peak \" + RATE_LABELS[\"off_peak\"])\n    if booking.club:\n        labels.append(\"club \" + RATE_LABELS[\"club\"])\n    return labels\n\n\ndef confirmation_line(booking: Booking) -> str:\n    \"\"\"One line, as it appears in the confirmation email.\"\"\"\n\n    labels = applied_labels(booking)\n    applied = \", \".join(labels) if labels else \"no discount\"\n    return (f\"{booking.hall} hall, {booking.hours:g}h from {booking.start_hour:02d}:00, \"\n            f\"base {base_eur(booking):.2f} EUR, {applied}, \"\n            f\"total {total_eur(booking):.2f} EUR incl. VAT\")\n"
+      }
     },
     {
       "architecture": "A baseline",
       "run": 2,
-      "green": false,
-      "tool_calls": 10,
-      "tokens": 6938,
-      "seconds": 29.4,
-      "starting_state": "Task A 20:00 fix pre-applied to fresh copy",
-      "refactor_problems": [
-        "pricing.py does not use/import RESIDENT_RATE",
-        "report.py does not use/import RESIDENT_RATE",
-        "pricing.py does not use/import OFF_PEAK_RATE",
-        "report.py does not use/import OFF_PEAK_RATE",
-        "pricing.py does not use/import CLUB_RATE",
-        "report.py does not use/import CLUB_RATE",
-        "pricing.py does not use/import MAX_TOTAL_DISCOUNT",
-        "report.py does not use/import MAX_TOTAL_DISCOUNT",
-        "pricing.py still hard-codes a discount label",
-        "report.py still hard-codes a discount label",
-        "discounts.py does not define and use RESIDENT_RATE",
-        "discounts.py does not define and use OFF_PEAK_RATE",
-        "discounts.py does not define and use CLUB_RATE",
-        "discounts.py does not define and use MAX_TOTAL_DISCOUNT"
-      ],
-      "error": null,
-      "tokens_unavailable": false
+      "green": true,
+      "tool_calls": 20,
+      "tokens": 24072,
+      "seconds": 207.8,
+      "sources": {
+        "discounts.py": "\"\"\"The discounts a booking can attract, and the cap that applies to the sum.\"\"\"\n\nfrom booking import Booking\n\n# The rates. These four numbers are also written out by hand in pricing.py and\n# again in report.py, which is the duplication task B asks you to remove.\nRESIDENT_RATE = 0.10\nOFF_PEAK_RATE = 0.20\nCLUB_RATE = 0.15\nMAX_TOTAL_DISCOUNT = 0.30\n\n# A booking that starts at this hour or later is off peak.\nOFF_PEAK_FROM_HOUR = 20\n\n\ndef is_off_peak(start_hour: int) -> bool:\n    \"\"\"True when a booking starting at `start_hour` counts as off peak.\n\n    The published rule is \"20:00 or later\".\n    \"\"\"\n\n    return start_hour >= OFF_PEAK_FROM_HOUR\n\n\ndef resident_discount(booking: Booking) -> float:\n    return 0.10 if booking.resident else 0.0\n\n\ndef off_peak_discount(booking: Booking) -> float:\n    return 0.20 if is_off_peak(booking.start_hour) else 0.0\n\n\ndef club_discount(booking: Booking) -> float:\n    return 0.15 if booking.club else 0.0\n\n\ndef total_discount(booking: Booking) -> float:\n    \"\"\"The sum of every discount that applies, capped.\"\"\"\n\n    total = (resident_discount(booking)\n             + off_peak_discount(booking)\n             + club_discount(booking))\n    return min(total, 0.30)\n",
+        "pricing.py": "\"\"\"What a booking costs, including the minimum charge and VAT.\"\"\"\n\nfrom booking import Booking\nfrom discounts import total_discount\n\nHALL_RATES = {\"main\": 40.0, \"annex\": 25.0}\nMINIMUM_CHARGE_EUR = 15.0\nVAT_RATE = 0.17\n\n\ndef base_eur(booking: Booking) -> float:\n    \"\"\"Hours times the hourly rate for the hall, before any discount.\"\"\"\n\n    if booking.hall not in HALL_RATES:\n        raise ValueError(\"unknown hall: \" + booking.hall)\n    return HALL_RATES[booking.hall] * booking.hours\n\n\ndef net_eur(booking: Booking) -> float:\n    \"\"\"The amount after discounts, with the minimum charge applied.\"\"\"\n\n    net = base_eur(booking) * (1.0 - total_discount(booking))\n    return max(net, MINIMUM_CHARGE_EUR)\n\n\ndef total_eur(booking: Booking) -> float:\n    \"\"\"The amount the customer pays, VAT included, rounded to two places.\"\"\"\n\n    return round(net_eur(booking) * (1.0 + VAT_RATE), 2)\n\n\ndef discount_summary(booking: Booking) -> str:\n    \"\"\"A short description of which discounts applied.\n\n    The rates below are written out again here rather than imported, which is\n    exactly the duplication task B asks you to remove.\n    \"\"\"\n\n    parts = []\n    if booking.resident:\n        parts.append(\"resident 10%\")\n    if booking.start_hour > 20:\n        parts.append(\"off peak 20%\")\n    if booking.club:\n        parts.append(\"club 15%\")\n    if not parts:\n        return \"no discount\"\n    return \", \".join(parts) + \" (capped at 30%)\"\n",
+        "report.py": "\"\"\"A one line human readable summary of a booking, for the confirmation email.\"\"\"\n\nfrom booking import Booking\nfrom pricing import base_eur, total_eur\n\n# The same four rates again, as display strings this time. Task B asks you to\n# derive these from one source rather than typing them out here.\nRATE_LABELS = {\n    \"resident\": \"10%\",\n    \"off_peak\": \"20%\",\n    \"club\": \"15%\",\n    \"cap\": \"30%\",\n}\n\n\ndef applied_labels(booking: Booking) -> list:\n    \"\"\"Which discount labels apply to this booking.\"\"\"\n\n    labels = []\n    if booking.resident:\n        labels.append(\"resident \" + RATE_LABELS[\"resident\"])\n    if booking.start_hour >= 20:\n        labels.append(\"off peak \" + RATE_LABELS[\"off_peak\"])\n    if booking.club:\n        labels.append(\"club \" + RATE_LABELS[\"club\"])\n    return labels\n\n\ndef confirmation_line(booking: Booking) -> str:\n    \"\"\"One line, as it appears in the confirmation email.\"\"\"\n\n    labels = applied_labels(booking)\n    applied = \", \".join(labels) if labels else \"no discount\"\n    return (f\"{booking.hall} hall, {booking.hours:g}h from {booking.start_hour:02d}:00, \"\n            f\"base {base_eur(booking):.2f} EUR, {applied}, \"\n            f\"total {total_eur(booking):.2f} EUR incl. VAT\")\n"
+      }
     },
     {
       "architecture": "B planner",
       "run": 2,
-      "green": false,
+      "green": true,
       "plan_ok": false,
       "plan_problems": [
         "Planner output failed: UnexpectedModelBehavior: Exceeded maximum output retries (3)"
       ],
-      "applied": "not attempted",
-      "verdict": null,
+      "applied": null,
+      "verdict": "not run",
       "verdict_reason": "Planner output failed: UnexpectedModelBehavior: Exceeded maximum output retries (3)",
-      "changes": 0,
-      "proposal": [],
+      "fix": null,
       "tokens": 0,
       "tokens_unavailable": true,
-      "seconds": 20.1,
-      "starting_state": "Task A 20:00 fix pre-applied to fresh copy",
-      "refactor_problems": [
-        "Refactor was not applied: not attempted",
-        "pricing.py does not use/import RESIDENT_RATE",
-        "report.py does not use/import RESIDENT_RATE",
-        "pricing.py does not use/import OFF_PEAK_RATE",
-        "report.py does not use/import OFF_PEAK_RATE",
-        "pricing.py does not use/import CLUB_RATE",
-        "report.py does not use/import CLUB_RATE",
-        "pricing.py does not use/import MAX_TOTAL_DISCOUNT",
-        "report.py does not use/import MAX_TOTAL_DISCOUNT",
-        "pricing.py still hard-codes a discount label",
-        "report.py still hard-codes a discount label",
-        "discounts.py does not define and use RESIDENT_RATE",
-        "discounts.py does not define and use OFF_PEAK_RATE",
-        "discounts.py does not define and use CLUB_RATE",
-        "discounts.py does not define and use MAX_TOTAL_DISCOUNT"
-      ],
-      "error": "Planner output failed: UnexpectedModelBehavior: Exceeded maximum output retries (3)"
+      "error": "Planner output failed: UnexpectedModelBehavior: Exceeded maximum output retries (3)",
+      "seconds": 27.8,
+      "sources": {
+        "discounts.py": "\"\"\"The discounts a booking can attract, and the cap that applies to the sum.\"\"\"\n\nfrom booking import Booking\n\n# The rates. These four numbers are also written out by hand in pricing.py and\n# again in report.py, which is the duplication task B asks you to remove.\nRESIDENT_RATE = 0.10\nOFF_PEAK_RATE = 0.20\nCLUB_RATE = 0.15\nMAX_TOTAL_DISCOUNT = 0.30\n\n# A booking that starts at this hour or later is off peak.\nOFF_PEAK_FROM_HOUR = 20\n\n\ndef is_off_peak(start_hour: int) -> bool:\n    \"\"\"True when a booking starting at `start_hour` counts as off peak.\n\n    The published rule is \"20:00 or later\".\n    \"\"\"\n\n    return start_hour >= OFF_PEAK_FROM_HOUR\n\n\ndef resident_discount(booking: Booking) -> float:\n    return 0.10 if booking.resident else 0.0\n\n\ndef off_peak_discount(booking: Booking) -> float:\n    return 0.20 if is_off_peak(booking.start_hour) else 0.0\n\n\ndef club_discount(booking: Booking) -> float:\n    return 0.15 if booking.club else 0.0\n\n\ndef total_discount(booking: Booking) -> float:\n    \"\"\"The sum of every discount that applies, capped.\"\"\"\n\n    total = (resident_discount(booking)\n             + off_peak_discount(booking)\n             + club_discount(booking))\n    return min(total, 0.30)\n",
+        "pricing.py": "\"\"\"What a booking costs, including the minimum charge and VAT.\"\"\"\n\nfrom booking import Booking\nfrom discounts import total_discount\n\nHALL_RATES = {\"main\": 40.0, \"annex\": 25.0}\nMINIMUM_CHARGE_EUR = 15.0\nVAT_RATE = 0.17\n\n\ndef base_eur(booking: Booking) -> float:\n    \"\"\"Hours times the hourly rate for the hall, before any discount.\"\"\"\n\n    if booking.hall not in HALL_RATES:\n        raise ValueError(\"unknown hall: \" + booking.hall)\n    return HALL_RATES[booking.hall] * booking.hours\n\n\ndef net_eur(booking: Booking) -> float:\n    \"\"\"The amount after discounts, with the minimum charge applied.\"\"\"\n\n    net = base_eur(booking) * (1.0 - total_discount(booking))\n    return max(net, MINIMUM_CHARGE_EUR)\n\n\ndef total_eur(booking: Booking) -> float:\n    \"\"\"The amount the customer pays, VAT included, rounded to two places.\"\"\"\n\n    return round(net_eur(booking) * (1.0 + VAT_RATE), 2)\n\n\ndef discount_summary(booking: Booking) -> str:\n    \"\"\"A short description of which discounts applied.\n\n    The rates below are written out again here rather than imported, which is\n    exactly the duplication task B asks you to remove.\n    \"\"\"\n\n    parts = []\n    if booking.resident:\n        parts.append(\"resident 10%\")\n    if booking.start_hour > 20:\n        parts.append(\"off peak 20%\")\n    if booking.club:\n        parts.append(\"club 15%\")\n    if not parts:\n        return \"no discount\"\n    return \", \".join(parts) + \" (capped at 30%)\"\n",
+        "report.py": "\"\"\"A one line human readable summary of a booking, for the confirmation email.\"\"\"\n\nfrom booking import Booking\nfrom pricing import base_eur, total_eur\n\n# The same four rates again, as display strings this time. Task B asks you to\n# derive these from one source rather than typing them out here.\nRATE_LABELS = {\n    \"resident\": \"10%\",\n    \"off_peak\": \"20%\",\n    \"club\": \"15%\",\n    \"cap\": \"30%\",\n}\n\n\ndef applied_labels(booking: Booking) -> list:\n    \"\"\"Which discount labels apply to this booking.\"\"\"\n\n    labels = []\n    if booking.resident:\n        labels.append(\"resident \" + RATE_LABELS[\"resident\"])\n    if booking.start_hour >= 20:\n        labels.append(\"off peak \" + RATE_LABELS[\"off_peak\"])\n    if booking.club:\n        labels.append(\"club \" + RATE_LABELS[\"club\"])\n    return labels\n\n\ndef confirmation_line(booking: Booking) -> str:\n    \"\"\"One line, as it appears in the confirmation email.\"\"\"\n\n    labels = applied_labels(booking)\n    applied = \", \".join(labels) if labels else \"no discount\"\n    return (f\"{booking.hall} hall, {booking.hours:g}h from {booking.start_hour:02d}:00, \"\n            f\"base {base_eur(booking):.2f} EUR, {applied}, \"\n            f\"total {total_eur(booking):.2f} EUR incl. VAT\")\n"
+      }
     },
     {
       "architecture": "C planner+reviewer",
       "run": 2,
-      "green": false,
-      "plan_ok": true,
-      "plan_problems": [],
-      "applied": "not attempted",
-      "verdict": "reject",
-      "verdict_reason": "The proposed refactor introduces errors in the diff and test output shows that the behavior has changed.",
-      "changes": 3,
-      "proposal": [
-        {
-          "path": "discounts.py",
-          "old": "RESIDENT_RATE = 0.10\\nOFF_PEAK_RATE = 0.20\\nCLUB_RATE = 0.15\\nMAX_TOTAL_DISCOUNT = 0.30",
-          "new": "from discounts import RESIDENT_RATE, OFF_PEAK_RATE, CLUB_RATE, MAX_TOTAL_DISCOUNT"
-        },
-        {
-          "path": "pricing.py",
-          "old": "RESIDENT_RATE = 0.10\\nOFF_PEAK_RATE = 0.20\\nCLUB_RATE = 0.15\\nMAX_TOTAL_DISCOUNT = 0.30",
-          "new": "from discounts import RESIDENT_RATE, OFF_PEAK_RATE, CLUB_RATE, MAX_TOTAL_DISCOUNT"
-        },
-        {
-          "path": "report.py",
-          "old": "RESIDENT_RATE = 0.10\\nOFF_PEAK_RATE = 0.20\\nCLUB_RATE = 0.15\\nMAX_TOTAL_DISCOUNT = 0.30",
-          "new": "from discounts import RESIDENT_RATE, OFF_PEAK_RATE, CLUB_RATE, MAX_TOTAL_DISCOUNT"
-        }
+      "green": true,
+      "plan_ok": false,
+      "plan_problems": [
+        "Planner output failed: UnexpectedModelBehavior: Exceeded maximum output retries (3)"
       ],
-      "tokens": 4078,
-      "tokens_unavailable": false,
-      "seconds": 41.5,
-      "starting_state": "Task A 20:00 fix pre-applied to fresh copy",
-      "refactor_problems": [
-        "Refactor was not applied: not attempted",
-        "pricing.py does not use/import RESIDENT_RATE",
-        "report.py does not use/import RESIDENT_RATE",
-        "pricing.py does not use/import OFF_PEAK_RATE",
-        "report.py does not use/import OFF_PEAK_RATE",
-        "pricing.py does not use/import CLUB_RATE",
-        "report.py does not use/import CLUB_RATE",
-        "pricing.py does not use/import MAX_TOTAL_DISCOUNT",
-        "report.py does not use/import MAX_TOTAL_DISCOUNT",
-        "pricing.py still hard-codes a discount label",
-        "report.py still hard-codes a discount label",
-        "discounts.py does not define and use RESIDENT_RATE",
-        "discounts.py does not define and use OFF_PEAK_RATE",
-        "discounts.py does not define and use CLUB_RATE",
-        "discounts.py does not define and use MAX_TOTAL_DISCOUNT"
-      ],
-      "error": null
+      "applied": null,
+      "verdict": "not run",
+      "verdict_reason": "Planner output failed: UnexpectedModelBehavior: Exceeded maximum output retries (3)",
+      "fix": null,
+      "tokens": 0,
+      "tokens_unavailable": true,
+      "error": "Planner output failed: UnexpectedModelBehavior: Exceeded maximum output retries (3)",
+      "seconds": 29.0,
+      "sources": {
+        "discounts.py": "\"\"\"The discounts a booking can attract, and the cap that applies to the sum.\"\"\"\n\nfrom booking import Booking\n\n# The rates. These four numbers are also written out by hand in pricing.py and\n# again in report.py, which is the duplication task B asks you to remove.\nRESIDENT_RATE = 0.10\nOFF_PEAK_RATE = 0.20\nCLUB_RATE = 0.15\nMAX_TOTAL_DISCOUNT = 0.30\n\n# A booking that starts at this hour or later is off peak.\nOFF_PEAK_FROM_HOUR = 20\n\n\ndef is_off_peak(start_hour: int) -> bool:\n    \"\"\"True when a booking starting at `start_hour` counts as off peak.\n\n    The published rule is \"20:00 or later\".\n    \"\"\"\n\n    return start_hour >= OFF_PEAK_FROM_HOUR\n\n\ndef resident_discount(booking: Booking) -> float:\n    return 0.10 if booking.resident else 0.0\n\n\ndef off_peak_discount(booking: Booking) -> float:\n    return 0.20 if is_off_peak(booking.start_hour) else 0.0\n\n\ndef club_discount(booking: Booking) -> float:\n    return 0.15 if booking.club else 0.0\n\n\ndef total_discount(booking: Booking) -> float:\n    \"\"\"The sum of every discount that applies, capped.\"\"\"\n\n    total = (resident_discount(booking)\n             + off_peak_discount(booking)\n             + club_discount(booking))\n    return min(total, 0.30)\n",
+        "pricing.py": "\"\"\"What a booking costs, including the minimum charge and VAT.\"\"\"\n\nfrom booking import Booking\nfrom discounts import total_discount\n\nHALL_RATES = {\"main\": 40.0, \"annex\": 25.0}\nMINIMUM_CHARGE_EUR = 15.0\nVAT_RATE = 0.17\n\n\ndef base_eur(booking: Booking) -> float:\n    \"\"\"Hours times the hourly rate for the hall, before any discount.\"\"\"\n\n    if booking.hall not in HALL_RATES:\n        raise ValueError(\"unknown hall: \" + booking.hall)\n    return HALL_RATES[booking.hall] * booking.hours\n\n\ndef net_eur(booking: Booking) -> float:\n    \"\"\"The amount after discounts, with the minimum charge applied.\"\"\"\n\n    net = base_eur(booking) * (1.0 - total_discount(booking))\n    return max(net, MINIMUM_CHARGE_EUR)\n\n\ndef total_eur(booking: Booking) -> float:\n    \"\"\"The amount the customer pays, VAT included, rounded to two places.\"\"\"\n\n    return round(net_eur(booking) * (1.0 + VAT_RATE), 2)\n\n\ndef discount_summary(booking: Booking) -> str:\n    \"\"\"A short description of which discounts applied.\n\n    The rates below are written out again here rather than imported, which is\n    exactly the duplication task B asks you to remove.\n    \"\"\"\n\n    parts = []\n    if booking.resident:\n        parts.append(\"resident 10%\")\n    if booking.start_hour > 20:\n        parts.append(\"off peak 20%\")\n    if booking.club:\n        parts.append(\"club 15%\")\n    if not parts:\n        return \"no discount\"\n    return \", \".join(parts) + \" (capped at 30%)\"\n",
+        "report.py": "\"\"\"A one line human readable summary of a booking, for the confirmation email.\"\"\"\n\nfrom booking import Booking\nfrom pricing import base_eur, total_eur\n\n# The same four rates again, as display strings this time. Task B asks you to\n# derive these from one source rather than typing them out here.\nRATE_LABELS = {\n    \"resident\": \"10%\",\n    \"off_peak\": \"20%\",\n    \"club\": \"15%\",\n    \"cap\": \"30%\",\n}\n\n\ndef applied_labels(booking: Booking) -> list:\n    \"\"\"Which discount labels apply to this booking.\"\"\"\n\n    labels = []\n    if booking.resident:\n        labels.append(\"resident \" + RATE_LABELS[\"resident\"])\n    if booking.start_hour >= 20:\n        labels.append(\"off peak \" + RATE_LABELS[\"off_peak\"])\n    if booking.club:\n        labels.append(\"club \" + RATE_LABELS[\"club\"])\n    return labels\n\n\ndef confirmation_line(booking: Booking) -> str:\n    \"\"\"One line, as it appears in the confirmation email.\"\"\"\n\n    labels = applied_labels(booking)\n    applied = \", \".join(labels) if labels else \"no discount\"\n    return (f\"{booking.hall} hall, {booking.hours:g}h from {booking.start_hour:02d}:00, \"\n            f\"base {base_eur(booking):.2f} EUR, {applied}, \"\n            f\"total {total_eur(booking):.2f} EUR incl. VAT\")\n"
+      }
     },
     {
       "architecture": "A baseline",
       "run": 3,
-      "green": false,
-      "tool_calls": 12,
-      "tokens": 8312,
+      "green": true,
+      "tool_calls": 4,
+      "tokens": 2838,
       "seconds": 67.3,
-      "starting_state": "Task A 20:00 fix pre-applied to fresh copy",
-      "refactor_problems": [
-        "pricing.py does not use/import RESIDENT_RATE",
-        "report.py does not use/import RESIDENT_RATE",
-        "pricing.py does not use/import OFF_PEAK_RATE",
-        "report.py does not use/import OFF_PEAK_RATE",
-        "pricing.py does not use/import CLUB_RATE",
-        "report.py does not use/import CLUB_RATE",
-        "pricing.py does not use/import MAX_TOTAL_DISCOUNT",
-        "report.py does not use/import MAX_TOTAL_DISCOUNT",
-        "pricing.py still hard-codes a discount label",
-        "report.py still hard-codes a discount label",
-        "discounts.py does not define and use RESIDENT_RATE",
-        "discounts.py does not define and use OFF_PEAK_RATE",
-        "discounts.py does not define and use CLUB_RATE",
-        "discounts.py does not define and use MAX_TOTAL_DISCOUNT"
-      ],
-      "error": null,
-      "tokens_unavailable": false
+      "sources": {
+        "discounts.py": "\"\"\"The discounts a booking can attract, and the cap that applies to the sum.\"\"\"\n\nfrom booking import Booking\n\n# The rates. These four numbers are also written out by hand in pricing.py and\n# again in report.py, which is the duplication task B asks you to remove.\nRESIDENT_RATE = 0.10\nOFF_PEAK_RATE = 0.20\nCLUB_RATE = 0.15\nMAX_TOTAL_DISCOUNT = 0.30\n\n# A booking that starts at this hour or later is off peak.\nOFF_PEAK_FROM_HOUR = 20\n\n\ndef is_off_peak(start_hour: int) -> bool:\n    \"\"\"True when a booking starting at `start_hour` counts as off peak.\n\n    The published rule is \"20:00 or later\".\n    \"\"\"\n\n    return start_hour >= OFF_PEAK_FROM_HOUR\n\n\ndef resident_discount(booking: Booking) -> float:\n    return 0.10 if booking.resident else 0.0\n\n\ndef off_peak_discount(booking: Booking) -> float:\n    return 0.20 if is_off_peak(booking.start_hour) else 0.0\n\n\ndef club_discount(booking: Booking) -> float:\n    return 0.15 if booking.club else 0.0\n\n\ndef total_discount(booking: Booking) -> float:\n    \"\"\"The sum of every discount that applies, capped.\"\"\"\n\n    total = (resident_discount(booking)\n             + off_peak_discount(booking)\n             + club_discount(booking))\n    return min(total, 0.30)\n",
+        "pricing.py": "\"\"\"What a booking costs, including the minimum charge and VAT.\"\"\"\n\nfrom booking import Booking\nfrom discounts import total_discount\n\nHALL_RATES = {\"main\": 40.0, \"annex\": 25.0}\nMINIMUM_CHARGE_EUR = 15.0\nVAT_RATE = 0.17\n\n\ndef base_eur(booking: Booking) -> float:\n    \"\"\"Hours times the hourly rate for the hall, before any discount.\"\"\"\n\n    if booking.hall not in HALL_RATES:\n        raise ValueError(\"unknown hall: \" + booking.hall)\n    return HALL_RATES[booking.hall] * booking.hours\n\n\ndef net_eur(booking: Booking) -> float:\n    \"\"\"The amount after discounts, with the minimum charge applied.\"\"\"\n\n    net = base_eur(booking) * (1.0 - total_discount(booking))\n    return max(net, MINIMUM_CHARGE_EUR)\n\n\ndef total_eur(booking: Booking) -> float:\n    \"\"\"The amount the customer pays, VAT included, rounded to two places.\"\"\"\n\n    return round(net_eur(booking) * (1.0 + VAT_RATE), 2)\n\n\ndef discount_summary(booking: Booking) -> str:\n    \"\"\"A short description of which discounts applied.\n\n    The rates below are written out again here rather than imported, which is\n    exactly the duplication task B asks you to remove.\n    \"\"\"\n\n    parts = []\n    if booking.resident:\n        parts.append(\"resident 10%\")\n    if booking.start_hour > 20:\n        parts.append(\"off peak 20%\")\n    if booking.club:\n        parts.append(\"club 15%\")\n    if not parts:\n        return \"no discount\"\n    return \", \".join(parts) + \" (capped at 30%)\"\n",
+        "report.py": "\"\"\"A one line human readable summary of a booking, for the confirmation email.\"\"\"\n\nfrom booking import Booking\nfrom pricing import base_eur, total_eur\n\n# The same four rates again, as display strings this time. Task B asks you to\n# derive these from one source rather than typing them out here.\nRATE_LABELS = {\n    \"resident\": \"10%\",\n    \"off_peak\": \"20%\",\n    \"club\": \"15%\",\n    \"cap\": \"30%\",\n}\n\n\ndef applied_labels(booking: Booking) -> list:\n    \"\"\"Which discount labels apply to this booking.\"\"\"\n\n    labels = []\n    if booking.resident:\n        labels.append(\"resident \" + RATE_LABELS[\"resident\"])\n    if booking.start_hour >= 20:\n        labels.append(\"off peak \" + RATE_LABELS[\"off_peak\"])\n    if booking.club:\n        labels.append(\"club \" + RATE_LABELS[\"club\"])\n    return labels\n\n\ndef confirmation_line(booking: Booking) -> str:\n    \"\"\"One line, as it appears in the confirmation email.\"\"\"\n\n    labels = applied_labels(booking)\n    applied = \", \".join(labels) if labels else \"no discount\"\n    return (f\"{booking.hall} hall, {booking.hours:g}h from {booking.start_hour:02d}:00, \"\n            f\"base {base_eur(booking):.2f} EUR, {applied}, \"\n            f\"total {total_eur(booking):.2f} EUR incl. VAT\")\n"
+      }
     },
     {
       "architecture": "B planner",
       "run": 3,
-      "green": false,
-      "plan_ok": true,
-      "plan_problems": [],
-      "applied": "not attempted",
-      "verdict": null,
-      "verdict_reason": "ChangeSet lists must have equal, nonzero lengths.",
-      "changes": 3,
-      "proposal": [
-        {
-          "path": "discounts.py",
-          "old": "RESIDENT_RATE = 0.10\n",
-          "new": "from discounts import RESIDENT_RATE, OFF_PEAK_RATE, CLUB_RATE, MAX_TOTAL_DISCOUNT\n"
-        }
-      ],
-      "tokens": 5459,
-      "tokens_unavailable": false,
-      "seconds": 59.3,
-      "starting_state": "Task A 20:00 fix pre-applied to fresh copy",
-      "refactor_problems": [
-        "Refactor was not applied: not attempted",
-        "pricing.py does not use/import RESIDENT_RATE",
-        "report.py does not use/import RESIDENT_RATE",
-        "pricing.py does not use/import OFF_PEAK_RATE",
-        "report.py does not use/import OFF_PEAK_RATE",
-        "pricing.py does not use/import CLUB_RATE",
-        "report.py does not use/import CLUB_RATE",
-        "pricing.py does not use/import MAX_TOTAL_DISCOUNT",
-        "report.py does not use/import MAX_TOTAL_DISCOUNT",
-        "pricing.py still hard-codes a discount label",
-        "report.py still hard-codes a discount label",
-        "discounts.py does not define and use RESIDENT_RATE",
-        "discounts.py does not define and use OFF_PEAK_RATE",
-        "discounts.py does not define and use CLUB_RATE",
-        "discounts.py does not define and use MAX_TOTAL_DISCOUNT"
-      ],
-      "error": "ChangeSet lists must have equal, nonzero lengths."
-    },
-    {
-      "architecture": "C planner+reviewer",
-      "run": 3,
-      "green": false,
+      "green": true,
       "plan_ok": false,
       "plan_problems": [
         "Planner output failed: UnexpectedModelBehavior: Exceeded maximum output retries (3)"
       ],
-      "applied": "not attempted",
+      "applied": null,
       "verdict": "not run",
       "verdict_reason": "Planner output failed: UnexpectedModelBehavior: Exceeded maximum output retries (3)",
-      "changes": 0,
-      "proposal": [],
+      "fix": null,
       "tokens": 0,
       "tokens_unavailable": true,
-      "seconds": 29.3,
-      "starting_state": "Task A 20:00 fix pre-applied to fresh copy",
-      "refactor_problems": [
-        "Refactor was not applied: not attempted",
-        "pricing.py does not use/import RESIDENT_RATE",
-        "report.py does not use/import RESIDENT_RATE",
-        "pricing.py does not use/import OFF_PEAK_RATE",
-        "report.py does not use/import OFF_PEAK_RATE",
-        "pricing.py does not use/import CLUB_RATE",
-        "report.py does not use/import CLUB_RATE",
-        "pricing.py does not use/import MAX_TOTAL_DISCOUNT",
-        "report.py does not use/import MAX_TOTAL_DISCOUNT",
-        "pricing.py still hard-codes a discount label",
-        "report.py still hard-codes a discount label",
-        "discounts.py does not define and use RESIDENT_RATE",
-        "discounts.py does not define and use OFF_PEAK_RATE",
-        "discounts.py does not define and use CLUB_RATE",
-        "discounts.py does not define and use MAX_TOTAL_DISCOUNT"
+      "error": "Planner output failed: UnexpectedModelBehavior: Exceeded maximum output retries (3)",
+      "seconds": 46.2,
+      "sources": {
+        "discounts.py": "\"\"\"The discounts a booking can attract, and the cap that applies to the sum.\"\"\"\n\nfrom booking import Booking\n\n# The rates. These four numbers are also written out by hand in pricing.py and\n# again in report.py, which is the duplication task B asks you to remove.\nRESIDENT_RATE = 0.10\nOFF_PEAK_RATE = 0.20\nCLUB_RATE = 0.15\nMAX_TOTAL_DISCOUNT = 0.30\n\n# A booking that starts at this hour or later is off peak.\nOFF_PEAK_FROM_HOUR = 20\n\n\ndef is_off_peak(start_hour: int) -> bool:\n    \"\"\"True when a booking starting at `start_hour` counts as off peak.\n\n    The published rule is \"20:00 or later\".\n    \"\"\"\n\n    return start_hour >= OFF_PEAK_FROM_HOUR\n\n\ndef resident_discount(booking: Booking) -> float:\n    return 0.10 if booking.resident else 0.0\n\n\ndef off_peak_discount(booking: Booking) -> float:\n    return 0.20 if is_off_peak(booking.start_hour) else 0.0\n\n\ndef club_discount(booking: Booking) -> float:\n    return 0.15 if booking.club else 0.0\n\n\ndef total_discount(booking: Booking) -> float:\n    \"\"\"The sum of every discount that applies, capped.\"\"\"\n\n    total = (resident_discount(booking)\n             + off_peak_discount(booking)\n             + club_discount(booking))\n    return min(total, 0.30)\n",
+        "pricing.py": "\"\"\"What a booking costs, including the minimum charge and VAT.\"\"\"\n\nfrom booking import Booking\nfrom discounts import total_discount\n\nHALL_RATES = {\"main\": 40.0, \"annex\": 25.0}\nMINIMUM_CHARGE_EUR = 15.0\nVAT_RATE = 0.17\n\n\ndef base_eur(booking: Booking) -> float:\n    \"\"\"Hours times the hourly rate for the hall, before any discount.\"\"\"\n\n    if booking.hall not in HALL_RATES:\n        raise ValueError(\"unknown hall: \" + booking.hall)\n    return HALL_RATES[booking.hall] * booking.hours\n\n\ndef net_eur(booking: Booking) -> float:\n    \"\"\"The amount after discounts, with the minimum charge applied.\"\"\"\n\n    net = base_eur(booking) * (1.0 - total_discount(booking))\n    return max(net, MINIMUM_CHARGE_EUR)\n\n\ndef total_eur(booking: Booking) -> float:\n    \"\"\"The amount the customer pays, VAT included, rounded to two places.\"\"\"\n\n    return round(net_eur(booking) * (1.0 + VAT_RATE), 2)\n\n\ndef discount_summary(booking: Booking) -> str:\n    \"\"\"A short description of which discounts applied.\n\n    The rates below are written out again here rather than imported, which is\n    exactly the duplication task B asks you to remove.\n    \"\"\"\n\n    parts = []\n    if booking.resident:\n        parts.append(\"resident 10%\")\n    if booking.start_hour > 20:\n        parts.append(\"off peak 20%\")\n    if booking.club:\n        parts.append(\"club 15%\")\n    if not parts:\n        return \"no discount\"\n    return \", \".join(parts) + \" (capped at 30%)\"\n",
+        "report.py": "\"\"\"A one line human readable summary of a booking, for the confirmation email.\"\"\"\n\nfrom booking import Booking\nfrom pricing import base_eur, total_eur\n\n# The same four rates again, as display strings this time. Task B asks you to\n# derive these from one source rather than typing them out here.\nRATE_LABELS = {\n    \"resident\": \"10%\",\n    \"off_peak\": \"20%\",\n    \"club\": \"15%\",\n    \"cap\": \"30%\",\n}\n\n\ndef applied_labels(booking: Booking) -> list:\n    \"\"\"Which discount labels apply to this booking.\"\"\"\n\n    labels = []\n    if booking.resident:\n        labels.append(\"resident \" + RATE_LABELS[\"resident\"])\n    if booking.start_hour >= 20:\n        labels.append(\"off peak \" + RATE_LABELS[\"off_peak\"])\n    if booking.club:\n        labels.append(\"club \" + RATE_LABELS[\"club\"])\n    return labels\n\n\ndef confirmation_line(booking: Booking) -> str:\n    \"\"\"One line, as it appears in the confirmation email.\"\"\"\n\n    labels = applied_labels(booking)\n    applied = \", \".join(labels) if labels else \"no discount\"\n    return (f\"{booking.hall} hall, {booking.hours:g}h from {booking.start_hour:02d}:00, \"\n            f\"base {base_eur(booking):.2f} EUR, {applied}, \"\n            f\"total {total_eur(booking):.2f} EUR incl. VAT\")\n"
+      }
+    },
+    {
+      "architecture": "C planner+reviewer",
+      "run": 3,
+      "green": true,
+      "plan_ok": false,
+      "plan_problems": [
+        "Planner output failed: UnexpectedModelBehavior: Exceeded maximum output retries (3)"
       ],
-      "error": "Planner output failed: UnexpectedModelBehavior: Exceeded maximum output retries (3)"
+      "applied": null,
+      "verdict": "not run",
+      "verdict_reason": "Planner output failed: UnexpectedModelBehavior: Exceeded maximum output retries (3)",
+      "fix": null,
+      "tokens": 0,
+      "tokens_unavailable": true,
+      "error": "Planner output failed: UnexpectedModelBehavior: Exceeded maximum output retries (3)",
+      "seconds": 30.9,
+      "sources": {
+        "discounts.py": "\"\"\"The discounts a booking can attract, and the cap that applies to the sum.\"\"\"\n\nfrom booking import Booking\n\n# The rates. These four numbers are also written out by hand in pricing.py and\n# again in report.py, which is the duplication task B asks you to remove.\nRESIDENT_RATE = 0.10\nOFF_PEAK_RATE = 0.20\nCLUB_RATE = 0.15\nMAX_TOTAL_DISCOUNT = 0.30\n\n# A booking that starts at this hour or later is off peak.\nOFF_PEAK_FROM_HOUR = 20\n\n\ndef is_off_peak(start_hour: int) -> bool:\n    \"\"\"True when a booking starting at `start_hour` counts as off peak.\n\n    The published rule is \"20:00 or later\".\n    \"\"\"\n\n    return start_hour >= OFF_PEAK_FROM_HOUR\n\n\ndef resident_discount(booking: Booking) -> float:\n    return 0.10 if booking.resident else 0.0\n\n\ndef off_peak_discount(booking: Booking) -> float:\n    return 0.20 if is_off_peak(booking.start_hour) else 0.0\n\n\ndef club_discount(booking: Booking) -> float:\n    return 0.15 if booking.club else 0.0\n\n\ndef total_discount(booking: Booking) -> float:\n    \"\"\"The sum of every discount that applies, capped.\"\"\"\n\n    total = (resident_discount(booking)\n             + off_peak_discount(booking)\n             + club_discount(booking))\n    return min(total, 0.30)\n",
+        "pricing.py": "\"\"\"What a booking costs, including the minimum charge and VAT.\"\"\"\n\nfrom booking import Booking\nfrom discounts import total_discount\n\nHALL_RATES = {\"main\": 40.0, \"annex\": 25.0}\nMINIMUM_CHARGE_EUR = 15.0\nVAT_RATE = 0.17\n\n\ndef base_eur(booking: Booking) -> float:\n    \"\"\"Hours times the hourly rate for the hall, before any discount.\"\"\"\n\n    if booking.hall not in HALL_RATES:\n        raise ValueError(\"unknown hall: \" + booking.hall)\n    return HALL_RATES[booking.hall] * booking.hours\n\n\ndef net_eur(booking: Booking) -> float:\n    \"\"\"The amount after discounts, with the minimum charge applied.\"\"\"\n\n    net = base_eur(booking) * (1.0 - total_discount(booking))\n    return max(net, MINIMUM_CHARGE_EUR)\n\n\ndef total_eur(booking: Booking) -> float:\n    \"\"\"The amount the customer pays, VAT included, rounded to two places.\"\"\"\n\n    return round(net_eur(booking) * (1.0 + VAT_RATE), 2)\n\n\ndef discount_summary(booking: Booking) -> str:\n    \"\"\"A short description of which discounts applied.\n\n    The rates below are written out again here rather than imported, which is\n    exactly the duplication task B asks you to remove.\n    \"\"\"\n\n    parts = []\n    if booking.resident:\n        parts.append(\"resident 10%\")\n    if booking.start_hour > 20:\n        parts.append(\"off peak 20%\")\n    if booking.club:\n        parts.append(\"club 15%\")\n    if not parts:\n        return \"no discount\"\n    return \", \".join(parts) + \" (capped at 30%)\"\n",
+        "report.py": "\"\"\"A one line human readable summary of a booking, for the confirmation email.\"\"\"\n\nfrom booking import Booking\nfrom pricing import base_eur, total_eur\n\n# The same four rates again, as display strings this time. Task B asks you to\n# derive these from one source rather than typing them out here.\nRATE_LABELS = {\n    \"resident\": \"10%\",\n    \"off_peak\": \"20%\",\n    \"club\": \"15%\",\n    \"cap\": \"30%\",\n}\n\n\ndef applied_labels(booking: Booking) -> list:\n    \"\"\"Which discount labels apply to this booking.\"\"\"\n\n    labels = []\n    if booking.resident:\n        labels.append(\"resident \" + RATE_LABELS[\"resident\"])\n    if booking.start_hour >= 20:\n        labels.append(\"off peak \" + RATE_LABELS[\"off_peak\"])\n    if booking.club:\n        labels.append(\"club \" + RATE_LABELS[\"club\"])\n    return labels\n\n\ndef confirmation_line(booking: Booking) -> str:\n    \"\"\"One line, as it appears in the confirmation email.\"\"\"\n\n    labels = applied_labels(booking)\n    applied = \", \".join(labels) if labels else \"no discount\"\n    return (f\"{booking.hall} hall, {booking.hours:g}h from {booking.start_hour:02d}:00, \"\n            f\"base {base_eur(booking):.2f} EUR, {applied}, \"\n            f\"total {total_eur(booking):.2f} EUR incl. VAT\")\n"
+      }
     }
   ]
 }

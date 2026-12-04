@@ -94,9 +94,10 @@ def main() -> int:
             gold_id = getattr(gold_annotation, "id", doc_id)
 
         behavior = (
-            "Extracts category, urgency, due_date, and quote verbatim from the text. "
-            "due_date is None if no specific ISO date is mentioned. "
-            "quote must be a substring of the source text."
+            f"Extract category {expected_dict['category']!r}, "
+            f"urgency {expected_dict['urgency']!r}, "
+            f"and due_date {expected_dict['due_date']!r}; "
+            "copy a quote verbatim from the source that supports urgency."
         )
         
         lang_tag = "en" if isinstance(raw_doc, str) else raw_doc.lang
@@ -111,14 +112,20 @@ def main() -> int:
         }
         gold_cases.append(case)
 
-    gold_set = {
-        "name": "week02_zero_shot_gold",
-        "description": "Gold standard annotations for the 10-document zero-shot baseline.",
-        "cases": gold_cases
-    }
+    import json
+    from project.trace import repo_root
+
+    gold_path = repo_root() / "artifacts/goldset.json"
+    gold_set = {"schema_version": 1, "cases": []}
+    if gold_path.exists():
+        gold_set = json.loads(gold_path.read_text(encoding="utf-8"))
+
+    gold_set["cases"] = [
+        case for case in gold_set["cases"]
+        if case["week_added"] != 2
+    ] + gold_cases
 
     write_json("artifacts/goldset.json", gold_set)
-
     return 0
 
 if __name__ == "__main__":

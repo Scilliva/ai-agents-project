@@ -2,6 +2,7 @@
 
     python 01_compare.py --replay
     python 01_compare.py --runs 3
+    python 01_compare.py --task B --runs 3
 
 Same task, same repository, same verifier, one variable: how much
 architecture sits between the model and the edit.
@@ -19,7 +20,8 @@ import argparse
 import asyncio
 import time
 
-from agents import Verdict, baseline, propose, reviewer, validate_plan
+from agents import (Verdict, baseline, propose, reviewer, validate_plan,
+                    refactor_baseline, refactor_reviewer)
 from repo import Work, apply_fix, diff_summary, run_tests
 
 from project.contracts import GoldCase, GoldSet
@@ -32,24 +34,53 @@ TASK = ("A test is failing. The off-peak discount is meant to apply to "
         "bookings that start at 20:00 or later, but a booking starting "
         "exactly at 20:00 does not receive it. Fix the bug. Do not change "
         "any test file.")
-def record(arch: str, run_index: int, outcome: str, **notes) -> None:
+
+
+TASK_B = (
+    "Refactor discounts.py, pricing.py and report.py so discount calculations "
+    "and percentage labels derive from RESIDENT_RATE, OFF_PEAK_RATE, "
+    "CLUB_RATE and MAX_TOTAL_DISCOUNT in discounts.py. Remove duplicated "
+    "rate values. Preserve behaviour and do not edit tests. The 20:00 bug "
+    "is already fixed. Verify the refactoring with the tests."
+)
+REFACTOR_FILES = ("discounts.py", "pricing.py", "report.py")
+
+
+def fresh_work(task_b: bool) -> Work:
+    work = Work.fresh()
+    if task_b:
+        applied = apply_fix(
+            work, "discounts.py",
+            "return start_hour > OFF_PEAK_FROM_HOUR",
+            "return start_hour >= OFF_PEAK_FROM_HOUR",
+        )
+        if applied != "applied":
+            work.cleanup()
+            raise RuntimeError("Could not prepare the Task B starting copy.")
+    return work
+
+
+def record(arch: str, run_index: int, outcome: str,
+           task_b: bool = False, **notes) -> None:
     rec = TraceRecorder(
-        week=5, case_id=f"{arch}-run{run_index}",
+        week=5, case_id=("W5-refactor" if task_b
+                         else f"{arch}-run{run_index}"),
         conditions=local_conditions("qwen2.5:7b", temperature=0.0,
                                     architecture=arch),
-        user_input=TASK)
+        user_input=TASK_B if task_b else TASK)
     with rec.step("check", "run_tests") as span:
         span.detail(**{k: str(v)[:200] for k, v in notes.items()})
     rec.finish(output=str(notes.get("fix", "")), outcome=outcome, **{
         k: str(v)[:300] for k, v in notes.items()})
 
 
-async def run_baseline(index: int) -> dict:
-    work = Work.fresh()
+async def run_baseline(index: int, task_b: bool = False) -> dict:
+    work = fresh_work(task_b)
     t0 = time.perf_counter()
     calls = 0
     try:
-        r = await baseline.run(TASK, deps=work)
+        selected_baseline = refactor_baseline if task_b else baseline
+        r = await selected_baseline.run(TASK_B if task_b else TASK, deps=work)
         calls = sum(1 for m in r.all_messages() for p in m.parts
                     if getattr(p, "tool_name", None))
         tokens = r.usage.total_tokens or 0
@@ -60,15 +91,20 @@ async def run_baseline(index: int) -> dict:
     row = {"architecture": "A baseline", "run": index, "green": green,
            "tool_calls": calls, "tokens": tokens,
            "seconds": round(time.perf_counter() - t0, 1)}
-    record("A-baseline", index, "ok" if green else "error", **row)
+    if task_b:
+        row["sources"] = {name: work.read(name) for name in REFACTOR_FILES}
+    record("A baseline" if task_b else "A-baseline", index,
+           "ok" if green else "error", task_b=task_b, **row)
     work.cleanup()
     return row
 
 
-async def run_planned(index: int, with_reviewer: bool) -> dict:
-    work = Work.fresh()
+async def run_planned(index: int, with_reviewer: bool,
+                      task_b: bool = False) -> dict:
+    work = fresh_work(task_b)
     t0 = time.perf_counter()
-    out = await propose(work, TASK, use_plan=True)
+    out = await propose(work, TASK_B if task_b else TASK,
+                        use_plan=True, refactor=task_b)
     fix = out["fix"]
 
     if fix is None:
@@ -83,23 +119,37 @@ async def run_planned(index: int, with_reviewer: bool) -> dict:
                "tokens_unavailable": out.get("tokens_unavailable", False),
                "error": out.get("error"),
                "seconds": round(time.perf_counter() - t0, 1)}
+        if task_b:
+            row["sources"] = {name: work.read(name) for name in REFACTOR_FILES}
+            row["verdict_reason"] = (out.get("error") or
+                                     "; ".join(out["plan_problems"]))
         record(row["architecture"], index,
-               "ok" if green else "error", **row)
+               "ok" if green else "error", task_b=task_b, **row)
         work.cleanup()
         return row
 
+    fixes = fix.changes if task_b else [fix]
     verdict = None
     if with_reviewer:
-        diff = diff_summary(work, fix.path, fix.old_line, fix.new_line)
-        failing = run_tests(work).output
-        r = await reviewer.run(f"Proposed change:\n{diff}\n\n"
-                               f"Failing test output:\n{failing}")
+        diff = "\n\n".join(
+            diff_summary(work, item.path, item.old_line, item.new_line)
+            for item in fixes
+        )
+        test_output = run_tests(work).output
+        test_label = "Test output" if task_b else "Failing test output"
+        selected_reviewer = refactor_reviewer if task_b else reviewer
+        r = await selected_reviewer.run(
+            f"Proposed change:\n{diff}\n\n{test_label}:\n{test_output}"
+        )
         verdict = r.output
         out["tokens"] += r.usage.total_tokens or 0
 
     applied = "not attempted"
     if verdict is None or verdict.decision == "approve":
-        applied = apply_fix(work, fix.path, fix.old_line, fix.new_line)
+        for item in fixes:
+            applied = apply_fix(work, item.path, item.old_line, item.new_line)
+            if applied != "applied":
+                break
     green = run_tests(work).passed
 
     row = {"architecture": "C planner+reviewer" if with_reviewer
@@ -108,30 +158,37 @@ async def run_planned(index: int, with_reviewer: bool) -> dict:
            "applied": applied,
            "verdict": verdict.decision if verdict else None,
            "verdict_reason": verdict.reason if verdict else None,
-           "fix": f"{fix.path}: {fix.old_line.strip()} -> "
-                  f"{fix.new_line.strip()}",
+           "fix": "\n".join(
+               f"{item.path}: {item.old_line.strip()} -> {item.new_line.strip()}"
+               for item in fixes),
            "tokens": out["tokens"],
            "seconds": round(time.perf_counter() - t0, 1)}
-    record(row["architecture"], index, "ok" if green else "error", **row)
+    if task_b:
+        row["sources"] = {name: work.read(name) for name in REFACTOR_FILES}
+    record(row["architecture"], index, "ok" if green else "error",
+           task_b=task_b, **row)
     work.cleanup()
     return row
 
 
-async def main_async(runs: int) -> list[dict]:
+async def main_async(runs: int, task_b: bool = False) -> list[dict]:
     rows = []
     for i in range(1, runs + 1):
-        rows.append(await run_baseline(i))
-        rows.append(await run_planned(i, with_reviewer=False))
-        rows.append(await run_planned(i, with_reviewer=True))
+        rows.append(await run_baseline(i, task_b=task_b))
+        rows.append(await run_planned(i, with_reviewer=False, task_b=task_b))
+        rows.append(await run_planned(i, with_reviewer=True, task_b=task_b))
     return rows
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", type=int, default=3)
+    ap.add_argument("--task", choices=("A", "B"), default="A")
     ap.add_argument("--replay", action="store_true",
                     help="read the recorded reference runs instead of calling")
     args = ap.parse_args()
+    if args.task == "B" and args.replay:
+        ap.error("The supplied recording covers Task A only.")
 
     if args.replay:
         from pathlib import Path
@@ -144,7 +201,7 @@ def main() -> int:
               f"recorded {payload['meta']['recorded_at']}\n")
         rows = payload["rows"]
     else:
-        rows = asyncio.run(main_async(args.runs))
+        rows = asyncio.run(main_async(args.runs, task_b=args.task == "B"))
 
     by_arch: dict[str, list[dict]] = {}
     for row in rows:
@@ -152,7 +209,10 @@ def main() -> int:
         row.setdefault("run", len(group) + 1)
         group.append(row)
 
-    print(f"{'architecture':<22}{'green':>8}{'tokens':>10}{'seconds':>9}")
+    result_label = "tests" if args.task == "B" else "green"
+    print(f"{'architecture':<22}{result_label:>8}{'tokens':>10}{'seconds':>9}")
+    if args.task == "B":
+        print("Task B counts passing tests; inspect saved sources to judge refactoring.")
     print("-" * 50)
     for arch, group in by_arch.items():
         green = sum(bool(r["green"]) for r in group)
@@ -213,7 +273,9 @@ def main() -> int:
             v = f"  reviewer={row['verdict']}" if row.get("verdict") else ""
             print(f"  [{flag}] {row['architecture']:<20} {row['fix'][:64]}{v}")
 
-    write_json("artifacts/week05_architectures.json", {"rows": rows})
+    result_path = ("artifacts/week05_task_b_architectures.json"
+                   if args.task == "B" else "artifacts/week05_architectures.json")
+    write_json(result_path, {"rows": rows})
 
     # TODO 7. Two cases enter the gold set.
     #

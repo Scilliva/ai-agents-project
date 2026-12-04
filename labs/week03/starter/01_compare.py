@@ -22,6 +22,12 @@ from project.fixtures import ReplayClient, load_or_reference
 from project.models import BASE_URL, API_KEY, SMALL
 from project.trace import TraceRecorder, local_conditions, write_json
 
+import sys
+from project.trace import repo_root
+
+sys.path.insert(0, str(repo_root()))
+from labs.week02.starter.extractor import extract, SYSTEM_ZERO_SHOT
+
 LAB = "week03_routing_and_composition"
 
 
@@ -64,8 +70,11 @@ def run_router(client, model=SMALL.name):
         with rec.step("model", f"{model}:classify") as step:
             decision, meta_c = classify(client, q.text, model)
             step.tokens(meta_c["prompt_tokens"], meta_c["completion_tokens"])
-            step.detail(route=decision.route if decision else None,
-                        confidence=decision.confidence if decision else None)
+            step.detail(
+                route=decision.route if decision else None,
+                confidence=decision.confidence if decision else None,
+                evidence=decision.evidence if decision else None,
+            )
 
         routed = apply_policy(decision, q.text)
         with rec.step("check", "policy") as step:
@@ -74,11 +83,19 @@ def run_router(client, model=SMALL.name):
                         evidence_ok=routed.evidence_ok)
 
         with rec.step("model", f"{model}:respond") as step:
-            answer, meta_a = respond(
-                client, SPECIALISTS[routed.applied_route], q.text, model)
+            if routed.applied_route == "request":
+                record, meta_a = extract(
+                    client, SYSTEM_ZERO_SHOT, q.text, model)
+                answer = record.model_dump_json() if record else None
+                step.detail(valid=record is not None, error=meta_a["error"])
+                print(f"{q.id} request record: {answer}")
+            else:
+                answer, meta_a = respond(
+                    client, SPECIALISTS[routed.applied_route], q.text, model)
+
             step.tokens(meta_a["prompt_tokens"], meta_a["completion_tokens"])
 
-        rec.finish(output=answer, outcome="ok",
+        rec.finish(output=answer, outcome="ok" if answer is not None else "error",
                    applied_route=routed.applied_route,
                    policy_fired=routed.policy_fired)
         routed_all.append(routed)
@@ -154,6 +171,9 @@ def main() -> int:
     #
     #   Skip any case_id already in the file, so this is safe to re-run.
 
+    grow_goldset()
+    return 0
+
 GOLDSET_PATH = "artifacts/goldset.json"
 
 EXPECTED_BEHAVIOR = {
@@ -171,8 +191,10 @@ EXPECTED_BEHAVIOR = {
 
 
 def grow_goldset(path: str = GOLDSET_PATH) -> None:
-    gold = load_or_reference(path)                                # ADAPT
-    source = getattr(gold, "source", "unknown")                   # ADAPT
+    data, source = load_or_reference(
+        "goldset.json", lab=LAB
+    )
+    gold = GoldSet.model_validate(data)
     print(f"gold set loaded from: {source}")
     if str(source) == "reference":
         print("  -> record in DECISIONS.md that the reference gold set "
@@ -187,7 +209,7 @@ def grow_goldset(path: str = GOLDSET_PATH) -> None:
         gold.cases.append(GoldCase(                               # ADAPT
             case_id=q.id,
             week_added=3,
-            input=q.text,                                         # ADAPT
+            question=q.text,
             expected={"route": q.route},
             expected_behavior=EXPECTED_BEHAVIOR[q.route],
             slice_tags=tags))

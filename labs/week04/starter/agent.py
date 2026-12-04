@@ -18,6 +18,7 @@ from tools import SCHEMAS as ANTHROPIC_SCHEMAS
 from tools import compute, search_services
 
 from project.models import LARGE
+from project.trace import TraceRecorder, local_conditions
 
 
 # --------------------------------------------------------------------------
@@ -144,6 +145,18 @@ def run_task(client, task, model: str = LARGE.name,
              use_tools: bool = True) -> Run:
     run = Run(task_id=task.id)
     t0 = time.perf_counter()
+    rec = TraceRecorder(
+        week=week,
+        case_id=task.id,
+        conditions=local_conditions(
+            model, temperature=0.0,
+            max_steps=max_steps,
+            stall_limit=stall_limit,
+            use_tools=use_tools,
+            system=system,
+        ),
+        user_input=task.question,
+    )
 
     messages = [{"role": "system", "content": system},
                 {"role": "user", "content": task.question}]
@@ -152,8 +165,15 @@ def run_task(client, task, model: str = LARGE.name,
 
     for _ in range(max_steps):
         kwargs = {"tools": SCHEMAS} if use_tools else {}
-        resp = client.chat.completions.create(
-            model=model, messages=messages, temperature=0.0, **kwargs)
+        with rec.step("model", model) as step:
+            resp = client.chat.completions.create(
+                model=model, messages=messages, temperature=0.0, **kwargs)
+            if getattr(resp, "usage", None):
+                step.tokens(
+                    resp.usage.prompt_tokens,
+                    resp.usage.completion_tokens,
+                )
+            step.detail(finish_reason=resp.choices[0].finish_reason)
 
         run.steps += 1
         if getattr(resp, "usage", None):
@@ -182,7 +202,11 @@ def run_task(client, task, model: str = LARGE.name,
         found_new = False
         for c in calls:
             name = c.function.name
-            result, errored = run_tool_call(name, c.function.arguments)
+            with rec.step("tool", name) as step:
+                result, errored = run_tool_call(name, c.function.arguments)
+                step.detail(result=result)
+                if errored:
+                    step.failed(str(result))
 
             run.tool_calls.append(name)
             run.tool_errors += int(errored)
@@ -214,6 +238,15 @@ def run_task(client, task, model: str = LARGE.name,
         run.answer = _partial(run, f"The step limit of {max_steps} was reached")
 
     run.seconds = time.perf_counter() - t0
+    rec.finish(
+        output=run.answer,
+        outcome="degraded" if run.cap_fired else "ok",
+        steps=run.steps,
+        tool_calls=run.tool_calls,
+        cap_fired=run.cap_fired,
+        tool_errors=run.tool_errors,
+        saw_injection=run.saw_injection,
+    )
     return run
 
 

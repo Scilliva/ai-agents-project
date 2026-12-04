@@ -51,7 +51,29 @@ def variant_model(client) -> None:
     tells you something about your threshold from TODO 3a that you cannot
     unsee.
     """
-    raise NotImplementedError("TODO 8: variant A, model routing")
+    rows = []
+    for model in (SMALL, LARGE):
+        results = []
+        for query in QUERIES:
+            decision, _ = classify(client, query.text, model.name)
+            results.append(apply_policy(decision, query.text))
+
+        score = score_routes(results, QUERIES)
+        print(report(score, model.name))
+        print(f"Course-recorded resident memory: {model.resident_gb} GB\n")
+
+        rows.append({
+            "model": model.name,
+            "correct": score.hits,
+            "total": score.total,
+            "unambiguous_correct": score.unambiguous_hits,
+            "unambiguous_total": score.unambiguous_total,
+            "evidence_verbatim": score.evidence_ok,
+            "confidences": score.confidences,
+            "resident_gb_from_course": model.resident_gb,
+        })
+
+    write_json("artifacts/week03_stretch_model.json", {"rows": rows})
 
 
 def variant_voting(client, k: int = 3) -> None:

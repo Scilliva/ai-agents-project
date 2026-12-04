@@ -1,0 +1,219 @@
+{
+    "name": "search.first_attempt",
+    "context": {
+        "trace_id": "0xb749bd15a4330a2eca35a3430f204096",
+        "span_id": "0xe4240bc67d59795d",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "0xcdb8f8f1b1535e4e",
+    "start_time": "2026-12-03T13:47:42.746858Z",
+    "end_time": "2026-12-03T13:47:42.748704Z",
+    "status": {
+        "status_code": "ERROR",
+        "description": "ToolTimeout: search timed out"
+    },
+    "attributes": {
+        "attempt": 1
+    },
+    "events": [
+        {
+            "name": "exception",
+            "timestamp": "2026-12-03T13:47:42.748697Z",
+            "attributes": {
+                "exception.type": "faults.ToolTimeout",
+                "exception.message": "search timed out",
+                "exception.stacktrace": "Traceback (most recent call last):\n  File \"/Users/jadziazaczek/Desktop/ai-agents-project/.venv/lib/python3.12/site-packages/opentelemetry/trace/__init__.py\", line 602, in use_span\n    yield span\n  File \"/Users/jadziazaczek/Desktop/ai-agents-project/.venv/lib/python3.12/site-packages/opentelemetry/sdk/trace/__init__.py\", line 1136, in start_as_current_span\n    yield span\n  File \"/Users/jadziazaczek/Desktop/ai-agents-project/labs/week08/starter/03_homework.py\", line 30, in traced_search\n    return search(plan, topic)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/Users/jadziazaczek/Desktop/ai-agents-project/labs/week08/starter/tools.py\", line 31, in search\n    return plan.apply(\"search\", [hit] if hit else [])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/jadziazaczek/Desktop/ai-agents-project/labs/week08/starter/faults.py\", line 95, in apply\n    raise ToolTimeout(f\"{tool} timed out\")\nfaults.ToolTimeout: search timed out\n",
+                "exception.escaped": "False"
+            }
+        }
+    ],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.45.2",
+            "service.instance.id": "3db074cb-857b-4c3a-bc2b-53dfe085d35c",
+            "service.name": "unknown_service:python"
+        },
+        "schema_url": ""
+    }
+}
+{
+    "name": "search.retry",
+    "context": {
+        "trace_id": "0xb749bd15a4330a2eca35a3430f204096",
+        "span_id": "0xb982d5adad2b1e24",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "0xcdb8f8f1b1535e4e",
+    "start_time": "2026-12-03T13:47:42.782100Z",
+    "end_time": "2026-12-03T13:47:42.782402Z",
+    "status": {
+        "status_code": "ERROR",
+        "description": "ToolTimeout: search timed out"
+    },
+    "attributes": {
+        "attempt": 2
+    },
+    "events": [
+        {
+            "name": "exception",
+            "timestamp": "2026-12-03T13:47:42.782395Z",
+            "attributes": {
+                "exception.type": "faults.ToolTimeout",
+                "exception.message": "search timed out",
+                "exception.stacktrace": "Traceback (most recent call last):\n  File \"/Users/jadziazaczek/Desktop/ai-agents-project/.venv/lib/python3.12/site-packages/opentelemetry/trace/__init__.py\", line 602, in use_span\n    yield span\n  File \"/Users/jadziazaczek/Desktop/ai-agents-project/.venv/lib/python3.12/site-packages/opentelemetry/sdk/trace/__init__.py\", line 1136, in start_as_current_span\n    yield span\n  File \"/Users/jadziazaczek/Desktop/ai-agents-project/labs/week08/starter/03_homework.py\", line 30, in traced_search\n    return search(plan, topic)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/Users/jadziazaczek/Desktop/ai-agents-project/labs/week08/starter/tools.py\", line 31, in search\n    return plan.apply(\"search\", [hit] if hit else [])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/jadziazaczek/Desktop/ai-agents-project/labs/week08/starter/faults.py\", line 95, in apply\n    raise ToolTimeout(f\"{tool} timed out\")\nfaults.ToolTimeout: search timed out\n",
+                "exception.escaped": "False"
+            }
+        }
+    ],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.45.2",
+            "service.instance.id": "3db074cb-857b-4c3a-bc2b-53dfe085d35c",
+            "service.name": "unknown_service:python"
+        },
+        "schema_url": ""
+    }
+}
+{
+    "name": "search.retry",
+    "context": {
+        "trace_id": "0xb749bd15a4330a2eca35a3430f204096",
+        "span_id": "0x749a5a1b7deb851a",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "0xcdb8f8f1b1535e4e",
+    "start_time": "2026-12-03T13:47:42.830017Z",
+    "end_time": "2026-12-03T13:47:42.830311Z",
+    "status": {
+        "status_code": "ERROR",
+        "description": "ToolTimeout: search timed out"
+    },
+    "attributes": {
+        "attempt": 3
+    },
+    "events": [
+        {
+            "name": "exception",
+            "timestamp": "2026-12-03T13:47:42.830305Z",
+            "attributes": {
+                "exception.type": "faults.ToolTimeout",
+                "exception.message": "search timed out",
+                "exception.stacktrace": "Traceback (most recent call last):\n  File \"/Users/jadziazaczek/Desktop/ai-agents-project/.venv/lib/python3.12/site-packages/opentelemetry/trace/__init__.py\", line 602, in use_span\n    yield span\n  File \"/Users/jadziazaczek/Desktop/ai-agents-project/.venv/lib/python3.12/site-packages/opentelemetry/sdk/trace/__init__.py\", line 1136, in start_as_current_span\n    yield span\n  File \"/Users/jadziazaczek/Desktop/ai-agents-project/labs/week08/starter/03_homework.py\", line 30, in traced_search\n    return search(plan, topic)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/Users/jadziazaczek/Desktop/ai-agents-project/labs/week08/starter/tools.py\", line 31, in search\n    return plan.apply(\"search\", [hit] if hit else [])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/jadziazaczek/Desktop/ai-agents-project/labs/week08/starter/faults.py\", line 95, in apply\n    raise ToolTimeout(f\"{tool} timed out\")\nfaults.ToolTimeout: search timed out\n",
+                "exception.escaped": "False"
+            }
+        }
+    ],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.45.2",
+            "service.instance.id": "3db074cb-857b-4c3a-bc2b-53dfe085d35c",
+            "service.name": "unknown_service:python"
+        },
+        "schema_url": ""
+    }
+}
+{
+    "name": "search.fallback",
+    "context": {
+        "trace_id": "0xb749bd15a4330a2eca35a3430f204096",
+        "span_id": "0x7f8266022ce3b6d8",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "0xcdb8f8f1b1535e4e",
+    "start_time": "2026-12-03T13:47:42.830462Z",
+    "end_time": "2026-12-03T13:47:42.830468Z",
+    "status": {
+        "status_code": "UNSET"
+    },
+    "attributes": {},
+    "events": [],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.45.2",
+            "service.instance.id": "3db074cb-857b-4c3a-bc2b-53dfe085d35c",
+            "service.name": "unknown_service:python"
+        },
+        "schema_url": ""
+    }
+}
+Approval required. Type approve or reject within 3 seconds:
+{
+    "name": "approval.gate",
+    "context": {
+        "trace_id": "0xb749bd15a4330a2eca35a3430f204096",
+        "span_id": "0xe214c5126bc7cb78",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "0xcdb8f8f1b1535e4e",
+    "start_time": "2026-12-03T13:47:42.831974Z",
+    "end_time": "2026-12-03T13:47:45.840305Z",
+    "status": {
+        "status_code": "UNSET"
+    },
+    "attributes": {
+        "action": "submit_case",
+        "approval.timeout_seconds": 3,
+        "approval.verdict": "timeout",
+        "submitted": false
+    },
+    "events": [],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.45.2",
+            "service.instance.id": "3db074cb-857b-4c3a-bc2b-53dfe085d35c",
+            "service.name": "unknown_service:python"
+        },
+        "schema_url": ""
+    }
+}
+Events: ['search:fallback:tries=3', 'search:fallback', 'fees:ok:tries=1', 'draft:complete', 'gate:timeout:homework-demo']
+Decision: timeout
+Submitted: False
+{
+    "name": "week08.homework",
+    "context": {
+        "trace_id": "0xb749bd15a4330a2eca35a3430f204096",
+        "span_id": "0xcdb8f8f1b1535e4e",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": null,
+    "start_time": "2026-12-03T13:47:42.744528Z",
+    "end_time": "2026-12-03T13:47:45.840495Z",
+    "status": {
+        "status_code": "UNSET"
+    },
+    "attributes": {},
+    "events": [],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.45.2",
+            "service.instance.id": "3db074cb-857b-4c3a-bc2b-53dfe085d35c",
+            "service.name": "unknown_service:python"
+        },
+        "schema_url": ""
+    }
+}

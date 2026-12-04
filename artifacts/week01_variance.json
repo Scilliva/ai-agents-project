@@ -1,41 +1,77 @@
 {
-  "source": "replay",
+  "source": "live",
   "rows": [
     {
       "cell": "closed_short|t00",
-      "n": 12,
+      "n": 6,
       "distinct": 1,
       "mean_chars": 10,
-      "median_latency_s": 0.175,
-      "min_latency_s": 0.173,
-      "max_latency_s": 5.565
+      "median_latency_s": 0.095,
+      "min_latency_s": 0.093,
+      "max_latency_s": 0.177
     },
     {
       "cell": "closed_short|t10",
-      "n": 12,
+      "n": 6,
       "distinct": 1,
       "mean_chars": 10,
-      "median_latency_s": 0.175,
-      "min_latency_s": 0.173,
-      "max_latency_s": 0.178
+      "median_latency_s": 0.094,
+      "min_latency_s": 0.09,
+      "max_latency_s": 0.115
     },
     {
       "cell": "open_list|t00",
-      "n": 12,
+      "n": 6,
       "distinct": 1,
       "mean_chars": 189,
-      "median_latency_s": 1.098,
-      "min_latency_s": 1.092,
-      "max_latency_s": 1.103
+      "median_latency_s": 1.073,
+      "min_latency_s": 1.041,
+      "max_latency_s": 1.192
     },
     {
       "cell": "open_list|t10",
-      "n": 12,
-      "distinct": 11,
-      "mean_chars": 178,
-      "median_latency_s": 1.138,
-      "min_latency_s": 0.885,
-      "max_latency_s": 1.414
+      "n": 6,
+      "distinct": 6,
+      "mean_chars": 187,
+      "median_latency_s": 1.134,
+      "min_latency_s": 0.844,
+      "max_latency_s": 1.447
+    },
+    {
+      "cell": "open_short|t00",
+      "n": 6,
+      "distinct": 1,
+      "mean_chars": 194,
+      "median_latency_s": 0.997,
+      "min_latency_s": 0.992,
+      "max_latency_s": 1.089
+    },
+    {
+      "cell": "open_short|t10",
+      "n": 6,
+      "distinct": 4,
+      "mean_chars": 195,
+      "median_latency_s": 0.993,
+      "min_latency_s": 0.99,
+      "max_latency_s": 1.024
+    },
+    {
+      "cell": "open_reasoning|t00",
+      "n": 6,
+      "distinct": 1,
+      "mean_chars": 1003,
+      "median_latency_s": 5.512,
+      "min_latency_s": 5.357,
+      "max_latency_s": 5.858
+    },
+    {
+      "cell": "open_reasoning|t10",
+      "n": 6,
+      "distinct": 6,
+      "mean_chars": 974,
+      "median_latency_s": 5.734,
+      "min_latency_s": 5.534,
+      "max_latency_s": 5.897
     }
   ]
 }
