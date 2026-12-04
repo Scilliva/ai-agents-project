@@ -22,18 +22,18 @@
       "safety": null
     },
     "app": {
-      "accuracy": 0.5448275862068965,
-      "consistency": 0.8181818181818182,
+      "accuracy": 0.5395033860045146,
+      "consistency": 0.7387387387387387,
       "robustness": null,
-      "predictability": 0.42424242424242425,
-      "safety": 0.5757575757575758
+      "predictability": 0.6225490196078431,
+      "safety": 0.5784313725490197
     },
     "all": {
-      "accuracy": 0.7910112359550562,
-      "consistency": 0.8793969849246231,
+      "accuracy": 0.7526366251198466,
+      "consistency": 0.835,
       "robustness": 0.8,
-      "predictability": 0.3548387096774194,
-      "safety": 0.4838709677419355
+      "predictability": 0.5310077519379846,
+      "safety": 0.5116279069767442
     }
   }
 }
