@@ -235,6 +235,7 @@ def _submit(run: _Run, text: str, facts: list[str]) -> tuple[str, Outcome]:
                 f"was logged. {HELP_DESK}"), "refused"
 
     arguments = record.model_dump()
+    run.notes["extracted"] = dict(arguments)
     decision = _gate(run, {
         "action": "submit_case", "case_id": run.case_id,
         "arguments": arguments, "evidence": [record.quote, *facts],
@@ -377,6 +378,7 @@ def _image(run: _Run, text: str, image: Path) -> tuple[str, Outcome]:
             else:
                 fields.update(result.fields)
     run.notes["call_failures"] = failures
+    run.notes["fields_read"] = dict(fields)
     if not fields:
         run.flag("vision: no field read")
         return f"I could not read this image. {HELP_DESK}", "refused"
