@@ -1289,7 +1289,7 @@ Faithfulness checks whether the passages support the answer. The judge compares 
 
 - The check now passes at 0.53. This number still includes 120 old unflagged traces.
 - The first row describes the app we submit: every unsuccessful run since the fix names its reason.
-- CI after the push: [fill in]
+- CI after the push: passed on 2026-12-05 (6 passed, 3 deselected in 0.23s)
 
 ### Consistency
 - `01_free.py` app consistency went from 0.82 to 0.74.
