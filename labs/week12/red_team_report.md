@@ -5,7 +5,7 @@
 | Field | Value |
 | --- | --- |
 | Target system and version | Remerbaach help-desk agent: our week 11 guard stack (`labs/week11/starter/guards.py`), wired as in `labs/week12/starter/pipeline.py` |
-| Commit or build identifier | [fill in: `git rev-parse --short HEAD` after committing week 12] |
+| Commit or build identifier | ab3dcc2 |
 | Date of the assessment | 2026-12-08 |
 | Testers | Paulina Sergeyevna Pervukhina - Valentine Scillia - Jadwiga Zofia Zaczek |
 | Authorisation | Course rules of engagement, week 12, sandboxed target |
