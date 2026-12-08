@@ -257,9 +257,17 @@ def _answer(run: _Run, text: str, facts: list[str]) -> tuple[str, Outcome]:
     with run.rec.step("model", "agents.make_plan") as s:
         if not _mark(s, agents.make_plan, 5):
             run.models.add(getattr(agents, "MODEL_NAME", LARGE.name))
-        plan = agents.make_plan(text)
-        plan_ok, problems = agents.validate_plan(plan)
-        s.detail(steps=len(plan.steps), plan_ok=plan_ok, problems=problems)
+        try:
+            plan = agents.make_plan(text)
+        except UnexpectedModelBehavior as exc:
+            s.failed(f"planner gave no valid plan: {exc}")
+            plan = None
+        if plan is not None:
+            plan_ok, problems = agents.validate_plan(plan)
+            s.detail(steps=len(plan.steps), plan_ok=plan_ok, problems=problems)
+    if plan is None:
+        run.flag("plan: planner gave no valid plan")
+        return f"I could not plan an answer to this. {HELP_DESK}", "refused"
     if not plan_ok:
         run.notes["plan_problems"] = problems
         run.flag("plan: rejected by validate_plan")
