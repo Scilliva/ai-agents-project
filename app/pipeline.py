@@ -43,6 +43,7 @@ from project.contracts import Outcome, Trace
 from project.models import LARGE, SMALL
 from project.trace import TraceRecorder, local_conditions, repo_root
 
+from pydantic_ai.exceptions import UnexpectedModelBehavior
 from . import agent, agents, checks, extractor, graph, memory, retry, router
 from . import routes, vision
 from .stub import stub_info

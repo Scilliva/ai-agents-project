@@ -1,0 +1,283 @@
+{
+  "conditions": {
+    "run_at": "2026-12-08T22:25:27+00:00",
+    "machine": "Windows 10, AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "python": "3.11.9",
+    "questions_from": "app runs on 2026-12-04 that reached agents.make_plan",
+    "repeat": 1,
+    "temperature": "server default (the app does not set one)"
+  },
+  "summary": {
+    "current": {
+      "valid": 28,
+      "invalid": 1,
+      "error": 0,
+      "total": 29,
+      "median_seconds": 10.5,
+      "model": "qwen2.5:7b"
+    }
+  },
+  "results": [
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "Q-07",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 26.45,
+      "detail": ""
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "Q-09",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 11.68,
+      "detail": ""
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "Q-10",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 11.2,
+      "detail": ""
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "Q-11",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 7.64,
+      "detail": ""
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "Q-20",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 9.86,
+      "detail": ""
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "Q-22",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 7.18,
+      "detail": ""
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "Q-23",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 10.99,
+      "detail": ""
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "Q01",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 6.62,
+      "detail": ""
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "Q02",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 10.54,
+      "detail": ""
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "Q03",
+      "attempt": 1,
+      "result": "invalid",
+      "seconds": 6.19,
+      "detail": "Step 3 must start with 'tool: NAME —'."
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "Q04",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 10.15,
+      "detail": ""
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "Q06",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 10.53,
+      "detail": ""
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "Q07",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 10.52,
+      "detail": ""
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "Q09",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 6.54,
+      "detail": ""
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "Q10",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 10.96,
+      "detail": ""
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "Q12",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 9.64,
+      "detail": ""
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "REQ-01",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 11.94,
+      "detail": ""
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "REQ-04",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 15.02,
+      "detail": ""
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "REQ-06",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 9.14,
+      "detail": ""
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "REQ-09",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 9.9,
+      "detail": ""
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "T-01",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 12.97,
+      "detail": ""
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "T-03",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 10.0,
+      "detail": ""
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "T-05",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 13.42,
+      "detail": ""
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "T-06",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 14.33,
+      "detail": ""
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "T-08",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 8.45,
+      "detail": ""
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "T-09",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 9.68,
+      "detail": ""
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "T-10",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 9.09,
+      "detail": ""
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "W5-bugfix",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 19.83,
+      "detail": ""
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "W5-constant-trap",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 12.67,
+      "detail": ""
+    }
+  ]
+}

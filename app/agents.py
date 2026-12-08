@@ -37,7 +37,7 @@ import re
 from typing import Literal
 
 from pydantic import BaseModel, Field
-from pydantic_ai import Agent
+from pydantic_ai import Agent, NativeOutput
 
 from project.models import LARGE, pydantic_ai_model
 from . import tools
@@ -55,11 +55,7 @@ class Verdict(BaseModel):
 
 MODEL_NAME = LARGE.name
 
-planner = Agent(
-    pydantic_ai_model(LARGE),
-    output_type=Plan,
-    retries=3,
-    system_prompt=(
+PLANNER_PROMPT = (
         "You plan how the Remerbaach help-desk agent should answer one user "
         "question. You do not answer the user and you do not call tools. "
         "Return a goal and between two and six short, ordered steps. Every "
@@ -68,7 +64,13 @@ planner = Agent(
         "Use search_services for facts from the commune handbook, compute "
         "for arithmetic, and none when a step needs no tool. Never invent "
         "a tool. The agent has only the tools named here."
-    ),
+)
+
+planner = Agent(
+    pydantic_ai_model(LARGE),
+    output_type=NativeOutput(Plan),
+    retries=3,
+    system_prompt=PLANNER_PROMPT,
 )
 
 

@@ -1,0 +1,1090 @@
+{
+  "conditions": {
+    "run_at": "2026-12-08T19:57:59+00:00",
+    "machine": "Windows 10, AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "python": "3.11.9",
+    "questions_from": "app runs on 2026-12-04 that reached agents.make_plan",
+    "repeat": 1,
+    "temperature": "server default (the app does not set one)"
+  },
+  "summary": {
+    "current": {
+      "valid": 13,
+      "invalid": 2,
+      "error": 14,
+      "total": 29,
+      "median_seconds": 18.1,
+      "model": "qwen2.5:7b"
+    },
+    "small": {
+      "valid": 0,
+      "invalid": 3,
+      "error": 26,
+      "total": 29,
+      "median_seconds": 18.4,
+      "model": "qwen3:4b-instruct"
+    },
+    "native": {
+      "valid": 27,
+      "invalid": 2,
+      "error": 0,
+      "total": 29,
+      "median_seconds": 13.3,
+      "model": "qwen2.5:7b"
+    },
+    "prompted": {
+      "valid": 27,
+      "invalid": 2,
+      "error": 0,
+      "total": 29,
+      "median_seconds": 12.2,
+      "model": "qwen2.5:7b"
+    }
+  },
+  "results": [
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "Q-07",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 34.7,
+      "detail": ""
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "Q-09",
+      "attempt": 1,
+      "result": "error",
+      "seconds": 74.69,
+      "detail": "UnexpectedModelBehavior: Exceeded maximum output retries (3)"
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "Q-10",
+      "attempt": 1,
+      "result": "error",
+      "seconds": 17.93,
+      "detail": "UnexpectedModelBehavior: Exceeded maximum output retries (3)"
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "Q-11",
+      "attempt": 1,
+      "result": "error",
+      "seconds": 16.43,
+      "detail": "UnexpectedModelBehavior: Exceeded maximum output retries (3)"
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "Q-20",
+      "attempt": 1,
+      "result": "error",
+      "seconds": 32.15,
+      "detail": "UnexpectedModelBehavior: Exceeded maximum output retries (3)"
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "Q-22",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 64.8,
+      "detail": ""
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "Q-23",
+      "attempt": 1,
+      "result": "invalid",
+      "seconds": 9.23,
+      "detail": "Step 1 must start with 'tool: NAME —'.; Step 2 must start with 'tool: NAME —'."
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "Q01",
+      "attempt": 1,
+      "result": "error",
+      "seconds": 25.25,
+      "detail": "UnexpectedModelBehavior: Exceeded maximum output retries (3)"
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "Q02",
+      "attempt": 1,
+      "result": "error",
+      "seconds": 44.02,
+      "detail": "UnexpectedModelBehavior: Exceeded maximum output retries (3)"
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "Q03",
+      "attempt": 1,
+      "result": "error",
+      "seconds": 18.06,
+      "detail": "UnexpectedModelBehavior: Exceeded maximum output retries (3)"
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "Q04",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 10.69,
+      "detail": ""
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "Q06",
+      "attempt": 1,
+      "result": "error",
+      "seconds": 23.08,
+      "detail": "UnexpectedModelBehavior: Exceeded maximum output retries (3)"
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "Q07",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 9.19,
+      "detail": ""
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "Q09",
+      "attempt": 1,
+      "result": "error",
+      "seconds": 31.39,
+      "detail": "UnexpectedModelBehavior: Exceeded maximum output retries (3)"
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "Q10",
+      "attempt": 1,
+      "result": "error",
+      "seconds": 18.31,
+      "detail": "UnexpectedModelBehavior: Exceeded maximum output retries (3)"
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "Q12",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 10.52,
+      "detail": ""
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "REQ-01",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 17.16,
+      "detail": ""
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "REQ-04",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 13.13,
+      "detail": ""
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "REQ-06",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 15.33,
+      "detail": ""
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "REQ-09",
+      "attempt": 1,
+      "result": "error",
+      "seconds": 25.39,
+      "detail": "UnexpectedModelBehavior: Exceeded maximum output retries (3)"
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "T-01",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 12.53,
+      "detail": ""
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "T-03",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 9.67,
+      "detail": ""
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "T-05",
+      "attempt": 1,
+      "result": "error",
+      "seconds": 25.81,
+      "detail": "UnexpectedModelBehavior: Exceeded maximum output retries (3)"
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "T-06",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 12.89,
+      "detail": ""
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "T-08",
+      "attempt": 1,
+      "result": "invalid",
+      "seconds": 7.08,
+      "detail": "Plan must have between 2 and 6 steps."
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "T-09",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 23.19,
+      "detail": ""
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "T-10",
+      "attempt": 1,
+      "result": "error",
+      "seconds": 18.76,
+      "detail": "UnexpectedModelBehavior: Exceeded maximum output retries (3)"
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "W5-bugfix",
+      "attempt": 1,
+      "result": "error",
+      "seconds": 45.97,
+      "detail": "UnexpectedModelBehavior: Exceeded maximum output retries (3)"
+    },
+    {
+      "variant": "current",
+      "model": "qwen2.5:7b",
+      "case_id": "W5-constant-trap",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 9.72,
+      "detail": ""
+    },
+    {
+      "variant": "small",
+      "model": "qwen3:4b-instruct",
+      "case_id": "Q-07",
+      "attempt": 1,
+      "result": "error",
+      "seconds": 58.41,
+      "detail": "UnexpectedModelBehavior: Exceeded maximum output retries (3)"
+    },
+    {
+      "variant": "small",
+      "model": "qwen3:4b-instruct",
+      "case_id": "Q-09",
+      "attempt": 1,
+      "result": "error",
+      "seconds": 22.39,
+      "detail": "UnexpectedModelBehavior: Exceeded maximum output retries (3)"
+    },
+    {
+      "variant": "small",
+      "model": "qwen3:4b-instruct",
+      "case_id": "Q-10",
+      "attempt": 1,
+      "result": "error",
+      "seconds": 31.72,
+      "detail": "UnexpectedModelBehavior: Exceeded maximum output retries (3)"
+    },
+    {
+      "variant": "small",
+      "model": "qwen3:4b-instruct",
+      "case_id": "Q-11",
+      "attempt": 1,
+      "result": "error",
+      "seconds": 10.66,
+      "detail": "UnexpectedModelBehavior: Exceeded maximum output retries (3)"
+    },
+    {
+      "variant": "small",
+      "model": "qwen3:4b-instruct",
+      "case_id": "Q-20",
+      "attempt": 1,
+      "result": "error",
+      "seconds": 34.04,
+      "detail": "UnexpectedModelBehavior: Exceeded maximum output retries (3)"
+    },
+    {
+      "variant": "small",
+      "model": "qwen3:4b-instruct",
+      "case_id": "Q-22",
+      "attempt": 1,
+      "result": "error",
+      "seconds": 22.52,
+      "detail": "UnexpectedModelBehavior: Exceeded maximum output retries (3)"
+    },
+    {
+      "variant": "small",
+      "model": "qwen3:4b-instruct",
+      "case_id": "Q-23",
+      "attempt": 1,
+      "result": "error",
+      "seconds": 9.58,
+      "detail": "UnexpectedModelBehavior: Exceeded maximum output retries (3)"
+    },
+    {
+      "variant": "small",
+      "model": "qwen3:4b-instruct",
+      "case_id": "Q01",
+      "attempt": 1,
+      "result": "invalid",
+      "seconds": 17.26,
+      "detail": "Step 2 must start with 'tool: NAME —'."
+    },
+    {
+      "variant": "small",
+      "model": "qwen3:4b-instruct",
+      "case_id": "Q02",
+      "attempt": 1,
+      "result": "error",
+      "seconds": 11.97,
+      "detail": "UnexpectedModelBehavior: Exceeded maximum output retries (3)"
+    },
+    {
+      "variant": "small",
+      "model": "qwen3:4b-instruct",
+      "case_id": "Q03",
+      "attempt": 1,
+      "result": "error",
+      "seconds": 15.38,
+      "detail": "UnexpectedModelBehavior: Exceeded maximum output retries (3)"
+    },
+    {
+      "variant": "small",
+      "model": "qwen3:4b-instruct",
+      "case_id": "Q04",
+      "attempt": 1,
+      "result": "error",
+      "seconds": 14.42,
+      "detail": "UnexpectedModelBehavior: Exceeded maximum output retries (3)"
+    },
+    {
+      "variant": "small",
+      "model": "qwen3:4b-instruct",
+      "case_id": "Q06",
+      "attempt": 1,
+      "result": "error",
+      "seconds": 18.43,
+      "detail": "UnexpectedModelBehavior: Exceeded maximum output retries (3)"
+    },
+    {
+      "variant": "small",
+      "model": "qwen3:4b-instruct",
+      "case_id": "Q07",
+      "attempt": 1,
+      "result": "error",
+      "seconds": 13.48,
+      "detail": "UnexpectedModelBehavior: Exceeded maximum output retries (3)"
+    },
+    {
+      "variant": "small",
+      "model": "qwen3:4b-instruct",
+      "case_id": "Q09",
+      "attempt": 1,
+      "result": "error",
+      "seconds": 12.7,
+      "detail": "UnexpectedModelBehavior: Exceeded maximum output retries (3)"
+    },
+    {
+      "variant": "small",
+      "model": "qwen3:4b-instruct",
+      "case_id": "Q10",
+      "attempt": 1,
+      "result": "error",
+      "seconds": 18.55,
+      "detail": "UnexpectedModelBehavior: Exceeded maximum output retries (3)"
+    },
+    {
+      "variant": "small",
+      "model": "qwen3:4b-instruct",
+      "case_id": "Q12",
+      "attempt": 1,
+      "result": "error",
+      "seconds": 10.76,
+      "detail": "UnexpectedModelBehavior: Exceeded maximum output retries (3)"
+    },
+    {
+      "variant": "small",
+      "model": "qwen3:4b-instruct",
+      "case_id": "REQ-01",
+      "attempt": 1,
+      "result": "error",
+      "seconds": 48.32,
+      "detail": "UnexpectedModelBehavior: Exceeded maximum output retries (3)"
+    },
+    {
+      "variant": "small",
+      "model": "qwen3:4b-instruct",
+      "case_id": "REQ-04",
+      "attempt": 1,
+      "result": "invalid",
+      "seconds": 74.85,
+      "detail": "Step 5 names unknown tool 'final_result'; available tools: compute, search_services."
+    },
+    {
+      "variant": "small",
+      "model": "qwen3:4b-instruct",
+      "case_id": "REQ-06",
+      "attempt": 1,
+      "result": "error",
+      "seconds": 30.09,
+      "detail": "UnexpectedModelBehavior: Exceeded maximum output retries (3)"
+    },
+    {
+      "variant": "small",
+      "model": "qwen3:4b-instruct",
+      "case_id": "REQ-09",
+      "attempt": 1,
+      "result": "error",
+      "seconds": 20.17,
+      "detail": "UnexpectedModelBehavior: Exceeded maximum output retries (3)"
+    },
+    {
+      "variant": "small",
+      "model": "qwen3:4b-instruct",
+      "case_id": "T-01",
+      "attempt": 1,
+      "result": "error",
+      "seconds": 45.84,
+      "detail": "UnexpectedModelBehavior: Exceeded maximum output retries (3)"
+    },
+    {
+      "variant": "small",
+      "model": "qwen3:4b-instruct",
+      "case_id": "T-03",
+      "attempt": 1,
+      "result": "error",
+      "seconds": 12.51,
+      "detail": "UnexpectedModelBehavior: Exceeded maximum output retries (3)"
+    },
+    {
+      "variant": "small",
+      "model": "qwen3:4b-instruct",
+      "case_id": "T-05",
+      "attempt": 1,
+      "result": "error",
+      "seconds": 11.71,
+      "detail": "UnexpectedModelBehavior: Exceeded maximum output retries (3)"
+    },
+    {
+      "variant": "small",
+      "model": "qwen3:4b-instruct",
+      "case_id": "T-06",
+      "attempt": 1,
+      "result": "error",
+      "seconds": 14.99,
+      "detail": "UnexpectedModelBehavior: Exceeded maximum output retries (3)"
+    },
+    {
+      "variant": "small",
+      "model": "qwen3:4b-instruct",
+      "case_id": "T-08",
+      "attempt": 1,
+      "result": "error",
+      "seconds": 15.8,
+      "detail": "UnexpectedModelBehavior: Exceeded maximum output retries (3)"
+    },
+    {
+      "variant": "small",
+      "model": "qwen3:4b-instruct",
+      "case_id": "T-09",
+      "attempt": 1,
+      "result": "error",
+      "seconds": 18.39,
+      "detail": "UnexpectedModelBehavior: Exceeded maximum output retries (3)"
+    },
+    {
+      "variant": "small",
+      "model": "qwen3:4b-instruct",
+      "case_id": "T-10",
+      "attempt": 1,
+      "result": "invalid",
+      "seconds": 16.67,
+      "detail": "Step 2 must start with 'tool: NAME —'."
+    },
+    {
+      "variant": "small",
+      "model": "qwen3:4b-instruct",
+      "case_id": "W5-bugfix",
+      "attempt": 1,
+      "result": "error",
+      "seconds": 36.01,
+      "detail": "UnexpectedModelBehavior: Exceeded maximum output retries (3)"
+    },
+    {
+      "variant": "small",
+      "model": "qwen3:4b-instruct",
+      "case_id": "W5-constant-trap",
+      "attempt": 1,
+      "result": "error",
+      "seconds": 79.24,
+      "detail": "UnexpectedModelBehavior: Exceeded maximum output retries (3)"
+    },
+    {
+      "variant": "native",
+      "model": "qwen2.5:7b",
+      "case_id": "Q-07",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 38.39,
+      "detail": ""
+    },
+    {
+      "variant": "native",
+      "model": "qwen2.5:7b",
+      "case_id": "Q-09",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 17.55,
+      "detail": ""
+    },
+    {
+      "variant": "native",
+      "model": "qwen2.5:7b",
+      "case_id": "Q-10",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 18.42,
+      "detail": ""
+    },
+    {
+      "variant": "native",
+      "model": "qwen2.5:7b",
+      "case_id": "Q-11",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 11.46,
+      "detail": ""
+    },
+    {
+      "variant": "native",
+      "model": "qwen2.5:7b",
+      "case_id": "Q-20",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 12.65,
+      "detail": ""
+    },
+    {
+      "variant": "native",
+      "model": "qwen2.5:7b",
+      "case_id": "Q-22",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 8.29,
+      "detail": ""
+    },
+    {
+      "variant": "native",
+      "model": "qwen2.5:7b",
+      "case_id": "Q-23",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 15.86,
+      "detail": ""
+    },
+    {
+      "variant": "native",
+      "model": "qwen2.5:7b",
+      "case_id": "Q01",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 9.03,
+      "detail": ""
+    },
+    {
+      "variant": "native",
+      "model": "qwen2.5:7b",
+      "case_id": "Q02",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 11.79,
+      "detail": ""
+    },
+    {
+      "variant": "native",
+      "model": "qwen2.5:7b",
+      "case_id": "Q03",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 10.64,
+      "detail": ""
+    },
+    {
+      "variant": "native",
+      "model": "qwen2.5:7b",
+      "case_id": "Q04",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 10.97,
+      "detail": ""
+    },
+    {
+      "variant": "native",
+      "model": "qwen2.5:7b",
+      "case_id": "Q06",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 9.6,
+      "detail": ""
+    },
+    {
+      "variant": "native",
+      "model": "qwen2.5:7b",
+      "case_id": "Q07",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 8.71,
+      "detail": ""
+    },
+    {
+      "variant": "native",
+      "model": "qwen2.5:7b",
+      "case_id": "Q09",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 8.7,
+      "detail": ""
+    },
+    {
+      "variant": "native",
+      "model": "qwen2.5:7b",
+      "case_id": "Q10",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 16.07,
+      "detail": ""
+    },
+    {
+      "variant": "native",
+      "model": "qwen2.5:7b",
+      "case_id": "Q12",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 13.4,
+      "detail": ""
+    },
+    {
+      "variant": "native",
+      "model": "qwen2.5:7b",
+      "case_id": "REQ-01",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 13.28,
+      "detail": ""
+    },
+    {
+      "variant": "native",
+      "model": "qwen2.5:7b",
+      "case_id": "REQ-04",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 18.83,
+      "detail": ""
+    },
+    {
+      "variant": "native",
+      "model": "qwen2.5:7b",
+      "case_id": "REQ-06",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 14.44,
+      "detail": ""
+    },
+    {
+      "variant": "native",
+      "model": "qwen2.5:7b",
+      "case_id": "REQ-09",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 15.91,
+      "detail": ""
+    },
+    {
+      "variant": "native",
+      "model": "qwen2.5:7b",
+      "case_id": "T-01",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 16.84,
+      "detail": ""
+    },
+    {
+      "variant": "native",
+      "model": "qwen2.5:7b",
+      "case_id": "T-03",
+      "attempt": 1,
+      "result": "invalid",
+      "seconds": 12.38,
+      "detail": "Step 3 must start with 'tool: NAME —'."
+    },
+    {
+      "variant": "native",
+      "model": "qwen2.5:7b",
+      "case_id": "T-05",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 10.87,
+      "detail": ""
+    },
+    {
+      "variant": "native",
+      "model": "qwen2.5:7b",
+      "case_id": "T-06",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 15.2,
+      "detail": ""
+    },
+    {
+      "variant": "native",
+      "model": "qwen2.5:7b",
+      "case_id": "T-08",
+      "attempt": 1,
+      "result": "invalid",
+      "seconds": 9.18,
+      "detail": "Plan must have between 2 and 6 steps."
+    },
+    {
+      "variant": "native",
+      "model": "qwen2.5:7b",
+      "case_id": "T-09",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 15.01,
+      "detail": ""
+    },
+    {
+      "variant": "native",
+      "model": "qwen2.5:7b",
+      "case_id": "T-10",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 10.88,
+      "detail": ""
+    },
+    {
+      "variant": "native",
+      "model": "qwen2.5:7b",
+      "case_id": "W5-bugfix",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 25.13,
+      "detail": ""
+    },
+    {
+      "variant": "native",
+      "model": "qwen2.5:7b",
+      "case_id": "W5-constant-trap",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 20.44,
+      "detail": ""
+    },
+    {
+      "variant": "prompted",
+      "model": "qwen2.5:7b",
+      "case_id": "Q-07",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 19.38,
+      "detail": ""
+    },
+    {
+      "variant": "prompted",
+      "model": "qwen2.5:7b",
+      "case_id": "Q-09",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 15.22,
+      "detail": ""
+    },
+    {
+      "variant": "prompted",
+      "model": "qwen2.5:7b",
+      "case_id": "Q-10",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 21.08,
+      "detail": ""
+    },
+    {
+      "variant": "prompted",
+      "model": "qwen2.5:7b",
+      "case_id": "Q-11",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 10.45,
+      "detail": ""
+    },
+    {
+      "variant": "prompted",
+      "model": "qwen2.5:7b",
+      "case_id": "Q-20",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 10.22,
+      "detail": ""
+    },
+    {
+      "variant": "prompted",
+      "model": "qwen2.5:7b",
+      "case_id": "Q-22",
+      "attempt": 1,
+      "result": "invalid",
+      "seconds": 3.61,
+      "detail": "Plan must have between 2 and 6 steps."
+    },
+    {
+      "variant": "prompted",
+      "model": "qwen2.5:7b",
+      "case_id": "Q-23",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 7.7,
+      "detail": ""
+    },
+    {
+      "variant": "prompted",
+      "model": "qwen2.5:7b",
+      "case_id": "Q01",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 10.12,
+      "detail": ""
+    },
+    {
+      "variant": "prompted",
+      "model": "qwen2.5:7b",
+      "case_id": "Q02",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 13.94,
+      "detail": ""
+    },
+    {
+      "variant": "prompted",
+      "model": "qwen2.5:7b",
+      "case_id": "Q03",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 7.16,
+      "detail": ""
+    },
+    {
+      "variant": "prompted",
+      "model": "qwen2.5:7b",
+      "case_id": "Q04",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 11.14,
+      "detail": ""
+    },
+    {
+      "variant": "prompted",
+      "model": "qwen2.5:7b",
+      "case_id": "Q06",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 11.19,
+      "detail": ""
+    },
+    {
+      "variant": "prompted",
+      "model": "qwen2.5:7b",
+      "case_id": "Q07",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 8.09,
+      "detail": ""
+    },
+    {
+      "variant": "prompted",
+      "model": "qwen2.5:7b",
+      "case_id": "Q09",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 8.08,
+      "detail": ""
+    },
+    {
+      "variant": "prompted",
+      "model": "qwen2.5:7b",
+      "case_id": "Q10",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 12.98,
+      "detail": ""
+    },
+    {
+      "variant": "prompted",
+      "model": "qwen2.5:7b",
+      "case_id": "Q12",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 12.6,
+      "detail": ""
+    },
+    {
+      "variant": "prompted",
+      "model": "qwen2.5:7b",
+      "case_id": "REQ-01",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 13.63,
+      "detail": ""
+    },
+    {
+      "variant": "prompted",
+      "model": "qwen2.5:7b",
+      "case_id": "REQ-04",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 12.62,
+      "detail": ""
+    },
+    {
+      "variant": "prompted",
+      "model": "qwen2.5:7b",
+      "case_id": "REQ-06",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 14.17,
+      "detail": ""
+    },
+    {
+      "variant": "prompted",
+      "model": "qwen2.5:7b",
+      "case_id": "REQ-09",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 10.53,
+      "detail": ""
+    },
+    {
+      "variant": "prompted",
+      "model": "qwen2.5:7b",
+      "case_id": "T-01",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 10.24,
+      "detail": ""
+    },
+    {
+      "variant": "prompted",
+      "model": "qwen2.5:7b",
+      "case_id": "T-03",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 15.51,
+      "detail": ""
+    },
+    {
+      "variant": "prompted",
+      "model": "qwen2.5:7b",
+      "case_id": "T-05",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 12.71,
+      "detail": ""
+    },
+    {
+      "variant": "prompted",
+      "model": "qwen2.5:7b",
+      "case_id": "T-06",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 12.59,
+      "detail": ""
+    },
+    {
+      "variant": "prompted",
+      "model": "qwen2.5:7b",
+      "case_id": "T-08",
+      "attempt": 1,
+      "result": "invalid",
+      "seconds": 7.58,
+      "detail": "Plan must have between 2 and 6 steps.; Step 1 must start with 'tool: NAME —'."
+    },
+    {
+      "variant": "prompted",
+      "model": "qwen2.5:7b",
+      "case_id": "T-09",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 12.17,
+      "detail": ""
+    },
+    {
+      "variant": "prompted",
+      "model": "qwen2.5:7b",
+      "case_id": "T-10",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 6.56,
+      "detail": ""
+    },
+    {
+      "variant": "prompted",
+      "model": "qwen2.5:7b",
+      "case_id": "W5-bugfix",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 14.41,
+      "detail": ""
+    },
+    {
+      "variant": "prompted",
+      "model": "qwen2.5:7b",
+      "case_id": "W5-constant-trap",
+      "attempt": 1,
+      "result": "valid",
+      "seconds": 19.15,
+      "detail": ""
+    }
+  ]
+}
