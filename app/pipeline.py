@@ -297,8 +297,11 @@ def _answer(run: _Run, text: str, facts: list[str]) -> tuple[str, Outcome]:
 
     question = text
     if facts:
-        question += "\n\nWhat is already known:\n" + "\n".join(
-            f"- {f}" for f in facts)
+        question += (
+            "\n\nBackground notes recalled from memory. They may be "
+            "incomplete, out of date, or about something else, and they "
+            "do not replace a search of the handbook:\n"
+            + "\n".join(f"- {f}" for f in facts))
     task = Request(id=run.case_id, question=question)
 
     with run.rec.step("model", "agent.run_task") as s:

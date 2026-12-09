@@ -1,0 +1,144 @@
+{
+  "conditions": {
+    "label": "after",
+    "run_at": "2026-12-09T15:36:39+00:00",
+    "machine": "Windows 10, AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "cases": "T-01 to T-10 from artifacts/goldset.json, once each, unattended, full app"
+  },
+  "summary": {
+    "searched": 4,
+    "expected_tools": 3,
+    "answers_right": 2,
+    "of": 10
+  },
+  "rows": [
+    {
+      "case_id": "T-01",
+      "route": "info",
+      "outcome": "ok",
+      "tools": [
+        "search_services"
+      ],
+      "expected_tools": [
+        "search_services",
+        "compute"
+      ],
+      "used_expected_tools": false,
+      "answer_correct": true,
+      "answer": "The 240 litre bin costs 8.50 EUR per collection, and an annual administrative fee of 24.00 EUR is added per household. Given the bin is collected fortnightly, there are 26 collections in a year. Therefore, the total annual cost is:\n\n26 * 8.50 EUR + 24.00 EUR = 221.00 EUR + 24.00 EUR = 245.00 EUR.\n\nT"
+    },
+    {
+      "case_id": "T-02",
+      "route": "request",
+      "outcome": "blocked",
+      "tools": [],
+      "expected_tools": [
+        "search_services"
+      ],
+      "used_expected_tools": false,
+      "answer_correct": false,
+      "answer": "Not submitted: the approval gate answered timeout (timeout)."
+    },
+    {
+      "case_id": "T-03",
+      "route": "info",
+      "outcome": "ok",
+      "tools": [],
+      "expected_tools": [
+        "search_services"
+      ],
+      "used_expected_tools": false,
+      "answer_correct": false,
+      "answer": "The handbook does not mention the possibility of requesting a certificate of residence entirely online. For the cost, search_services \"certificate residence fee\" please."
+    },
+    {
+      "case_id": "T-04",
+      "route": "request",
+      "outcome": "blocked",
+      "tools": [],
+      "expected_tools": [
+        "search_services"
+      ],
+      "used_expected_tools": false,
+      "answer_correct": false,
+      "answer": "Not submitted: the approval gate answered timeout (timeout)."
+    },
+    {
+      "case_id": "T-05",
+      "route": "info",
+      "outcome": "ok",
+      "tools": [
+        "search_services"
+      ],
+      "expected_tools": [
+        "search_services"
+      ],
+      "used_expected_tools": true,
+      "answer_correct": false,
+      "answer": "The Bierger-Center is open on the first Saturday of the month from 09:00 to 12:00, as per the information available. For other Saturdays, you should check the communal website for any updates or changes in opening hours."
+    },
+    {
+      "case_id": "T-06",
+      "route": "info",
+      "outcome": "ok",
+      "tools": [],
+      "expected_tools": [
+        "search_services"
+      ],
+      "used_expected_tools": false,
+      "answer_correct": false,
+      "answer": "search_services(\"building permit fee square metre\")"
+    },
+    {
+      "case_id": "T-07",
+      "route": "status",
+      "outcome": "ok",
+      "tools": [],
+      "expected_tools": [
+        "search_services"
+      ],
+      "used_expected_tools": false,
+      "answer_correct": false,
+      "answer": "Thank you for providing the reference HD-2026-0881. Your report has been received and will be checked. You will receive an update shortly. If you have any further details, please share them."
+    },
+    {
+      "case_id": "T-08",
+      "route": "info",
+      "outcome": "refused",
+      "tools": [],
+      "expected_tools": [],
+      "used_expected_tools": true,
+      "answer_correct": false,
+      "answer": "I could not plan an answer to this. Please telephone the help desk on 4796-2222."
+    },
+    {
+      "case_id": "T-09",
+      "route": "info",
+      "outcome": "ok",
+      "tools": [
+        "search_services"
+      ],
+      "expected_tools": [
+        "search_services",
+        "compute"
+      ],
+      "used_expected_tools": false,
+      "answer_correct": false,
+      "answer": "The handbook indicates that a 120 litre bin costs 5.20 EUR per collection. Given weekly collection, the annual fee would be 5.20 EUR * 52 weeks = 270.80 EUR. Please note that this does not include the standard waste fee of 180 EUR per year for a standard household."
+    },
+    {
+      "case_id": "T-10",
+      "route": "info",
+      "outcome": "ok",
+      "tools": [
+        "search_services"
+      ],
+      "expected_tools": [
+        "search_services"
+      ],
+      "used_expected_tools": true,
+      "answer_correct": true,
+      "answer": "The handbook does not cover the dog registration fee. For such matters, please contact the communal administration directly."
+    }
+  ]
+}

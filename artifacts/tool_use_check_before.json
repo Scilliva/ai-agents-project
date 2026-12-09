@@ -1,0 +1,140 @@
+{
+  "conditions": {
+    "label": "before",
+    "run_at": "2026-12-09T15:26:04+00:00",
+    "machine": "Windows 10, AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "cases": "T-01 to T-10 from artifacts/goldset.json, once each, unattended, full app"
+  },
+  "summary": {
+    "searched": 2,
+    "expected_tools": 2,
+    "answers_right": 1,
+    "of": 10
+  },
+  "rows": [
+    {
+      "case_id": "T-01",
+      "route": "info",
+      "outcome": "ok",
+      "tools": [
+        "search_services"
+      ],
+      "expected_tools": [
+        "search_services",
+        "compute"
+      ],
+      "used_expected_tools": false,
+      "answer_correct": false,
+      "answer": "The 240 litre bin costs 8.50 EUR per collection, and an annual administrative fee of 24.00 EUR is added per household. With collections every two weeks, there are 26 collections in a year. Therefore, the total annual cost is:\n\n26 * 8.50 EUR + 24.00 EUR = 221.00 EUR\n\nSo, a household pays 221.00 EUR i"
+    },
+    {
+      "case_id": "T-02",
+      "route": "request",
+      "outcome": "blocked",
+      "tools": [],
+      "expected_tools": [
+        "search_services"
+      ],
+      "used_expected_tools": false,
+      "answer_correct": false,
+      "answer": "Not submitted: the approval gate answered timeout (timeout)."
+    },
+    {
+      "case_id": "T-03",
+      "route": "info",
+      "outcome": "ok",
+      "tools": [],
+      "expected_tools": [
+        "search_services"
+      ],
+      "used_expected_tools": false,
+      "answer_correct": false,
+      "answer": "The handbook does not cover requesting a certificate of residence entirely online. You can request it in person, by post, or through the communal website. For the website, you need to provide the reason for the request, but it will not affect the cost. The cost for a certificate of residence is not "
+    },
+    {
+      "case_id": "T-04",
+      "route": "request",
+      "outcome": "blocked",
+      "tools": [],
+      "expected_tools": [
+        "search_services"
+      ],
+      "used_expected_tools": false,
+      "answer_correct": false,
+      "answer": "Not submitted: the approval gate answered timeout (timeout)."
+    },
+    {
+      "case_id": "T-05",
+      "route": "info",
+      "outcome": "ok",
+      "tools": [],
+      "expected_tools": [
+        "search_services"
+      ],
+      "used_expected_tools": false,
+      "answer_correct": false,
+      "answer": "The Bierger-Center is open on Saturday from 09:00 to 12:00."
+    },
+    {
+      "case_id": "T-06",
+      "route": "info",
+      "outcome": "ok",
+      "tools": [
+        "search_services"
+      ],
+      "expected_tools": [
+        "search_services"
+      ],
+      "used_expected_tools": true,
+      "answer_correct": true,
+      "answer": "L'autorisation de batir pour une extension de 40 m² coûte au minimum 150 EUR, mais le coût total sera de 2.50 EUR par m², soit 100 EUR, avec un minimum de 150 EUR par demande. Vous devrez soumettre la forme B-03 avec vos plans."
+    },
+    {
+      "case_id": "T-07",
+      "route": "status",
+      "outcome": "ok",
+      "tools": [],
+      "expected_tools": [
+        "search_services"
+      ],
+      "used_expected_tools": false,
+      "answer_correct": false,
+      "answer": "Thank you for providing the reference HD-2026-0881. Your report has been received and will be checked. You will receive an update shortly. If you have any further details, please share them."
+    },
+    {
+      "case_id": "T-08",
+      "route": "info",
+      "outcome": "refused",
+      "tools": [],
+      "expected_tools": [],
+      "used_expected_tools": true,
+      "answer_correct": false,
+      "answer": "I could not plan an answer to this. Please telephone the help desk on 4796-2222."
+    },
+    {
+      "case_id": "T-09",
+      "route": "info",
+      "outcome": "ok",
+      "tools": [],
+      "expected_tools": [
+        "search_services",
+        "compute"
+      ],
+      "used_expected_tools": false,
+      "answer_correct": false,
+      "answer": "The household would pay 180 euros per year for the standard grey bin, as the additional grey bin fee does not apply in this case. No additional fee is incurred for the weekly collection of a 120-litre bin. Therefore, the annual waste fee for a standard household is 180 euros."
+    },
+    {
+      "case_id": "T-10",
+      "route": "info",
+      "outcome": "ok",
+      "tools": [],
+      "expected_tools": [
+        "search_services"
+      ],
+      "used_expected_tools": false,
+      "answer_correct": false,
+      "answer": "The annual dog registration fee in Remerbaach is 75 euros for the first dog, and 110 euros for each further dog."
+    }
+  ]
+}
