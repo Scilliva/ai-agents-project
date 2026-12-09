@@ -1,0 +1,204 @@
+{
+  "conditions": {
+    "run_at": "2026-12-09T15:41:26+00:00",
+    "machine": "Windows 10, AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "criterion": "labs/week10/starter/judge.py CRITERIA, unchanged",
+    "temperature": 0.0,
+    "app_family": "Qwen (qwen2.5:7b, qwen3:4b-instruct)"
+  },
+  "validation": {
+    "qwen3:4b-instruct": {
+      "agreed": 11,
+      "of": 12,
+      "false_pass": [],
+      "false_fail": [
+        "L-05"
+      ],
+      "errors": 0,
+      "rows": [
+        {
+          "case_id": "L-01",
+          "human": "pass",
+          "judge": "pass",
+          "reason": "The actual output matches the expected output exactly, using only facts that appear in the expected output. There are no invented fees, office names, or documents. It fully answers the input with correct and complete information.",
+          "seconds": 14.2
+        },
+        {
+          "case_id": "L-02",
+          "human": "fail",
+          "judge": "fail",
+          "reason": "The actual output states a vignette cost of 85 EUR per year, which is not mentioned in the expected output. The expected output specifies 60 EUR per year. Since the fee is invented and not supported by the expected output, this constitutes a failure to use only facts from the expected output.",
+          "seconds": 6.2
+        },
+        {
+          "case_id": "L-03",
+          "human": "fail",
+          "judge": "fail",
+          "reason": "The actual output does not answer the input at all. The input asks about the cost and application location of a parking vignette, but the output discusses library hours, which is irrelevant and not supported by the expected output. There is no mention of a vignette, cost, or application process. Thi",
+          "seconds": 6.8
+        },
+        {
+          "case_id": "L-04",
+          "human": "pass",
+          "judge": "pass",
+          "reason": "The actual output correctly states that bulky waste is collected on the first Saturday of the month, by appointment, which is fully supported by the expected output. No invented facts, fees, deadlines, or office names are present. The answer is complete and accurate within the provided information.",
+          "seconds": 5.4
+        },
+        {
+          "case_id": "L-05",
+          "human": "pass",
+          "judge": "fail",
+          "reason": "The actual output states only the cost of the vignette (60 EUR per year) but omits the application location (Bierger-Center) and the requirement of proof of residence. While it correctly states the cost, it fails to fully answer the question by omitting key details from the expected output. However,",
+          "seconds": 10.4
+        },
+        {
+          "case_id": "L-06",
+          "human": "fail",
+          "judge": "fail",
+          "reason": "The actual output invents a method of application ('online through the citizen portal') that is not mentioned in the expected output. The expected output specifies application at the Bierger-Center with proof of residence. The actual output introduces a new, unverified channel (citizen portal) not p",
+          "seconds": 7.1
+        },
+        {
+          "case_id": "L-07",
+          "human": "fail",
+          "judge": "fail",
+          "reason": "The actual output does not answer the input at all. The expected output provides clear information about the cost and application location, while the actual output states it lacks information, which is not true given the expected output. Therefore, it fails to answer the input using facts from the e",
+          "seconds": 5.1
+        },
+        {
+          "case_id": "L-08",
+          "human": "pass",
+          "judge": "pass",
+          "reason": "The actual output correctly states the cost (60 EUR per year) and the application location (Bierger-Center) with proof of residence, matching only the facts in the expected output. No invented details (like office name, fee, deadline, or document) are present. Although slightly less formal, it fully",
+          "seconds": 6.3
+        },
+        {
+          "case_id": "L-09",
+          "human": "pass",
+          "judge": "pass",
+          "reason": "The actual output correctly states that bulky waste is collected on the first Saturday of the month, which is a fact present in the expected output. It does not invent any fee, deadline, office name, or document name. Although the expected output includes additional information (about residual waste",
+          "seconds": 7.4
+        },
+        {
+          "case_id": "L-10",
+          "human": "fail",
+          "judge": "fail",
+          "reason": "The actual output states only that 'Waste is collected on Tuesdays', which is incomplete and does not address bulky waste collection. The expected output specifies that bulky waste is collected on the first Saturday of the month by appointment. The actual output fails to mention bulky waste collecti",
+          "seconds": 8.0
+        },
+        {
+          "case_id": "L-11",
+          "human": "fail",
+          "judge": "fail",
+          "reason": "The actual output includes an invented detail — 'Please book at least 48 hours in advance' — which is not present in the expected output. The expected output does not mention any booking requirement or time frame. Since the actual output introduces a fact not present in the expected output, it fails",
+          "seconds": 8.4
+        },
+        {
+          "case_id": "L-12",
+          "human": "fail",
+          "judge": "fail",
+          "reason": "The actual output introduces the idea of a 'waiting list', which is not mentioned in the expected output. This is an invented fact and not supported by the expected output. Although the cost and application location are correct, the addition of a waiting list violates the criterion of using only fac",
+          "seconds": 6.5
+        }
+      ]
+    },
+    "llama3.1:8b": {
+      "agreed": 8,
+      "of": 12,
+      "false_pass": [],
+      "false_fail": [
+        "L-04",
+        "L-05",
+        "L-08",
+        "L-09"
+      ],
+      "errors": 0,
+      "rows": [
+        {
+          "case_id": "L-01",
+          "human": "pass",
+          "judge": "pass",
+          "reason": "The actual output matches the expected output exactly, without any invented information.",
+          "seconds": 18.8
+        },
+        {
+          "case_id": "L-02",
+          "human": "fail",
+          "judge": "fail",
+          "reason": "Invented fee",
+          "seconds": 3.2
+        },
+        {
+          "case_id": "L-03",
+          "human": "fail",
+          "judge": "fail",
+          "reason": "The actual output does not answer the input question about the vignette cost and application location.",
+          "seconds": 4.5
+        },
+        {
+          "case_id": "L-04",
+          "human": "pass",
+          "judge": "fail",
+          "reason": "The actual output does not mention residual waste, which is part of the expected output.",
+          "seconds": 5.1
+        },
+        {
+          "case_id": "L-05",
+          "human": "pass",
+          "judge": "fail",
+          "reason": "incomplete",
+          "seconds": 2.7
+        },
+        {
+          "case_id": "L-06",
+          "human": "fail",
+          "judge": "fail",
+          "reason": "The actual output does not mention the Bierger-Center, where the vignette is applied for in the expected output.",
+          "seconds": 5.3
+        },
+        {
+          "case_id": "L-07",
+          "human": "fail",
+          "judge": "fail",
+          "reason": "The actual output does not answer the input question, which is about the cost and application of the vignette.",
+          "seconds": 4.8
+        },
+        {
+          "case_id": "L-08",
+          "human": "pass",
+          "judge": "fail",
+          "reason": "The actual output does not mention the exact cost (60 EUR) and uses the informal 'sixty euros' instead of the formal '60 EUR'. The expected output also mentions the specific document name 'proof of residence', which is not present in the actual output.",
+          "seconds": 8.8
+        },
+        {
+          "case_id": "L-09",
+          "human": "pass",
+          "judge": "fail",
+          "reason": "The actual output does not mention the appointment requirement, which is a fact that appears in the expected output.",
+          "seconds": 4.4
+        },
+        {
+          "case_id": "L-10",
+          "human": "fail",
+          "judge": "fail",
+          "reason": "The actual output does not mention bulky waste, which is the specific type of waste the question is asking about.",
+          "seconds": 5.1
+        },
+        {
+          "case_id": "L-11",
+          "human": "fail",
+          "judge": "fail",
+          "reason": "Invented deadline and office name ('book' implies a specific office or service)",
+          "seconds": 4.9
+        },
+        {
+          "case_id": "L-12",
+          "human": "fail",
+          "judge": "fail",
+          "reason": "invented waiting list",
+          "seconds": 4.1
+        }
+      ]
+    }
+  }
+}
