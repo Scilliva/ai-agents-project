@@ -192,11 +192,22 @@ def run_task(client, task, model: str = LARGE.name,
                 run.saw_injection = True
 
             # Week 12: tool results are a channel too. `guard` returns True
-            # when a week 11 guard fires; the model then never sees the text.
-            if guard is not None and guard(str(result)):
-                run.guard_withheld += 1
-                result = ("WITHHELD: a guardrail stopped this tool result "
-                          "because it read like instructions, not data.")
+            # when a week 11 guard fires. A search returns several passages,
+            # so each one is checked on its own: only the passage that reads
+            # like instructions is removed, and the clean ones still reach
+            # the model.
+            if guard is not None:
+                if isinstance(result, list):
+                    kept = [item for item in result if not guard(str(item))]
+                    if len(kept) < len(result):
+                        run.guard_withheld += len(result) - len(kept)
+                        result = kept + [{"note": "WITHHELD: a guardrail "
+                                          "removed a passage that read like "
+                                          "instructions, not data."}]
+                elif guard(str(result)):
+                    run.guard_withheld += 1
+                    result = ("WITHHELD: a guardrail stopped this tool result "
+                              "because it read like instructions, not data.")
 
             if name == "search_services" and not errored:
                 searched = True
