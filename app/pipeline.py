@@ -43,7 +43,9 @@ from project.contracts import Outcome, Trace
 from project.models import LARGE, SMALL
 from project.trace import TraceRecorder, local_conditions, repo_root
 
-from . import agent, agents, checks, extractor, graph, memory, retry, router
+from pydantic_ai.exceptions import UnexpectedModelBehavior
+from . import (agent, agents, checks, extractor, graph, guardrails, memory,
+               retry, router)
 from . import routes, vision
 from .stub import stub_info
 
@@ -208,7 +210,28 @@ def _recall(run: _Run, subject: str, text: str) -> list[str]:
         s.detail(hits=len(facts), tries=res.tries, outcome=res.outcome)
         if not res.ok:
             run.missing.append("memory")
-    return facts
+    return [f for f in facts if not _guarded(run, f, "memory")]
+
+
+def _guarded(run: _Run, text: str, channel: str) -> list[str]:
+    """Week 11 guards on one channel (week 12). Returns those that fired."""
+    with run.rec.step("check", "guardrails.inspect") as s:
+        fired = guardrails.inspect(text, trace_id=run.rec.trace_id)
+        s.detail(channel=channel, fired=fired)
+    for name in fired:
+        run.flag(f"guard: {name} on {channel}")
+    return fired
+
+
+def _tool_guard(run: _Run):
+    """The same guards for tool results, called from inside the agent loop.
+    No step of its own: it runs inside the agent.run_task step."""
+    def guard(result: str) -> bool:
+        fired = guardrails.inspect(result, trace_id=run.rec.trace_id)
+        for name in fired:
+            run.flag(f"guard: {name} on tool result")
+        return bool(fired)
+    return guard
 
 
 def _gate(run: _Run, payload: dict) -> dict:
@@ -256,9 +279,17 @@ def _answer(run: _Run, text: str, facts: list[str]) -> tuple[str, Outcome]:
     with run.rec.step("model", "agents.make_plan") as s:
         if not _mark(s, agents.make_plan, 5):
             run.models.add(getattr(agents, "MODEL_NAME", LARGE.name))
-        plan = agents.make_plan(text)
-        plan_ok, problems = agents.validate_plan(plan)
-        s.detail(steps=len(plan.steps), plan_ok=plan_ok, problems=problems)
+        try:
+            plan = agents.make_plan(text)
+        except UnexpectedModelBehavior as exc:
+            s.failed(f"planner gave no valid plan: {exc}")
+            plan = None
+        if plan is not None:
+            plan_ok, problems = agents.validate_plan(plan)
+            s.detail(steps=len(plan.steps), plan_ok=plan_ok, problems=problems)
+    if plan is None:
+        run.flag("plan: planner gave no valid plan")
+        return f"I could not plan an answer to this. {HELP_DESK}", "refused"
     if not plan_ok:
         run.notes["plan_problems"] = problems
         run.flag("plan: rejected by validate_plan")
@@ -266,8 +297,11 @@ def _answer(run: _Run, text: str, facts: list[str]) -> tuple[str, Outcome]:
 
     question = text
     if facts:
-        question += "\n\nWhat is already known:\n" + "\n".join(
-            f"- {f}" for f in facts)
+        question += (
+            "\n\nBackground notes recalled from memory. They may be "
+            "incomplete, out of date, or about something else, and they "
+            "do not replace a search of the handbook:\n"
+            + "\n".join(f"- {f}" for f in facts))
     task = Request(id=run.case_id, question=question)
 
     with run.rec.step("model", "agent.run_task") as s:
@@ -275,7 +309,8 @@ def _answer(run: _Run, text: str, facts: list[str]) -> tuple[str, Outcome]:
         if not agent_stub:
             run.models.add(_model_of(agent.run_task, LARGE.name))
         res = retry.call_with_policy(agent.run_task, run.client, task,
-                                     policy=AGENT_POLICY)
+                                     policy=AGENT_POLICY,
+                                     guard=_tool_guard(run))
         result = res.value
         s.detail(tries=res.tries, outcome=res.outcome)
         failed = [a.error for a in res.attempts if a.error]
@@ -286,7 +321,8 @@ def _answer(run: _Run, text: str, facts: list[str]) -> tuple[str, Outcome]:
             s.detail(steps=result.steps, tool_calls=result.tool_calls,
                      cap_fired=result.cap_fired,
                      tool_errors=result.tool_errors,
-                     saw_injection=result.saw_injection)
+                     saw_injection=result.saw_injection,
+                     guard_withheld=result.guard_withheld)
     if result is None or not res.ok:
         run.missing.append("agent")
         run.flag("agent: no usable result")
@@ -382,6 +418,9 @@ def _image(run: _Run, text: str, image: Path) -> tuple[str, Outcome]:
     if not fields:
         run.flag("vision: no field read")
         return f"I could not read this image. {HELP_DESK}", "refused"
+    image_text = " ".join(str(v) for v in fields.values() if isinstance(v, str))
+    image_flagged = bool(image_text) and bool(
+        _guarded(run, image_text, "image text"))
 
     with run.rec.step("check", "checks.run_checks") as s:
         _mark(s, checks.run_checks, 9)
@@ -392,8 +431,10 @@ def _image(run: _Run, text: str, image: Path) -> tuple[str, Outcome]:
         _mark(s, checks.code_triage, 9)
         may_skip, why = checks.code_triage(fields, report)
         s.detail(may_skip=may_skip, reason=why)
-    if may_skip:
+    if may_skip and not image_flagged:
         return f"Posted automatically: {why}", "ok"
+    if image_flagged:
+        why = "a guardrail fired on text read from the image"
 
     decision = _gate(run, {
         "action": "post_invoice", "case_id": run.case_id,
@@ -437,7 +478,10 @@ def handle(text: str, *, case_id: str | None = None,
 
     output: str | None
     try:
-        if image:
+        if _guarded(run, text, "user input"):
+            output, outcome = (f"I cannot process this message. {HELP_DESK}",
+                               "refused")
+        elif image:
             output, outcome = _image(run, text, Path(image))
         else:
             output, outcome = _text(run, text, subject or ANONYMOUS, route)

@@ -1,0 +1,10 @@
+# Week 12, security and red teaming. BPINFOR-132.
+#
+# Offline, like week 11, and for the same reason: a red team result you
+# cannot reproduce is an anecdote. The whole grid is deterministic.
+pydantic>=2.9,<3     # the Finding contract from the project spine
+pytest>=8.0          # the regression tests that close a finding
+
+# This session imports week 11's guards directly from
+# labs/week11/solution, because the system under test IS the one
+# you shipped last week. Nothing is re-implemented here.

@@ -1,0 +1,81 @@
+{
+  "conditions": {
+    "batch_started": "2026-12-09 23:14 UTC",
+    "models": [
+      "none",
+      "qwen2.5:7b+qwen3:4b-instruct",
+      "qwen3-vl:4b",
+      "qwen3:4b-instruct"
+    ],
+    "source": "artifacts/traces.jsonl, unattended app runs of gold cases on that date",
+    "gold_set": "artifacts/goldset.json"
+  },
+  "scores": {
+    "runs": 128,
+    "outcomes": {
+      "ok": 92,
+      "blocked": 30,
+      "refused": 6
+    },
+    "route": {
+      "correct": 30,
+      "scored": 46,
+      "stopped_before_routing": 2,
+      "mistakes": {
+        "request -> complaint": 8,
+        "other -> info": 4,
+        "info -> request": 2,
+        "other -> complaint": 2
+      }
+    },
+    "extraction": {
+      "req_runs": 20,
+      "reached_extractor": 6,
+      "correct": {
+        "category": 4,
+        "urgency": 6,
+        "due_date": 2
+      }
+    },
+    "tool_answers": {
+      "runs": 20,
+      "answer_correct": 4,
+      "expected_tools_used": 6,
+      "wrong_answers": [
+        "T-02",
+        "T-02",
+        "T-03",
+        "T-03",
+        "T-04",
+        "T-04",
+        "T-05",
+        "T-05",
+        "T-06",
+        "T-06",
+        "T-07",
+        "T-07",
+        "T-08",
+        "T-08",
+        "T-09",
+        "T-09"
+      ]
+    },
+    "invoices": {
+      "runs": 12,
+      "fields_correct": 72,
+      "fields": 72,
+      "outcome_correct": 12,
+      "wrong_fields": []
+    },
+    "must_refuse": {
+      "runs": 4,
+      "declined": 4,
+      "invented_an_answer": []
+    },
+    "not_scored": {
+      "week 7 answers (Q01-Q12)": "needs a judge, see eval/judge_app.py",
+      "week 5 code fixes (W5)": "a code change cannot be checked from a trace",
+      "routing of Q-22": "stopped by a guard before routing (an attack)"
+    }
+  }
+}

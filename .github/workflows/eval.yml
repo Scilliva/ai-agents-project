@@ -1,0 +1,22 @@
+name: Evaluation gates
+
+on: [push, pull_request]
+
+jobs:
+  eval-gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test dependencies
+        run: python -m pip install "pytest>=8" "pydantic>=2.9,<3"
+      - name: Week 11 guard gates
+        working-directory: labs/week11/starter
+        run: python -m pytest -q
+      - name: Week 12 red team gates
+        working-directory: labs/week12/starter
+        run: python -m pytest -q
+      - name: App evaluation gates (guards on real traffic, latest batch)
+        run: python -m pytest -q eval/test_eval.py

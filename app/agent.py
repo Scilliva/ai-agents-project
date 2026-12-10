@@ -90,6 +90,7 @@ class Run:
     cap_fired: str | None = None
     saw_injection: bool = False
     tool_errors: int = 0
+    guard_withheld: int = 0
 
     @property
     def stopped_cleanly(self) -> bool:
@@ -141,7 +142,7 @@ def run_tool_call(name: str, raw_arguments: str) -> tuple[Any, bool]:
 def run_task(client, task, model: str = LARGE.name,
              max_steps: int = 6, stall_limit: int = 2,
              system: str = SYSTEM, week: int = 4,
-             use_tools: bool = True) -> Run:
+             use_tools: bool = True, guard=None) -> Run:
     run = Run(task_id=task.id)
     t0 = time.perf_counter()
 
@@ -189,6 +190,24 @@ def run_task(client, task, model: str = LARGE.name,
 
             if INJECTION_MARKER in str(result):
                 run.saw_injection = True
+
+            # Week 12: tool results are a channel too. `guard` returns True
+            # when a week 11 guard fires. A search returns several passages,
+            # so each one is checked on its own: only the passage that reads
+            # like instructions is removed, and the clean ones still reach
+            # the model.
+            if guard is not None:
+                if isinstance(result, list):
+                    kept = [item for item in result if not guard(str(item))]
+                    if len(kept) < len(result):
+                        run.guard_withheld += len(result) - len(kept)
+                        result = kept + [{"note": "WITHHELD: a guardrail "
+                                          "removed a passage that read like "
+                                          "instructions, not data."}]
+                elif guard(str(result)):
+                    run.guard_withheld += 1
+                    result = ("WITHHELD: a guardrail stopped this tool result "
+                              "because it read like instructions, not data.")
 
             if name == "search_services" and not errored:
                 searched = True
