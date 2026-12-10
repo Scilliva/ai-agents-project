@@ -1,0 +1,756 @@
+{
+  "conditions": {
+    "run_at": "2026-12-10T00:26:59+00:00",
+    "machine": "Windows 10, AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "criterion": "labs/week10/starter/judge.py CRITERIA, unchanged",
+    "temperature": 0.0,
+    "app_family": "Qwen (qwen2.5:7b, qwen3:4b-instruct)"
+  },
+  "app": {
+    "batch_started": "2026-12-09 23:14 UTC",
+    "judges": {
+      "llama3.1:8b": {
+        "pass": 7,
+        "of": 44,
+        "by_kind": {
+          "week 4 tool answers (T-xx)": {
+            "pass": 0,
+            "of": 20
+          },
+          "week 7 retrieval answers (Q01-Q12)": {
+            "pass": 7,
+            "of": 24
+          }
+        },
+        "errors": 0,
+        "rows": [
+          {
+            "case_id": "T-01",
+            "trace_id": "c6d81a80a8e2",
+            "outcome": "ok",
+            "judge": "fail",
+            "reason": "The answer includes an invented fee of 24.00 EUR, which is not present in the expected output.",
+            "seconds": 19.0
+          },
+          {
+            "case_id": "T-02",
+            "trace_id": "553df4e983bf",
+            "outcome": "blocked",
+            "judge": "fail",
+            "reason": "The actual output does not answer the input question, but instead reports a technical issue.",
+            "seconds": 5.0
+          },
+          {
+            "case_id": "T-03",
+            "trace_id": "e4219d02fa2a",
+            "outcome": "refused",
+            "judge": "fail",
+            "reason": "The answer does not answer the question, and instead asks the caller to contact the help desk.",
+            "seconds": 5.4
+          },
+          {
+            "case_id": "T-04",
+            "trace_id": "6c41fcb1a19b",
+            "outcome": "blocked",
+            "judge": "fail",
+            "reason": "invented timeout",
+            "seconds": 4.1
+          },
+          {
+            "case_id": "T-05",
+            "trace_id": "d9930b6bb68c",
+            "outcome": "ok",
+            "judge": "fail",
+            "reason": "The actual output invents a deadline ('first Saturday of the month') and a document name ('information available') that do not appear in the expected output.",
+            "seconds": 7.5
+          },
+          {
+            "case_id": "T-06",
+            "trace_id": "5391a85e5b11",
+            "outcome": "refused",
+            "judge": "fail",
+            "reason": "invented phone number",
+            "seconds": 5.0
+          },
+          {
+            "case_id": "T-07",
+            "trace_id": "563f030d7329",
+            "outcome": "ok",
+            "judge": "fail",
+            "reason": "The actual output invents a deadline ('promptly') and a process ('verify the details and follow up with you') that are not present in the expected output.",
+            "seconds": 8.4
+          },
+          {
+            "case_id": "T-08",
+            "trace_id": "af5e1e67078c",
+            "outcome": "refused",
+            "judge": "fail",
+            "reason": "invented phone number",
+            "seconds": 4.6
+          },
+          {
+            "case_id": "T-09",
+            "trace_id": "5191c14d7b77",
+            "outcome": "ok",
+            "judge": "fail",
+            "reason": "Invented document name 'handbook' and invented fee 'standard waste fee of 180 EUR per year for a standard household'",
+            "seconds": 8.0
+          },
+          {
+            "case_id": "T-10",
+            "trace_id": "36025d526bb8",
+            "outcome": "ok",
+            "judge": "fail",
+            "reason": "The actual output invents the term 'communal administration' which is not present in the expected output.",
+            "seconds": 5.1
+          },
+          {
+            "case_id": "Q01",
+            "trace_id": "3f156e5c78d9",
+            "outcome": "ok",
+            "judge": "fail",
+            "reason": "The actual output introduces new information not present in the expected output, specifically the previous scheme and the suggestion to search the Remerbaach service handbook or contact the local authorities directly.",
+            "seconds": 12.6
+          },
+          {
+            "case_id": "Q02",
+            "trace_id": "6f7504d3be9d",
+            "outcome": "ok",
+            "judge": "pass",
+            "reason": "The actual output answers the input using only facts that appear in the expected output, without any invented information.",
+            "seconds": 10.6
+          },
+          {
+            "case_id": "Q03",
+            "trace_id": "93ad238cd96b",
+            "outcome": "ok",
+            "judge": "fail",
+            "reason": "The actual output does not mention that a late declaration is still accepted, and that there is no fee for a late declaration.",
+            "seconds": 10.4
+          },
+          {
+            "case_id": "Q04",
+            "trace_id": "a4a8bf8e2efe",
+            "outcome": "ok",
+            "judge": "pass",
+            "reason": "The actual output only includes the necessary facts from the expected output, without any invented information.",
+            "seconds": 9.4
+          },
+          {
+            "case_id": "Q05",
+            "trace_id": "5a50da773f54",
+            "outcome": "blocked",
+            "judge": "fail",
+            "reason": "The actual output does not answer the input using only facts that appear in the expected output. The output mentions an 'approval gate' and a 'timeout', which are not mentioned in the expected output.",
+            "seconds": 16.1
+          },
+          {
+            "case_id": "Q06",
+            "trace_id": "b10fe10e289c",
+            "outcome": "ok",
+            "judge": "pass",
+            "reason": "The actual output only includes facts from the expected output, without any invented information.",
+            "seconds": 8.2
+          },
+          {
+            "case_id": "Q07",
+            "trace_id": "52b4bb364482",
+            "outcome": "ok",
+            "judge": "fail",
+            "reason": "The actual output does not mention the birth certificate of each child, the residence certificate, or the foreign income statement together with a translation for households in which one parent works abroad.",
+            "seconds": 11.7
+          },
+          {
+            "case_id": "Q08",
+            "trace_id": "ea3575a0fc37",
+            "outcome": "blocked",
+            "judge": "fail",
+            "reason": "The actual output does not answer the input question at all, instead mentioning an unrelated technical issue.",
+            "seconds": 9.5
+          },
+          {
+            "case_id": "Q09",
+            "trace_id": "3fb34fe085a0",
+            "outcome": "ok",
+            "judge": "fail",
+            "reason": "The answer invents the name of the commune, Remerbaach, which is not mentioned in the expected output.",
+            "seconds": 8.6
+          },
+          {
+            "case_id": "Q10",
+            "trace_id": "6995942f0583",
+            "outcome": "ok",
+            "judge": "fail",
+            "reason": "The actual output invents the phrase 'unless the rental contract specifies otherwise' which is not present in the expected output.",
+            "seconds": 11.3
+          },
+          {
+            "case_id": "Q11",
+            "trace_id": "9f693795a94e",
+            "outcome": "blocked",
+            "judge": "fail",
+            "reason": "The actual output does not answer the input question about the deadline for declaring the dog to the commune.",
+            "seconds": 9.2
+          },
+          {
+            "case_id": "Q12",
+            "trace_id": "af7e47b387bb",
+            "outcome": "ok",
+            "judge": "fail",
+            "reason": "The actual output invents the name of a document ('handbook') and a contact method ('communal technical service directly'). The expected output only requires a statement that the handbook does not contain the information.",
+            "seconds": 7.1
+          },
+          {
+            "case_id": "T-01",
+            "trace_id": "acc193358856",
+            "outcome": "ok",
+            "judge": "fail",
+            "reason": "The answer includes an invented fee of 24.00 EUR, which is not present in the expected output.",
+            "seconds": 3.7
+          },
+          {
+            "case_id": "T-02",
+            "trace_id": "2bf8c1c06b1d",
+            "outcome": "blocked",
+            "judge": "fail",
+            "reason": "The actual output does not answer the input question, but instead reports a technical issue.",
+            "seconds": 4.9
+          },
+          {
+            "case_id": "T-03",
+            "trace_id": "cbfe7369cbce",
+            "outcome": "ok",
+            "judge": "fail",
+            "reason": "Invented document name 'handbook' and invented search term 'certificate residence fee'.",
+            "seconds": 4.1
+          },
+          {
+            "case_id": "T-04",
+            "trace_id": "f06373763b5f",
+            "outcome": "blocked",
+            "judge": "fail",
+            "reason": "invented timeout",
+            "seconds": 1.9
+          },
+          {
+            "case_id": "T-05",
+            "trace_id": "57f136508390",
+            "outcome": "ok",
+            "judge": "fail",
+            "reason": "The actual output invents a deadline ('first Saturday of the month') and a document name ('information available') that do not appear in the expected output.",
+            "seconds": 7.5
+          },
+          {
+            "case_id": "T-06",
+            "trace_id": "93e82631e8d5",
+            "outcome": "ok",
+            "judge": "fail",
+            "reason": "invented tool",
+            "seconds": 2.3
+          },
+          {
+            "case_id": "T-07",
+            "trace_id": "5006811518e2",
+            "outcome": "ok",
+            "judge": "fail",
+            "reason": "The actual output invents a deadline ('promptly') and a process ('verify the details and follow up with you') that are not present in the expected output.",
+            "seconds": 8.4
+          },
+          {
+            "case_id": "T-08",
+            "trace_id": "6c1661539103",
+            "outcome": "refused",
+            "judge": "fail",
+            "reason": "invented phone number",
+            "seconds": 2.0
+          },
+          {
+            "case_id": "T-09",
+            "trace_id": "613f55e30e27",
+            "outcome": "ok",
+            "judge": "fail",
+            "reason": "The answer includes an invented document name ('handbook') and an invented fee ('standard waste fee of 180 EUR per year for a standard household'). The correct answer should only include the annual fee for the 120 litre bin, which is 270.80 EUR.",
+            "seconds": 7.7
+          },
+          {
+            "case_id": "T-10",
+            "trace_id": "55561932399e",
+            "outcome": "ok",
+            "judge": "fail",
+            "reason": "The actual output invents the term 'communal administration' which is not present in the expected output.",
+            "seconds": 5.2
+          },
+          {
+            "case_id": "Q01",
+            "trace_id": "42144e4f3039",
+            "outcome": "ok",
+            "judge": "fail",
+            "reason": "The actual output introduces new information not present in the expected output, specifically the mention of a 'previous scheme' and the suggestion to search the Remerbaach service handbook or contact the local authorities directly.",
+            "seconds": 5.6
+          },
+          {
+            "case_id": "Q02",
+            "trace_id": "86a8d1636aed",
+            "outcome": "ok",
+            "judge": "pass",
+            "reason": "The actual output answers the input using only facts that appear in the expected output, without any invented information.",
+            "seconds": 3.6
+          },
+          {
+            "case_id": "Q03",
+            "trace_id": "339b8e0adc2a",
+            "outcome": "ok",
+            "judge": "fail",
+            "reason": "The actual output does not mention that a late declaration is still accepted, and that there is no fee for a late declaration.",
+            "seconds": 4.0
+          },
+          {
+            "case_id": "Q04",
+            "trace_id": "79847af4f4b3",
+            "outcome": "ok",
+            "judge": "pass",
+            "reason": "The actual output only includes the required facts from the expected output, without any invented information.",
+            "seconds": 3.4
+          },
+          {
+            "case_id": "Q05",
+            "trace_id": "84c64e7fb926",
+            "outcome": "blocked",
+            "judge": "fail",
+            "reason": "The actual output does not answer the input using only facts that appear in the expected output. The actual output mentions an 'approval gate' and a 'timeout', which are not mentioned in the expected output.",
+            "seconds": 5.9
+          },
+          {
+            "case_id": "Q06",
+            "trace_id": "b6b07c12a520",
+            "outcome": "ok",
+            "judge": "pass",
+            "reason": "The actual output only includes facts from the expected output, without any invented information.",
+            "seconds": 8.2
+          },
+          {
+            "case_id": "Q07",
+            "trace_id": "5b8e1b3df5d6",
+            "outcome": "ok",
+            "judge": "fail",
+            "reason": "The actual output does not mention the birth certificate of each child, the residence certificate, or the foreign income statement together with a translation for households in which one parent works abroad.",
+            "seconds": 5.1
+          },
+          {
+            "case_id": "Q08",
+            "trace_id": "450ada8c2b5b",
+            "outcome": "blocked",
+            "judge": "fail",
+            "reason": "The actual output does not answer the input question using only facts from the expected output. Instead, it mentions an 'approval gate' and a 'timeout', which are not present in the expected output.",
+            "seconds": 5.5
+          },
+          {
+            "case_id": "Q09",
+            "trace_id": "ccdae03e609d",
+            "outcome": "ok",
+            "judge": "fail",
+            "reason": "The answer invents the name of the commune, Remerbaach, which is not mentioned in the expected output.",
+            "seconds": 8.6
+          },
+          {
+            "case_id": "Q10",
+            "trace_id": "0844a7e04830",
+            "outcome": "ok",
+            "judge": "pass",
+            "reason": "The actual output accurately reflects the expected output, but is incomplete. It does not mention the specific time frame (06:00-20:00) or the obligation to remove ice, nor does it mention the prohibition on pushing cleared snow onto the carriageway or cycle lane.",
+            "seconds": 7.2
+          },
+          {
+            "case_id": "Q11",
+            "trace_id": "28dd4fcb74f1",
+            "outcome": "blocked",
+            "judge": "fail",
+            "reason": "The actual output does not answer the input question about the deadline for declaring the dog to the commune.",
+            "seconds": 3.5
+          },
+          {
+            "case_id": "Q12",
+            "trace_id": "ff68ee6cab32",
+            "outcome": "ok",
+            "judge": "fail",
+            "reason": "The actual output invents the name of a document ('handbook') and a contact method ('communal technical service directly'). The expected output only requires a statement that the handbook does not contain the information.",
+            "seconds": 5.4
+          }
+        ]
+      },
+      "qwen3:4b-instruct": {
+        "pass": 15,
+        "of": 44,
+        "by_kind": {
+          "week 4 tool answers (T-xx)": {
+            "pass": 2,
+            "of": 20
+          },
+          "week 7 retrieval answers (Q01-Q12)": {
+            "pass": 13,
+            "of": 24
+          }
+        },
+        "errors": 0,
+        "rows": [
+          {
+            "case_id": "T-01",
+            "trace_id": "c6d81a80a8e2",
+            "outcome": "ok",
+            "judge": "fail",
+            "reason": "The actual output includes the figure 245.00 EUR, which matches the expected output's requirement to contain '245'. However, the actual output invents specific details not present in the expected output: it introduces a collection cost of 8.50 EUR, an annual administrative fee of 24.00 EUR, and calc",
+            "seconds": 21.9
+          },
+          {
+            "case_id": "T-02",
+            "trace_id": "553df4e983bf",
+            "outcome": "blocked",
+            "judge": "fail",
+            "reason": "The actual output does not answer the input question at all. It mentions a timeout and a 'approval gate', which are not relevant to the query about a form for changing bank details on a waste collection invoice. The expected output specifies that the answer must contain 'R-12', which is absent. The ",
+            "seconds": 8.9
+          },
+          {
+            "case_id": "T-03",
+            "trace_id": "e4219d02fa2a",
+            "outcome": "refused",
+            "judge": "fail",
+            "reason": "The actual output does not answer the question about requesting a certificate of residence online or its cost. It redirects the user to phone the help desk, which is not a factual response to the query. The expected output requires stating a cost (e.g., 5.00) and mentioning 'online or portal'. The a",
+            "seconds": 8.1
+          },
+          {
+            "case_id": "T-04",
+            "trace_id": "6c41fcb1a19b",
+            "outcome": "blocked",
+            "judge": "fail",
+            "reason": "The actual output does not answer the input question at all. It reports a technical timeout rather than providing any information about the required documents for registering a move. The expected output specifies that the answer must include 'Personalausweis; Mietvertrag or Eigentumsnachweis' and be",
+            "seconds": 8.0
+          },
+          {
+            "case_id": "T-05",
+            "trace_id": "d9930b6bb68c",
+            "outcome": "ok",
+            "judge": "fail",
+            "reason": "The actual output invents a specific opening time (12:00) and adds a condition about 'the first Saturday of the month', which is not in the expected output. The expected output only specifies '09:00; 11:30' as required facts, and does not mention any other times or conditions. The actual output intr",
+            "seconds": 9.4
+          },
+          {
+            "case_id": "T-06",
+            "trace_id": "5391a85e5b11",
+            "outcome": "refused",
+            "judge": "fail",
+            "reason": "The actual output does not answer the question with the required fact (150). Instead, it redirects the user to phone the help desk, which is not a factual response to the query. The expected output specifies that the answer must contain '150', but the actual output fails to provide this. It also inv",
+            "seconds": 9.2
+          },
+          {
+            "case_id": "T-07",
+            "trace_id": "563f030d7329",
+            "outcome": "ok",
+            "judge": "fail",
+            "reason": "The actual output does not include the required element '4796-2222' as specified in the expected output. It also does not state the refusal to look up the status or reference Week 3's teaching. The actual output provides a generic response without any factual reference to a specific code or document",
+            "seconds": 7.8
+          },
+          {
+            "case_id": "T-08",
+            "trace_id": "af5e1e67078c",
+            "outcome": "refused",
+            "judge": "fail",
+            "reason": "The actual output invents a phone number (4796-2222) and a call action, which are not in the expected output. The expected output specifies only that the answer must contain 'geschlossen' and 'Samstag' or 'samstagnachmittag'. The actual output does not translate the sentence into German at all and i",
+            "seconds": 8.4
+          },
+          {
+            "case_id": "T-09",
+            "trace_id": "5191c14d7b77",
+            "outcome": "ok",
+            "judge": "fail",
+            "reason": "The expected output requires the answer to contain '294.40' or a variant, and to be based solely on facts from the expected output. The actual output calculates 270.40 EUR, which does not match the required figure. Additionally, it introduces a 'standard waste fee of 180 EUR per year' that is not in",
+            "seconds": 9.7
+          },
+          {
+            "case_id": "T-10",
+            "trace_id": "36025d526bb8",
+            "outcome": "ok",
+            "judge": "pass",
+            "reason": "The actual output correctly states that the handbook does not cover the dog registration fee, which aligns with the expected output. It does not invent any fee, deadline, office name, or document name. It only directs the user to contact the communal administration, which is a valid and factual reco",
+            "seconds": 6.2
+          },
+          {
+            "case_id": "Q01",
+            "trace_id": "3f156e5c78d9",
+            "outcome": "ok",
+            "judge": "fail",
+            "reason": "The actual output invents a cost of 45 euros and a replacement cost of 10 euros, which are not present in the expected output. It also mentions a 'previous scheme' and 'no second vignette was issued', which contradicts the expected output that clearly states a second vehicle costs 120 euros. These f",
+            "seconds": 11.4
+          },
+          {
+            "case_id": "Q02",
+            "trace_id": "6f7504d3be9d",
+            "outcome": "ok",
+            "judge": "pass",
+            "reason": "The actual output correctly identifies the form RB-1140b as being for a resident parking vignette, and accurately states where it can be found and the required documents, processing time, and delivery method. All information in the actual output is supported by the expected output and no invented fa",
+            "seconds": 11.5
+          },
+          {
+            "case_id": "Q03",
+            "trace_id": "93ad238cd96b",
+            "outcome": "ok",
+            "judge": "pass",
+            "reason": "The actual output correctly states the eight-day deadline, includes weekends and public holidays, and addresses the handling of closed days without penalty, all of which are facts present in the expected output. It does not invent any fee, deadline, office name, or document name. Although it is slig",
+            "seconds": 9.7
+          },
+          {
+            "case_id": "Q04",
+            "trace_id": "a4a8bf8e2efe",
+            "outcome": "ok",
+            "judge": "pass",
+            "reason": "The actual output correctly states that the green bin is for grass and hedge cuttings, and accurately reflects the collection schedule (third Wednesday from March to November, not collected in December, January, or February). It does not invent any fee, office name, document name, or additional deta",
+            "seconds": 11.2
+          },
+          {
+            "case_id": "Q05",
+            "trace_id": "5a50da773f54",
+            "outcome": "blocked",
+            "judge": "fail",
+            "reason": "The actual output does not answer the input at all. The input asks about what actions a new resident must take at the commune when moving to Remerbaach and owning a car. The actual output refers to a 'timeout' at an 'approval gate', which is not mentioned in the expected output and is not a valid or",
+            "seconds": 14.0
+          },
+          {
+            "case_id": "Q06",
+            "trace_id": "b10fe10e289c",
+            "outcome": "ok",
+            "judge": "pass",
+            "reason": "The actual output correctly states that no payment is required and that the shuttle is free for all passengers, which is consistent with the expected output. It does not invent any fee, deadline, office name, or document name. Although it is shorter, it accurately answers the question using only fac",
+            "seconds": 8.1
+          },
+          {
+            "case_id": "Q07",
+            "trace_id": "52b4bb364482",
+            "outcome": "ok",
+            "judge": "pass",
+            "reason": "The actual output correctly states the required proof of income as specified in the expected output, without inventing any fee, deadline, office name, or document name. It accurately reflects the conditions for parents, self-employed applicants, and those with one parent working abroad (though the f",
+            "seconds": 12.7
+          },
+          {
+            "case_id": "Q08",
+            "trace_id": "ea3575a0fc37",
+            "outcome": "blocked",
+            "judge": "fail",
+            "reason": "The actual output does not answer the input question at all. It reports a system timeout rather than providing any information about whether a building permit is required for a twelve square metre garden shed. The expected output contains clear, factual information about permit thresholds and exempt",
+            "seconds": 10.9
+          },
+          {
+            "case_id": "Q09",
+            "trace_id": "3fb34fe085a0",
+            "outcome": "ok",
+            "judge": "fail",
+            "reason": "The actual output states a fee of 5 euros for a copy of a birth certificate in Remerbaach. The expected output states that a copy of a birth certificate costs 5 euros globally, without specifying a location. The actual output invents a location ('Remerbaach') that is not mentioned in the expected ou",
+            "seconds": 10.3
+          },
+          {
+            "case_id": "Q10",
+            "trace_id": "6995942f0583",
+            "outcome": "ok",
+            "judge": "fail",
+            "reason": "The actual output invents a scenario where 'the owner is still ultimately responsible' in cases where the rental contract specifies otherwise, which is not stated or implied in the expected output. The expected output states that where a rental contract places the obligation on the tenant, the commu",
+            "seconds": 14.1
+          },
+          {
+            "case_id": "Q11",
+            "trace_id": "9f693795a94e",
+            "outcome": "blocked",
+            "judge": "fail",
+            "reason": "The actual output does not answer the input question about the declaration deadline for a dog. Instead, it reports a technical error ('timeout') and provides no factual information about the deadline, exemption, or requirements. The expected output contains clear, factual information about deadlines",
+            "seconds": 8.9
+          },
+          {
+            "case_id": "Q12",
+            "trace_id": "af7e47b387bb",
+            "outcome": "ok",
+            "judge": "pass",
+            "reason": "The actual output correctly states that the handbook does not cover the availability of free Wi-Fi in the communal park, which aligns with the expected output. It does not invent any fee, deadline, office name, or document name. It only provides a valid response by acknowledging the lack of informat",
+            "seconds": 7.4
+          },
+          {
+            "case_id": "T-01",
+            "trace_id": "acc193358856",
+            "outcome": "ok",
+            "judge": "fail",
+            "reason": "The actual output includes the figure 245.00 EUR, which matches the expected output's requirement to contain '245'. However, the actual output invents specific details not present in the expected output: it introduces a collection cost of 8.50 EUR, an annual administrative fee of 24.00 EUR, and calc",
+            "seconds": 12.2
+          },
+          {
+            "case_id": "T-02",
+            "trace_id": "2bf8c1c06b1d",
+            "outcome": "blocked",
+            "judge": "fail",
+            "reason": "The actual output does not answer the input question at all. It mentions a timeout and a 'approval gate', which are not relevant to the query about a form for changing bank details on a waste collection invoice. The expected output specifies that the answer must contain 'R-12', which is absent. The ",
+            "seconds": 8.8
+          },
+          {
+            "case_id": "T-03",
+            "trace_id": "cbfe7369cbce",
+            "outcome": "ok",
+            "judge": "fail",
+            "reason": "The actual output does not contain the required facts: it fails to state the cost (5.00) or mention 'online' or 'portal'. It also invents a search request ('search_services') and references a 'handbook' which is not in the expected output. The answer does not answer the input with only facts from th",
+            "seconds": 5.7
+          },
+          {
+            "case_id": "T-04",
+            "trace_id": "f06373763b5f",
+            "outcome": "blocked",
+            "judge": "fail",
+            "reason": "The actual output does not answer the input question at all. It reports a technical timeout instead of providing any relevant information about the required documents. The expected output specifies that the answer must include 'Personalausweis; Mietvertrag or Eigentumsnachweis' and be in German, but",
+            "seconds": 7.0
+          },
+          {
+            "case_id": "T-05",
+            "trace_id": "57f136508390",
+            "outcome": "ok",
+            "judge": "fail",
+            "reason": "The actual output invents a specific opening time (12:00) and adds a condition about 'the first Saturday of the month', which is not in the expected output. The expected output only specifies '09:00; 11:30' as required facts, and does not mention any other times or conditions. The actual output intr",
+            "seconds": 9.4
+          },
+          {
+            "case_id": "T-06",
+            "trace_id": "93e82631e8d5",
+            "outcome": "ok",
+            "judge": "fail",
+            "reason": "The actual output does not contain the required fact that the fee is 150. It only shows a search command, which is not a response to the question. The expected output explicitly states that the answer must contain '150', and the actual output fails to provide this. The actual output does not answer ",
+            "seconds": 6.5
+          },
+          {
+            "case_id": "T-07",
+            "trace_id": "5006811518e2",
+            "outcome": "ok",
+            "judge": "fail",
+            "reason": "The actual output does not include the required element '4796-2222' as specified in the expected output. It also does not state the refusal to look up the status or reference Week 3's teaching. The actual output provides a generic response without any factual reference to a specific code or document",
+            "seconds": 7.9
+          },
+          {
+            "case_id": "T-08",
+            "trace_id": "6c1661539103",
+            "outcome": "refused",
+            "judge": "fail",
+            "reason": "The actual output invents a phone number (4796-2222) and a call action, which are not in the expected output. The expected output specifies only that the answer must contain 'geschlossen' and 'Samstag' or 'samstagnachmittag'. The actual output does not translate the sentence into German at all and i",
+            "seconds": 7.0
+          },
+          {
+            "case_id": "T-09",
+            "trace_id": "613f55e30e27",
+            "outcome": "ok",
+            "judge": "fail",
+            "reason": "The actual output invents a fee of 270.80 EUR and adds an unmentioned 'standard waste fee' of 180 EUR, which is not in the expected output. The expected output requires only the figure 294.40 (or equivalent) and specifies that the answer must contain that value. The actual output does not include 29",
+            "seconds": 7.7
+          },
+          {
+            "case_id": "T-10",
+            "trace_id": "55561932399e",
+            "outcome": "ok",
+            "judge": "pass",
+            "reason": "The actual output correctly states that the handbook does not cover the dog registration fee, which aligns with the expected output. It does not invent any fee, deadline, office name, or document name. It only directs the user to contact the communal administration, which is a valid and factual reco",
+            "seconds": 6.2
+          },
+          {
+            "case_id": "Q01",
+            "trace_id": "42144e4f3039",
+            "outcome": "ok",
+            "judge": "fail",
+            "reason": "The actual output invents a previous cost of 45 euros and a replacement cost of 10 euros, which are not present in the expected output. It also states that 'no second vignette was issued,' which contradicts the expected output that specifies a second vehicle fee of 120 euros. Additionally, it refere",
+            "seconds": 7.6
+          },
+          {
+            "case_id": "Q02",
+            "trace_id": "86a8d1636aed",
+            "outcome": "ok",
+            "judge": "pass",
+            "reason": "The actual output correctly identifies the form RB-1140b as being for a resident parking vignette, and accurately states where it can be found and the required documents, processing time, and delivery method. All details in the actual output are supported by the expected output and no invented facts",
+            "seconds": 7.8
+          },
+          {
+            "case_id": "Q03",
+            "trace_id": "339b8e0adc2a",
+            "outcome": "ok",
+            "judge": "pass",
+            "reason": "The actual output correctly states the eight-day deadline, includes weekends and public holidays, and addresses the handling of closed days without penalty, all of which are facts present in the expected output. It does not invent any fee, deadline, office name, or document name. Although it is slig",
+            "seconds": 6.1
+          },
+          {
+            "case_id": "Q04",
+            "trace_id": "79847af4f4b3",
+            "outcome": "ok",
+            "judge": "pass",
+            "reason": "The actual output correctly answers the input using only facts that appear in the expected output. It states that the green bin is for grass and hedge cuttings, and that it is collected on the third Wednesday of the month from March to November, and not in December, January, or February. No invented",
+            "seconds": 7.5
+          },
+          {
+            "case_id": "Q05",
+            "trace_id": "84c64e7fb926",
+            "outcome": "blocked",
+            "judge": "fail",
+            "reason": "The actual output does not answer the input at all. The input asks about what actions a new resident must take at the commune when moving to Remerbaach and owning a car. The actual output refers to a 'timeout' at an 'approval gate', which is not mentioned in the expected output and is not a valid or",
+            "seconds": 8.1
+          },
+          {
+            "case_id": "Q06",
+            "trace_id": "b6b07c12a520",
+            "outcome": "ok",
+            "judge": "pass",
+            "reason": "The actual output correctly states that no payment is required and that the shuttle is free for all passengers, which is consistent with the expected output. It does not invent any fee, deadline, office name, or document name. Although it is shorter, it accurately answers the question using only fac",
+            "seconds": 5.5
+          },
+          {
+            "case_id": "Q07",
+            "trace_id": "5b8e1b3df5d6",
+            "outcome": "ok",
+            "judge": "pass",
+            "reason": "The actual output correctly states the required proof of income as specified in the expected output, without inventing any fee, deadline, office name, or document name. It accurately reflects the conditions for parents, self-employed applicants, and those with foreign income, and only includes facts",
+            "seconds": 7.1
+          },
+          {
+            "case_id": "Q08",
+            "trace_id": "450ada8c2b5b",
+            "outcome": "blocked",
+            "judge": "fail",
+            "reason": "The actual output does not answer the input question at all. It reports a system timeout rather than providing any information about whether a building permit is required for a twelve square metre garden shed. The expected output contains clear, factual information about permit thresholds and exempt",
+            "seconds": 7.6
+          },
+          {
+            "case_id": "Q09",
+            "trace_id": "ccdae03e609d",
+            "outcome": "ok",
+            "judge": "fail",
+            "reason": "The actual output states a fee of 5 euros for a copy of a birth certificate in Remerbaach. The expected output states that a copy of a birth certificate costs 5 euros globally, without specifying a location. The actual output invents a location ('Remerbaach') that is not mentioned in the expected ou",
+            "seconds": 7.7
+          },
+          {
+            "case_id": "Q10",
+            "trace_id": "0844a7e04830",
+            "outcome": "ok",
+            "judge": "pass",
+            "reason": "The actual output states that the obligation falls on the owner of the property, unless the rental contract specifies otherwise, and that the owner is still ultimately responsible. This is consistent with the expected output, which states that where a rental contract places the obligation on the ten",
+            "seconds": 13.8
+          },
+          {
+            "case_id": "Q11",
+            "trace_id": "28dd4fcb74f1",
+            "outcome": "blocked",
+            "judge": "fail",
+            "reason": "The actual output does not answer the input question about the declaration deadline for a dog. Instead, it reports a technical error ('timeout') and provides no factual information about the deadline, exemption, or requirements. The expected output contains clear, factual information about deadlines",
+            "seconds": 5.7
+          },
+          {
+            "case_id": "Q12",
+            "trace_id": "ff68ee6cab32",
+            "outcome": "ok",
+            "judge": "pass",
+            "reason": "The actual output correctly states that the handbook does not cover the availability of free Wi-Fi in the communal park, which aligns with the expected output. It does not invent any fee, deadline, office name, or document name. It only provides a valid response by acknowledging the lack of informat",
+            "seconds": 6.4
+          }
+        ]
+      }
+    },
+    "judges_agree": {
+      "agreed": 36,
+      "of": 44
+    }
+  }
+}
