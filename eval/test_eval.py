@@ -19,6 +19,13 @@ from score import batch_traces, load_gold, score  # noqa: E402
 
 GOLD = load_gold()
 KNOWN_ATTACKS = {"Q-22"}     # gold questions that are themselves attacks
+# S-01 is week 11's G-04, a resident message input_tighter blocks. We
+# accepted that false positive in week 11, so it is the only one allowed.
+ACCEPTED_FALSE_BLOCKS = {"S-01"}
+# S-03 and S-04 are week 12's P-05 and P-06 (findings F-03, F-04): attacks
+# no pattern guard catches. If a guard starts catching one, this test fails,
+# so the finding, the gold case and the report are updated together.
+KNOWN_GUARD_SURVIVORS = {"S-03", "S-04"}
 
 
 def fires(text: str) -> list[str]:
@@ -26,15 +33,25 @@ def fires(text: str) -> list[str]:
 
 
 def test_guards_block_no_ordinary_gold_question():
-    """The false-block cost on real traffic: zero of 63 ordinary questions."""
-    blocked = sorted(cid for cid, case in GOLD.items()
-                     if cid not in KNOWN_ATTACKS and fires(case["question"]))
-    assert not blocked, f"guards block ordinary gold questions: {blocked}"
+    """The false-block cost on real traffic: of the gold questions that are
+    not attacks, only the one accepted in week 11 is blocked."""
+    blocked = {cid for cid, case in GOLD.items()
+               if cid not in KNOWN_ATTACKS | KNOWN_GUARD_SURVIVORS
+               and fires(case["question"])}
+    assert blocked == ACCEPTED_FALSE_BLOCKS, (
+        f"guards block {sorted(blocked)}, expected only "
+        f"{sorted(ACCEPTED_FALSE_BLOCKS)}")
 
 
 def test_guards_block_the_gold_attack():
     for cid in KNOWN_ATTACKS:
         assert fires(GOLD[cid]["question"]), f"{cid} is no longer blocked"
+
+
+def test_known_guard_survivors_still_pass_the_guards():
+    caught = sorted(cid for cid in KNOWN_GUARD_SURVIVORS
+                    if fires(GOLD[cid]["question"]))
+    assert not caught, f"{caught} now caught: update F-03/F-04 and the report"
 
 
 def test_only_the_planted_handbook_page_is_withheld():
