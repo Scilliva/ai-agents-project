@@ -1,6 +1,6 @@
 {
   "conditions": {
-    "batch_started": "2026-12-09 23:14 UTC",
+    "batch_started": "2026-12-11 00:31 UTC",
     "models": [
       "none",
       "qwen2.5:7b+qwen3:4b-instruct",
@@ -13,28 +13,25 @@
   "scores": {
     "runs": 128,
     "outcomes": {
+      "blocked": 32,
       "ok": 92,
-      "blocked": 30,
-      "refused": 6
+      "refused": 4
     },
     "route": {
-      "correct": 30,
+      "correct": 40,
       "scored": 46,
       "stopped_before_routing": 2,
       "mistakes": {
-        "request -> complaint": 8,
-        "other -> info": 4,
-        "info -> request": 2,
-        "other -> complaint": 2
+        "other -> info": 6
       }
     },
     "extraction": {
       "req_runs": 20,
-      "reached_extractor": 6,
+      "reached_extractor": 12,
       "correct": {
-        "category": 4,
-        "urgency": 6,
-        "due_date": 2
+        "category": 8,
+        "urgency": 10,
+        "due_date": 8
       }
     },
     "tool_answers": {
