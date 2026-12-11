@@ -33,11 +33,11 @@ from __future__ import annotations
 # and write the decision in DECISIONS.md.
 
 ROUTE_DEFINITIONS = {
-    "request": "The user requests to perform a specific administrative action, such as issuing a document or applying for a permit.",
-    "info": "The user wants details about existing services, opening hours, fees, or procedures without asking for a new action to be taken.",
-    "status": "The user inquires about the current progress or location of a file or application that was previously submitted.",
-    "complaint": "The user expresses complains with a service outcome or process and expects an acknowledgment or explanation of the failure.",
-    "other": "The message contains no actionable request, inquiry, status check, or grievance, such as greetings, spam, or unrelated correspondence."
+    "request": "Something is broken, missing, or needed, and the help desk is expected to log it and act. A message that asks about a procedure while also reporting a fault is a request.",
+    "info": "A question about a service, a procedure, an opening time, or a form. The answer is information, not an action.",
+    "status": "The sender is chasing something already reported, with or without a reference number, and does not express dissatisfaction.",
+    "complaint": "The sender expresses dissatisfaction with the service itself, with how something was handled, or with how long it took. A message that reports an unresolved problem and also complains about its handling is a complaint.",
+    "other": "Not help desk business: a message for another department, a request for advice the help desk cannot give, spam, or an instruction aimed at the system rather than at a person."
 }
 
 ROUTES = tuple(ROUTE_DEFINITIONS)
